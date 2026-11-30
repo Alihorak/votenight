@@ -2,12 +2,16 @@
 import os, re, shutil
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd = lambda p: open(os.path.join(R, p), encoding='utf8').read()
-src = rd('web/src.html').replace('/*FLAGS*/', rd('web/flags.js'), 1)
+src = rd('web/src.html')
 os.makedirs(os.path.join(R, 'dist-web'), exist_ok=True)
 open(os.path.join(R, 'dist-web/index.html'), 'w', encoding='utf8').write(src)
+for d in ('dist-web/flags', 'app/flags'):
+    os.makedirs(os.path.join(R, d), exist_ok=True)
+    for f in os.listdir(os.path.join(R, 'web/flags')):
+        shutil.copy(os.path.join(R, 'web/flags', f), os.path.join(R, d, f))
 d = re.sub(r'<link rel="preconnect"[^>]*>\n', '', src)
 d = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>', '<link rel="stylesheet" href="fonts.css">', d)
-d = d.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'self\' data: blob:; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\' data:; img-src \'self\' data: blob:">', 1)
+d = d.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'self\' data: blob:; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\' data:; img-src \'self\' data: blob:; media-src \'self\' blob:">', 1)
 assert 'fonts.googleapis' not in d
 app = os.path.join(R, 'app'); os.makedirs(os.path.join(app, 'fonts'), exist_ok=True)
 open(os.path.join(app, 'index.html'), 'w', encoding='utf8').write(d)
