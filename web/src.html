@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VoteNight – contest scoreboard</title>
+<title>Douze Punkte Simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&family=Exo+2:wght@600;700&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ button{cursor:pointer}
 #panel{display:flex;flex-direction:column;background:rgb(var(--panel));border-left:1px solid rgba(var(--a1),.28);height:100%;overflow:hidden;position:relative}
 .ptop{display:flex;align-items:center;gap:8px;padding:10px 12px 8px}
 .brand{font:800 16px/1 Syne,Outfit,sans-serif;letter-spacing:.01em;display:flex;align-items:center;gap:8px;margin-right:auto}
-.brand i{flex:none;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));display:grid;place-items:center;font:800 13px Outfit;font-style:normal;color:#fff}
+.brand i{flex:none;width:26px;height:22px;border-radius:7px;background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));display:grid;place-items:center;font:800 13px Outfit;font-style:normal;color:#fff}
 .link{font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(var(--text),.07);color:rgb(var(--muted));white-space:nowrap}
 .link.on{background:rgba(60,220,140,.16);color:#8ff0bd}
 .ib{width:36px;height:36px;border-radius:10px;border:1px solid rgba(var(--a1),.3);background:rgba(var(--a1),.1);display:grid;place-items:center;padding:0}
@@ -276,7 +276,7 @@ body.idle,body.idle *{cursor:none!important}
   <div id="boardHost"></div>
   <aside id="panel">
     <div class="ptop">
-      <div class="brand"><i>V</i>VoteNight</div>
+      <div class="brand"><i>12</i>Douze Punkte</div>
       <span class="link" id="link">One screen</span>
       <button class="ib" data-a="screen" title="Scoreboard on a second screen" aria-label="Scoreboard on a second screen"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
       <button class="ib" data-a="bonly" title="Scoreboard only (B)" aria-label="Scoreboard only"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
@@ -666,10 +666,10 @@ function settings(){const c=S.cfg;const locked=anyPoints()||!!sim;
 }
 
 /* ---- export / import ---- */
-function exportC(){const data=JSON.stringify(Object.assign({app:'VoteNight',format:1},S,{fx:undefined}),null,1);
+function exportC(){const data=JSON.stringify(Object.assign({app:'Douze Punkte Simulator',format:1},S,{fx:undefined}),null,1);
  const ov=modal(`<div class="mh"><h2>Export this contest</h2><button class="ib" data-a="mclose" aria-label="Close">${ICON.x}</button></div><div class="mb"><p class="note" style="margin-top:0">Copy the text and keep it somewhere (e.g. in your notes). Import loads it back any time.</p><textarea class="inp" readonly id="exp">${esc(data)}</textarea></div><div class="mf2">${DESK?'<button class="btn" data-a="saveFile">Save as file</button>':''}<button class="btn pri" data-a="copy">Copy</button></div>`);
- ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='mclose')closeModal();if(a.dataset.a==='saveFile'){const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download=(S.name||'contest').replace(/[^\w\- ]+/g,'').trim()+'.votenight.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}if(a.dataset.a==='copy'){navigator.clipboard.writeText(data).then(()=>toast('Copied to the clipboard.'),()=>{$('#exp').select();toast('Selected – copy it with Ctrl+C.')})}})}
-function importC(){const ov=modal(`<div class="mh"><h2>Import a contest</h2><button class="ib" data-a="mclose" aria-label="Close">${ICON.x}</button></div><div class="mb"><p class="note" style="margin-top:0">Paste the exported text, or choose a .json file. It replaces the current contest.</p><textarea class="inp" id="imp" placeholder='{"app":"VoteNight", …}'></textarea><input type="file" accept=".json,application/json,text/plain" id="impf" style="margin-top:10px"></div><div class="mf2"><button class="btn gh" data-a="mclose">Cancel</button><button class="btn pri" data-a="doimp">Import</button></div>`);
+ ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='mclose')closeModal();if(a.dataset.a==='saveFile'){const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download=(S.name||'contest').replace(/[^\w\- ]+/g,'').trim()+'.douzepunkte.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}if(a.dataset.a==='copy'){navigator.clipboard.writeText(data).then(()=>toast('Copied to the clipboard.'),()=>{$('#exp').select();toast('Selected – copy it with Ctrl+C.')})}})}
+function importC(){const ov=modal(`<div class="mh"><h2>Import a contest</h2><button class="ib" data-a="mclose" aria-label="Close">${ICON.x}</button></div><div class="mb"><p class="note" style="margin-top:0">Paste the exported text, or choose a .json file. It replaces the current contest.</p><textarea class="inp" id="imp" placeholder='{"app":"Douze Punkte Simulator", …}'></textarea><input type="file" accept=".json,application/json,text/plain" id="impf" style="margin-top:10px"></div><div class="mf2"><button class="btn gh" data-a="mclose">Cancel</button><button class="btn pri" data-a="doimp">Import</button></div>`);
  ov.querySelector('#impf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){toast('The file is too large to be a contest.');return}f.text().then(t=>$('#imp').value=t)});
  ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='mclose')closeModal();if(a.dataset.a==='doimp'){let o;try{o=JSON.parse($('#imp').value)}catch(x){toast('This is not a valid contest export.');return}if(!o||!Array.isArray(o.parts)){toast('The list of countries is missing.');return}autoStop();simStop();commit(()=>{S=tidy(o);fx({type:'load'})});closeModal();toast('Contest loaded.')}})}
 function saveNow(){let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(e){}L.unshift({name:S.name+' ('+S.parts.length+')',date:new Date().toLocaleString('en-GB'),data:S});L=L.slice(0,30);try{localStorage.setItem(SAVED,JSON.stringify(L));toast('Added to saved contests.')}catch(e){toast('The contest could not be saved.')}renderPanel()}
