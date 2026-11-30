@@ -1,0 +1,108 @@
+// VoteNight desktop – control window + scoreboard window on the second monitor, with automatic updates
+const { app, BrowserWindow, screen, Menu, ipcMain, shell, dialog } = require('electron');
+const path = require('path');
+const fs = require('fs');
+
+let autoUpdater = null;
+try { autoUpdater = require('electron-updater').autoUpdater; } catch (e) { autoUpdater = null; }
+
+const PAGE = path.join(__dirname, 'app', 'index.html');
+const PRELOAD = path.join(__dirname, 'preload.js');
+const ICON = path.join(__dirname, 'app', 'icon.png');
+let ctl = null, board = null, lastUpdate = null;
+
+if (!app.requestSingleInstanceLock()) { app.quit(); }
+app.on('second-instance', () => { if (ctl) { if (ctl.isMinimized()) ctl.restore(); ctl.focus(); } });
+
+const send = (ch, v) => { if (ctl && !ctl.isDestroyed()) ctl.webContents.send(ch, v); };
+const web = { preload: PRELOAD, contextIsolation: true, sandbox: true, nodeIntegration: false };
+
+function guard(win) {
+  // links open in the real browser, never inside the app
+  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/i.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url); } });
+}
+
+function createControl() {
+  ctl = new BrowserWindow({ width: 1440, height: 900, minWidth: 900, minHeight: 600, backgroundColor: '#06072a', title: 'VoteNight', icon: ICON, show: false, webPreferences: web });
+  guard(ctl);
+  ctl.loadFile(PAGE);
+  ctl.once('ready-to-show', () => { ctl.maximize(); ctl.show(); });
+  ctl.on('closed', () => { ctl = null; if (board && !board.isDestroyed()) board.close(); });
+}
+
+function otherDisplay() {
+  const all = screen.getAllDisplays();
+  const here = ctl ? screen.getDisplayMatching(ctl.getBounds()) : screen.getPrimaryDisplay();
+  return all.find(d => d.id !== here.id) || null;
+}
+
+function openBoard() {
+  if (board && !board.isDestroyed()) { board.focus(); return; }
+  const d = otherDisplay();
+  const opts = { backgroundColor: '#06072a', title: 'VoteNight – Scoreboard', icon: ICON, show: false, autoHideMenuBar: true, webPreferences: web };
+  if (d) Object.assign(opts, { x: d.bounds.x, y: d.bounds.y, width: d.bounds.width, height: d.bounds.height, frame: false });
+  else Object.assign(opts, { width: 1280, height: 760 });
+  board = new BrowserWindow(opts);
+  board.setMenuBarVisibility(false);
+  guard(board);
+  board.loadFile(PAGE, { hash: 'board' });
+  board.once('ready-to-show', () => { board.show(); if (d) board.setFullScreen(true); });
+  board.on('closed', () => { board = null; send('board', false); });
+  send('board', true);
+}
+function closeBoard() { if (board && !board.isDestroyed()) board.close(); }
+function toggleBoard() { if (board && !board.isDestroyed()) closeBoard(); else openBoard(); }
+
+/* ---------- updates ---------- */
+const updatesConfigured = () => app.isPackaged && fs.existsSync(path.join(process.resourcesPath, 'app-update.yml'));
+function report(o) { lastUpdate = o; send('update', o); }
+function checkUpdates(manual) {
+  if (!autoUpdater || !updatesConfigured()) { report({ state: 'off' }); if (manual) dialog.showMessageBox(ctl, { type: 'info', message: 'Automatic updates are not set up in this version yet.', buttons: ['OK'] }); return; }
+  report({ state: 'checking' });
+  autoUpdater.checkForUpdates().catch(e => report({ state: 'error', msg: String(e && e.message || e) }));
+}
+function setupUpdater() {
+  if (!autoUpdater || !updatesConfigured()) return;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('update-available', i => report({ state: 'downloading', version: i.version }));
+  autoUpdater.on('update-not-available', () => report({ state: 'latest' }));
+  autoUpdater.on('download-progress', p => report({ state: 'downloading', version: lastUpdate && lastUpdate.version, percent: Math.round(p.percent || 0) }));
+  autoUpdater.on('update-downloaded', i => report({ state: 'ready', version: i.version }));
+  autoUpdater.on('error', e => report({ state: 'error', msg: String(e && e.message || e) }));
+  setTimeout(() => checkUpdates(false), 5000);
+  setInterval(() => checkUpdates(false), 3 * 3600 * 1000);
+}
+
+ipcMain.handle('board:toggle', () => { toggleBoard(); return !!board; });
+ipcMain.handle('board:isOpen', () => !!(board && !board.isDestroyed()));
+ipcMain.handle('app:version', () => app.getVersion());
+ipcMain.handle('update:last', () => lastUpdate);
+ipcMain.on('update:check', () => checkUpdates(true));
+ipcMain.on('update:install', () => { if (autoUpdater && lastUpdate && lastUpdate.state === 'ready') { setImmediate(() => autoUpdater.quitAndInstall(false, true)); } });
+
+function buildMenu() {
+  const tpl = [
+    { label: 'File', submenu: [{ role: 'quit', label: 'Exit' }] },
+    { label: 'Scoreboard', submenu: [
+      { label: 'Open Scoreboard window', accelerator: 'CmdOrCtrl+Shift+B', click: openBoard },
+      { label: 'Close Scoreboard window', accelerator: 'CmdOrCtrl+Shift+W', click: closeBoard }] },
+    { label: 'View', submenu: [
+      { role: 'resetZoom', label: 'Actual size' }, { role: 'zoomIn', label: 'Zoom in' }, { role: 'zoomOut', label: 'Zoom out' },
+      { type: 'separator' }, { role: 'togglefullscreen', label: 'Full screen' }, { role: 'toggleDevTools', label: 'Toggle developer tools' }] },
+    { label: 'Help', submenu: [
+      { label: 'Check for updates', click: () => checkUpdates(true) },
+      { label: 'About VoteNight', click: () => dialog.showMessageBox(ctl, { type: 'info', title: 'About VoteNight', message: 'VoteNight ' + app.getVersion(), detail: 'A scoreboard for song-contest style voting shows.\nSample contest data: Wikipedia contributors, CC BY-SA 4.0.\nFlags: country-flag-icons (MIT). Fonts: Outfit, Syne, Exo 2 (SIL OFL).', buttons: ['OK'] }) }] }
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
+}
+
+app.whenReady().then(() => {
+  buildMenu();
+  createControl();
+  setupUpdater();
+  screen.on('display-added', () => send('displays', screen.getAllDisplays().length));
+  screen.on('display-removed', () => send('displays', screen.getAllDisplays().length));
+});
+app.on('window-all-closed', () => app.quit());
