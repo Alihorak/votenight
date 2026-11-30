@@ -83,6 +83,7 @@ ipcMain.handle('board:isOpen', () => !!(board && !board.isDestroyed()));
 ipcMain.handle('app:version', () => app.getVersion());
 ipcMain.handle('update:last', () => lastUpdate);
 ipcMain.on('update:check', () => checkUpdates(true));
+ipcMain.on('app:quit', () => app.quit());
 ipcMain.on('update:install', () => { if (autoUpdater && lastUpdate && lastUpdate.state === 'ready') { setImmediate(() => autoUpdater.quitAndInstall(false, true)); } });
 
 function buildMenu() {
@@ -96,7 +97,7 @@ function buildMenu() {
       { type: 'separator' }, { role: 'togglefullscreen', label: 'Full screen' }, { role: 'toggleDevTools', label: 'Toggle developer tools' }] },
     { label: 'Help', submenu: [
       { label: 'Check for updates', click: () => checkUpdates(true) },
-      { label: 'About Douze Punkte Simulator', click: () => dialog.showMessageBox(ctl, { type: 'info', title: 'About Douze Punkte Simulator', message: 'Douze Punkte Simulator ' + app.getVersion(), detail: 'A scoreboard for song-contest style voting shows.\nSample contest data: Wikipedia contributors, CC BY-SA 4.0.\nFlags: country-flag-icons (MIT). Fonts: Outfit, Syne, Exo 2 (SIL OFL).', buttons: ['OK'] }) }] }
+      { label: 'About Douze Punkte Simulator', click: () => dialog.showMessageBox(ctl, { type: 'info', title: 'About Douze Punkte Simulator', message: 'Douze Punkte Simulator ' + app.getVersion(), detail: 'A scoreboard for song-contest style voting shows.\nSample contest data: Wikipedia contributors, CC BY-SA 4.0.\nFlag images: the supplied flag set (rectangle, square, circle). Fonts: Outfit, Syne, Exo 2 (SIL OFL).', buttons: ['OK'] }) }] }
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
 }

@@ -10,7 +10,7 @@ A scoreboard for song-contest style voting shows – Windows app with automatic 
 3. GitHub Actions builds the installer on Windows and publishes release `v<version>` with `latest.yml`. Every installed copy downloads it and offers “Restart now”.
 
 ## Files
-- `web/src.html` – the app · `web/flags.js` – flag SVGs (country-flag-icons, MIT)
+- `web/src.html` – the app · `web/flags/*.webp` – flag sheets (rectangle `obd`, square `ctv`, circle `kruh`; 278 countries and regions)
 - `main.js`, `preload.js` – the desktop shell (Electron): control window + scoreboard window on the second monitor, updater
 - `tools/build.py` – makes `app/` (desktop, offline fonts) and `dist-web/index.html` (web version)
 

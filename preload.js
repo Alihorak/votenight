@@ -8,5 +8,6 @@ contextBridge.exposeInMainWorld('votenight', {
   lastUpdate: () => ipcRenderer.invoke('update:last'),
   onUpdate: cb => ipcRenderer.on('update', (_e, v) => cb(v)),
   checkUpdates: () => ipcRenderer.send('update:check'),
-  installUpdate: () => ipcRenderer.send('update:install')
+  installUpdate: () => ipcRenderer.send('update:install'),
+  quit: () => ipcRenderer.send('app:quit')
 });
