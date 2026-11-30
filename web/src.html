@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoteNight – contest scoreboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&family=Exo+2:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a live TV results show – confident, glossy, a little theatrical
+   IDEA: the scoreboard of a song-contest final, run from a director's desk
+   PICTURE: the scoreboard itself, two columns of glowing country rows
+   COLOUR and TYPE: one dark theme palette per show (8 themes), Outfit rows, Syne titles
+   LAYOUT: scoreboard left (or full screen on a 2nd window), control centre right */
+:root{color-scheme:dark}
+[data-pal=purple]{--bg0:6,7,38;--bg1:13,11,69;--bg2:29,21,112;--panel:10,9,50;--a1:123,92,255;--a2:84,112,255;--row1:108,84,238;--row2:58,50,176;--row3:34,32,122;--ink:59,34,184;--text:244,242,255;--muted:169,165,220;--rt:244,242,255;--scb:rgba(4,4,40,.38);--dbg:linear-gradient(90deg,#fff,#e4ddff);--dink:#2a1a8a}
+[data-pal=red]{--bg0:18,3,7;--bg1:44,5,13;--bg2:92,8,22;--panel:24,4,8;--a1:232,36,62;--a2:255,84,64;--row1:176,24,44;--row2:118,12,28;--row3:68,8,18;--ink:128,10,28;--text:255,243,244;--muted:214,160,166;--rt:255,243,244;--scb:rgba(20,2,5,.42);--dbg:linear-gradient(90deg,#fff,#ffdcdf);--dink:#7a0a1c}
+[data-pal=orange]{--bg0:13,13,15;--bg1:24,24,28;--bg2:44,44,50;--panel:18,18,21;--a1:255,122,24;--a2:255,164,48;--row1:74,74,82;--row2:52,52,58;--row3:36,36,41;--ink:112,48,0;--text:246,246,248;--muted:168,168,178;--rt:246,246,248;--scb:rgba(0,0,0,.4);--dbg:linear-gradient(90deg,#fff,#ffe3cc);--dink:#5a2600}
+[data-pal=ocean]{--bg0:2,14,26;--bg1:4,32,56;--bg2:6,64,98;--panel:3,20,36;--a1:20,160,220;--a2:30,200,190;--row1:22,120,180;--row2:12,80,140;--row3:8,50,98;--ink:6,70,120;--text:236,248,255;--muted:150,190,215;--rt:236,248,255;--scb:rgba(2,14,26,.42);--dbg:linear-gradient(90deg,#fff,#d4f3ff);--dink:#06466f}
+[data-pal=emerald]{--bg0:2,18,11;--bg1:5,40,25;--bg2:10,72,44;--panel:3,24,15;--a1:32,180,110;--a2:120,220,150;--row1:30,140,90;--row2:16,96,60;--row3:10,60,38;--ink:8,80,48;--text:238,255,246;--muted:150,205,180;--rt:238,255,246;--scb:rgba(2,18,11,.42);--dbg:linear-gradient(90deg,#fff,#d6f7e6);--dink:#07502f}
+[data-pal=sunset]{--bg0:22,4,24;--bg1:52,8,48;--bg2:100,14,84;--panel:30,5,30;--a1:226,56,150;--a2:255,140,90;--row1:190,50,130;--row2:128,28,96;--row3:74,16,62;--ink:120,14,80;--text:255,240,248;--muted:220,160,196;--rt:255,240,248;--scb:rgba(22,4,24,.42);--dbg:linear-gradient(90deg,#fff,#ffdbee);--dink:#780e50}
+[data-pal=blood]{--bg0:26,8,4;--bg1:60,18,8;--bg2:151,45,21;--panel:34,10,5;--a1:255,108,52;--a2:255,170,80;--row1:200,70,34;--row2:140,44,20;--row3:84,26,12;--ink:140,40,10;--text:255,244,238;--muted:225,170,150;--rt:255,244,238;--scb:rgba(26,8,4,.42);--dbg:linear-gradient(90deg,#fff,#ffe1d2);--dink:#7c2408}
+[data-pal=navy]{--bg0:4,4,26;--bg1:8,8,50;--bg2:11,11,69;--panel:6,6,36;--a1:72,98,255;--a2:120,150,255;--row1:240,242,255;--row2:222,227,255;--row3:198,207,252;--ink:11,11,69;--text:255,255,255;--muted:170,175,220;--rt:14,16,70;--scb:rgba(11,11,69,.92);--dbg:linear-gradient(90deg,#4862ff,#3247d6);--dink:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:15px/1.45 Outfit,system-ui,sans-serif;background:rgb(var(--bg0));color:rgb(var(--text));overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* ---------- app frame ---------- */
+#app{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:100%}
+#app.bonly,#app.ponly{grid-template-columns:1fr}
+#app.bonly #panel,#app.ponly #boardHost{display:none}
+#boardHost{position:relative;overflow:hidden}
+@media(max-width:460px){.link{display:none}}
+@media(max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:44vh minmax(0,1fr)}#app.bonly,#app.ponly{grid-template-rows:1fr}}
+#panel{display:flex;flex-direction:column;background:rgb(var(--panel));border-left:1px solid rgba(var(--a1),.28);height:100%;overflow:hidden;position:relative}
+.ptop{display:flex;align-items:center;gap:8px;padding:10px 12px 8px}
+.brand{font:800 16px/1 Syne,Outfit,sans-serif;letter-spacing:.01em;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand i{flex:none;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));display:grid;place-items:center;font:800 13px Outfit;font-style:normal;color:#fff}
+.link{font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(var(--text),.07);color:rgb(var(--muted));white-space:nowrap}
+.link.on{background:rgba(60,220,140,.16);color:#8ff0bd}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid rgba(var(--a1),.3);background:rgba(var(--a1),.1);display:grid;place-items:center;padding:0}
+.ib:hover{background:rgba(var(--a1),.25)}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid rgba(var(--a1),.22)}
+.tabs button{flex:1;background:none;border:0;padding:10px 4px 9px;font-weight:600;color:rgb(var(--muted));border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:rgb(var(--text));border-color:rgb(var(--a1))}
+.simbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:rgba(var(--a1),.18);font-size:13px;font-weight:600}
+.simbar span{flex:1}
+.simbar .ib{width:32px;height:32px}
+.pbody{flex:1;overflow:auto;padding:12px 12px 80px;scrollbar-width:thin;scrollbar-color:rgba(var(--a1),.5) transparent}
+details.sec{background:rgba(var(--bg0),.55);border:1px solid rgba(var(--a1),.18);border-radius:14px;margin-bottom:10px}
+details.sec>summary{list-style:none;padding:11px 14px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary small{font-weight:500;color:rgb(var(--muted));margin-left:auto}
+details.sec>summary::after{content:'';width:8px;height:8px;border-right:2px solid rgb(var(--muted));border-bottom:2px solid rgb(var(--muted));transform:rotate(45deg);margin-left:8px;transition:transform .2s}
+details[open].sec>summary::after{transform:rotate(-135deg)}
+.sb{padding:0 14px 14px}
+.box{background:rgba(var(--bg0),.55);border:1px solid rgba(var(--a1),.18);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.box h3{margin:0 0 8px;font-size:14px}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.row2>*{flex:1 1 auto}
+.btn{border:1px solid rgba(var(--a1),.4);background:rgba(var(--a1),.14);border-radius:11px;padding:9px 13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;line-height:1.15}
+.btn:hover{background:rgba(var(--a1),.28)}
+.btn.pri{background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));border-color:transparent;color:#fff}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.gh{background:none}
+.btn.warn{border-color:rgba(255,120,120,.5);background:rgba(255,90,90,.12)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.inp{width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(var(--a1),.3);border-radius:10px;padding:9px 11px;font-size:16px;outline:0}
+.inp:focus,.btn:focus-visible,.ib:focus-visible,.tabs button:focus-visible{outline:2px solid rgb(var(--a2));outline-offset:1px}
+.lbl{font-size:12.5px;color:rgb(var(--muted));margin:10px 0 5px;display:block}
+.note{font-size:13px;color:rgb(var(--muted));margin:8px 0 0}
+.note b{color:rgb(var(--text))}
+.seg{display:flex;background:rgba(0,0,0,.3);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;white-space:nowrap;border:0;background:none;border-radius:8px;padding:7px 6px;font-weight:600;color:rgb(var(--muted));font-size:13.5px}
+.seg button.on{background:rgb(var(--a1));color:#fff}
+.fl{display:block;overflow:hidden;position:relative;flex:none}
+.fl svg{width:100%;height:100%;display:block}
+.fl .lb{position:absolute;inset:0;display:grid;place-items:center;background:rgba(var(--text),.22);color:rgb(var(--text));font-weight:800;font-size:.38em;letter-spacing:.04em}
+.mf{display:inline-block;flex:none;width:27px;height:18px;border-radius:4px;overflow:hidden;font-size:30px;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.mf>.fl{width:100%;height:100%}
+.list{display:flex;flex-direction:column;gap:3px;max-height:330px;overflow:auto;margin-top:8px;padding-right:2px;scrollbar-width:thin}
+.li{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:9px;background:rgba(var(--text),.04)}
+.li .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .t small{display:block;color:rgb(var(--muted));font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.li .n{width:22px;text-align:right;color:rgb(var(--muted));font-size:12.5px;font-variant-numeric:tabular-nums}
+.chip{border:1px solid rgba(var(--a1),.35);background:none;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600;color:rgb(var(--muted));white-space:nowrap}
+.chip.on{background:rgb(var(--a1));border-color:rgb(var(--a1));color:#fff}
+.chip.on2{background:rgba(var(--a2),.85);border-color:transparent;color:#fff}
+.chip:disabled{opacity:.35;cursor:default}
+.mini{border:0;background:rgba(var(--text),.08);border-radius:7px;width:28px;height:28px;display:grid;place-items:center;padding:0;font-size:14px;color:rgb(var(--muted))}
+.mini:hover{background:rgba(var(--text),.18);color:rgb(var(--text))}
+.li[draggable=true]{cursor:grab}
+.li.drop{outline:2px dashed rgb(var(--a2))}
+.kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;align-items:center}
+kbd{font:600 12px Outfit;background:rgba(var(--text),.1);border:1px solid rgba(var(--text),.2);border-bottom-width:2px;border-radius:6px;padding:2px 7px;white-space:nowrap;justify-self:start}
+input[type=range]{width:100%;accent-color:rgb(var(--a1))}
+.rng{display:flex;align-items:center;gap:10px}.rng output{width:54px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+/* jury */
+.vcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(var(--a1),.35),rgba(var(--a2),.18));border:1px solid rgba(var(--a1),.45);margin-bottom:10px}
+.vcard .fl{width:54px;height:36px;border-radius:7px;font-size:60px}
+.vcard .k{font-size:12.5px;color:rgb(var(--muted))}
+.vcard .v{font:800 22px/1.1 Syne,Outfit,sans-serif;text-transform:uppercase}
+.vcard .tg{font-size:12px;color:rgb(var(--muted))}
+.pills{display:flex;flex-direction:column;gap:6px}
+.pills>div{display:flex;gap:6px}
+.pill{flex:1 1 0;border:2px solid rgba(var(--a1),.45);background:rgba(var(--a1),.12);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;justify-content:center}
+.pill b{font-size:20px;line-height:1;font-variant-numeric:tabular-nums}
+.pill .fl{width:22px;height:15px;border-radius:3px;font-size:24px}
+.pill small{font-size:10.5px;color:rgb(var(--muted));max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.pill.giv{background:rgba(var(--a1),.32)}
+.pill.arm{border-color:#fff;background:rgb(var(--a1));color:#fff;box-shadow:0 0 0 3px rgba(var(--a2),.4)}
+.pill.arm small{color:#fff}
+.pill.sh b::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#7ff0b5;margin-left:4px;vertical-align:middle}
+.hint{font-size:13.5px;margin:10px 2px;color:rgb(var(--muted))}
+.hint b{color:rgb(var(--text))}
+.give{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px;margin-top:8px}
+.gv{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid rgba(var(--a1),.22);background:rgba(var(--text),.04);text-align:left}
+.gv:hover{background:rgba(var(--a1),.22)}
+.gv .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.gv .p{min-width:26px;height:22px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:12.5px;background:#fff;color:rgb(var(--ink));padding:0 5px}
+.gv .s{font-size:12px;color:rgb(var(--muted));font-variant-numeric:tabular-nums}
+.gv:disabled{opacity:.3;cursor:not-allowed}
+.done{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(var(--text),.2)}
+.done.ok{background:#6fe3a5}.done.part{background:rgb(var(--a2))}
+/* televote */
+.maths{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px}
+.maths b{text-align:right;font-variant-numeric:tabular-nums}
+.chk{font-size:13.5px;margin:0;padding-left:18px}
+.chk li{margin:2px 0}
+.ok{color:#8ff0bd}.bad{color:#ffb0a8}
+table.tv{width:100%;border-collapse:collapse;font-size:13.5px}
+.tv th{text-align:left;font-size:12px;color:rgb(var(--muted));font-weight:600;padding:4px 4px 6px;border-bottom:1px solid rgba(var(--a1),.25)}
+.tv td{padding:4px;border-bottom:1px solid rgba(var(--text),.06);vertical-align:middle}
+.tv td.num,.tv th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tv .tvc{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.step{display:flex;align-items:center;gap:3px;justify-content:flex-end}
+.step button{border:0;background:rgba(var(--text),.09);border-radius:6px;height:28px;min-width:30px;font-size:12px;font-weight:600;padding:0 4px}
+.step input{width:56px;text-align:right;background:rgba(0,0,0,.3);border:1px solid rgba(var(--a1),.3);border-radius:7px;padding:4px 6px;font-size:15px;font-variant-numeric:tabular-nums}
+.step input.over{border-color:#ff8a80}
+tr.rv td{opacity:.55}
+/* modal + toast */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:50;padding:16px}
+.md{background:rgb(var(--panel));border:1px solid rgba(var(--a1),.4);border-radius:18px;width:min(560px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.md.sm{width:min(420px,100%)}
+.mh{display:flex;align-items:center;padding:14px 16px 8px;gap:10px}
+.mh h2{margin:0;font:800 20px Syne,Outfit,sans-serif;flex:1}
+.mb{padding:4px 16px 16px;overflow:auto}
+.mf2{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px;flex-wrap:wrap}
+.stabs{display:flex;gap:4px;padding:0 16px 8px}
+.stabs button{border:0;background:rgba(var(--text),.06);border-radius:9px;padding:7px 12px;font-weight:600;color:rgb(var(--muted))}
+.stabs button.on{background:rgb(var(--a1));color:#fff}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sw button{border:2px solid transparent;border-radius:11px;padding:6px;background:rgba(var(--text),.05);font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.sw button i{height:22px;border-radius:6px;display:block}
+.sw button.on{border-color:#fff}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(var(--text),.06);font-size:14px}
+.opt .seg{flex:none;min-width:180px}
+.tg2{width:44px;height:26px;border-radius:13px;border:0;background:rgba(var(--text),.18);position:relative;flex:none;padding:0}
+.tg2::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg2.on{background:rgb(var(--a1))}.tg2.on::after{transform:translateX(18px)}
+.scl{display:flex;flex-wrap:wrap;gap:5px}
+.scl button{width:38px;height:36px;border-radius:9px;border:1px solid rgba(var(--a1),.4);background:none;font-weight:700}
+.scl button.on{background:rgb(var(--a1));color:#fff}
+textarea.inp{min-height:160px;font:12.5px/1.4 ui-monospace,Consolas,monospace;resize:vertical}
+#updbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:linear-gradient(135deg,rgba(var(--a1),.45),rgba(var(--a2),.3));border-top:1px solid rgba(var(--a1),.5);font-size:13.5px;font-weight:600}
+#updbar span{flex:1 1 160px}
+#updbar .btn{min-height:34px;padding:5px 11px}
+#toasts{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:20}
+.toast{background:rgba(var(--bg2),.96);border:1px solid rgba(var(--a1),.5);border-radius:12px;padding:10px 13px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:tin .25s}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+
+/* ---------- scoreboard ---------- */
+.stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(130% 95% at 50% -5%,rgb(var(--bg2)) 0%,rgb(var(--bg1)) 48%,rgb(var(--bg0)) 100%);color:rgb(var(--text));font-family:Outfit,system-ui,sans-serif;user-select:none}
+.bgfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bgfx.aurora::before,.bgfx.aurora::after{content:'';position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.45;background:radial-gradient(circle,rgba(var(--a1),.9),transparent 65%);left:-20%;top:-30%;animation:drift 26s ease-in-out infinite alternate}
+.bgfx.aurora::after{background:radial-gradient(circle,rgba(var(--a2),.8),transparent 65%);left:45%;top:30%;animation-duration:32s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(18vw,14vh) scale(1.2)}}
+.bgfx.silk{background:repeating-linear-gradient(115deg,rgba(var(--a2),.0) 0 38px,rgba(var(--a2),.09) 40px,rgba(var(--a2),0) 46px);background-size:200% 200%;animation:silk 40s linear infinite}
+@keyframes silk{to{background-position:400px 0}}
+.bgfx.stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 90px 120px,rgba(255,255,255,.6),transparent),radial-gradient(1.2px 1.2px at 160px 60px,rgba(var(--a2),.9),transparent),radial-gradient(1px 1px at 210px 170px,rgba(255,255,255,.5),transparent);background-size:240px 200px;animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
+.bgfx.grid{background:linear-gradient(transparent 0 calc(100% - 1px),rgba(var(--a1),.16) 0) 0 0/100% 44px,linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(var(--a1),.16) 0) 0 0/44px 100%;mask:radial-gradient(ellipse at 50% 110%,#000,transparent 70%);-webkit-mask:radial-gradient(ellipse at 50% 110%,#000,transparent 70%)}
+.dim{position:absolute;inset:0;background:#000;pointer-events:none}
+.bw{position:absolute}
+.head{position:absolute;left:0;top:0;display:flex;align-items:stretch}
+.hl{display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-left:calc(var(--rh)*.1)}
+.cn{font:800 calc(var(--rh)*.6)/1.05 Syne,Outfit,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-weight:600;font-size:calc(var(--rh)*.32);color:rgb(var(--muted));text-transform:uppercase;letter-spacing:.14em;margin-top:calc(var(--rh)*.06);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now{display:flex;align-items:center;gap:calc(var(--rh)*.25);padding:0 calc(var(--rh)*.3) 0 calc(var(--rh)*.22);border-radius:calc(var(--rh)*.3);background:rgba(var(--bg0),.5);border:1px solid rgba(var(--a1),.5);box-shadow:0 0 calc(var(--rh)*.6) rgba(var(--a1),.25);transition:opacity .35s}
+.now.off{opacity:0}
+.now .fl{width:calc(var(--rh)*1.14);height:calc(var(--rh)*.76);border-radius:calc(var(--rh)*.1);font-size:calc(var(--rh)*1.2)}
+.now .nt{flex:1;overflow:hidden}
+.now .nl{font-size:calc(var(--rh)*.24);color:rgb(var(--muted));text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+.now .nn{font-weight:800;font-size:calc(var(--rh)*.48);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.now .nc{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--rh)*.08);flex:none}
+.now .ct{font-weight:700;font-size:calc(var(--rh)*.3);font-variant-numeric:tabular-nums;color:rgb(var(--muted))}
+.dots{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(var(--rh)*.06);max-width:calc(var(--rh)*4.2)}
+.dots i{width:calc(var(--rh)*.13);height:calc(var(--rh)*.13);border-radius:50%;background:rgba(var(--text),.22)}
+.dots i.y{background:rgb(var(--a2))}
+.dots i.c{background:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:rgb(var(--a2))}}
+.bar{width:calc(var(--rh)*3.6);height:calc(var(--rh)*.14);border-radius:99px;background:rgba(var(--text),.2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,rgb(var(--a1)),rgb(var(--a2)));transition:width .5s}
+.rows{position:absolute;left:0;top:0}
+.rows.nt .row{transition:none!important}
+.row{position:absolute;left:0;top:0;height:var(--rh);display:flex;align-items:center;border-radius:calc(var(--rh)*.3);background:linear-gradient(90deg,rgba(var(--row1),var(--ra)),rgba(var(--row2),var(--ra)) 60%,rgba(var(--row3),var(--ra)));color:rgb(var(--rt));overflow:hidden;will-change:transform;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38),0 0 0 0 rgba(255,255,255,0);
+  transition:transform .8s cubic-bezier(.5,0,.2,1),box-shadow .4s,color .35s}
+.rows.slow .row{transition:transform 1.25s cubic-bezier(.55,0,.2,1),box-shadow .4s,color .35s}
+.sq .row{border-radius:calc(var(--rh)*.06)}
+.row::before{content:'';position:absolute;inset:0;background:var(--dbg);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.row.dn::before{transform:scaleX(1)}
+.row.dn{color:var(--dink)}
+.row>*{position:relative}
+.row .pl{flex:none;width:calc(var(--rh)*.78);align-self:stretch;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.36);background:rgba(0,0,0,.24);color:rgb(var(--text));font-variant-numeric:tabular-nums}
+.row .fl{width:calc(var(--rh)*1);height:calc(var(--rh)*.66);margin:0 calc(var(--rh)*.22) 0 calc(var(--rh)*.17);border-radius:calc(var(--rh)*.1);box-shadow:0 0 0 1px rgba(0,0,0,.25);font-size:calc(var(--rh)*1.05)}
+.edge .row .fl{height:100%;width:calc(var(--rh)*1.5);margin:0 calc(var(--rh)*.24) 0 0;border-radius:0;box-shadow:none}
+.row .nm{flex:1;font-weight:600;font-size:calc(var(--rh)*.42);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmf .row .nm,.fmf .row .sc,.fmf .row .pp{font-family:'Exo 2',Outfit,sans-serif;font-weight:700}
+.row .tag{display:none;flex:none;font-weight:800;font-size:calc(var(--rh)*.22);letter-spacing:.12em;padding:calc(var(--rh)*.06) calc(var(--rh)*.14);border-radius:calc(var(--rh)*.1);background:rgba(var(--text),.92);color:rgb(var(--ink));margin-right:calc(var(--rh)*.15)}
+[data-pal=navy] .row .tag{background:rgb(var(--ink));color:#fff}
+.row.vt .tag{display:block}
+.row .pp{flex:none;min-width:calc(var(--rh)*.92);height:calc(var(--rh)*.62);padding:0 calc(var(--rh)*.14);border-radius:calc(var(--rh)*.31);display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.4);background:#fff;color:rgb(var(--ink));margin-right:calc(var(--rh)*.18);transform:scale(0);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;font-variant-numeric:tabular-nums}
+[data-pal=navy] .row .pp{background:rgb(var(--ink));color:#fff}
+.row .pp.on{transform:scale(1);opacity:1;transition-delay:.12s}
+.row .pp.tv{background:rgb(var(--a2));color:#fff;min-width:calc(var(--rh)*1.2)}
+.row .pp.mg{transform:translateX(calc(var(--rh)*1.3)) scale(.2);opacity:0;transition:transform .45s ease-in,opacity .45s ease-in}
+.row .sc{flex:none;width:calc(var(--rh)*1.45);align-self:stretch;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.5);background:var(--scb);color:rgb(var(--text));font-variant-numeric:tabular-nums;transition:background .4s,color .4s}
+.row.ld .sc{background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));color:#fff}
+.row.dn .sc{background:rgba(var(--ink),.92);color:#fff}
+[data-pal=navy] .row.dn .sc{background:#fff;color:rgb(var(--ink))}
+.row.got{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38),0 0 0 2px rgba(255,255,255,.9)}
+[data-pal=navy] .row.got{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38),0 0 0 2px rgb(var(--a1))}
+.row.tw{z-index:6;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 calc(var(--rh)*.9) rgba(var(--a2),.95),0 0 0 3px #fff;transition:transform .8s cubic-bezier(.5,0,.2,1),box-shadow .8s cubic-bezier(.2,.7,.3,1),color .35s}
+.row.rv{z-index:6;animation:rvp .8s ease-in-out infinite alternate}
+@keyframes rvp{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 calc(var(--rh)*.4) rgba(var(--a2),.6),0 0 0 2px rgba(var(--a2),1)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 calc(var(--rh)*1.1) rgba(var(--a2),.95),0 0 0 3px #fff}}
+.row.wn{z-index:7;color:#2b1a00;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 calc(var(--rh)*1.2) rgba(255,205,80,.85),0 0 0 3px #ffe08a}
+.row.wn::before{background:linear-gradient(90deg,#fff1b8,#f5c84c 55%,#d9a21f);transform:scaleX(1)}
+.row.wn .sc{background:#2b1a00;color:#ffd75e}
+.row.wn .pl{color:#2b1a00;background:rgba(255,255,255,.35)}
+.aw{position:absolute;left:0;display:flex;justify-content:center;gap:calc(var(--rh)*.16);transition:opacity .3s}
+.aw i{font-style:normal;min-width:calc(var(--rh)*.86);height:calc(var(--rh)*.6);border-radius:calc(var(--rh)*.3);border:2px solid rgba(var(--text),.55);display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.34);font-variant-numeric:tabular-nums;animation:apin .3s}
+.aw i.tp{border-color:#fff;background:rgba(var(--a1),.6)}
+@keyframes apin{from{transform:scale(.4);opacity:0}}
+.lower{position:absolute;left:50%;bottom:4%;transform:translate(-50%,180%);display:flex;align-items:center;gap:calc(var(--rh)*.4);padding:calc(var(--rh)*.3) calc(var(--rh)*.6) calc(var(--rh)*.3) calc(var(--rh)*.3);border-radius:calc(var(--rh)*.4);background:linear-gradient(135deg,rgba(var(--bg2),.97),rgba(var(--bg1),.97));border:2px solid rgba(var(--a2),.8);box-shadow:0 calc(var(--rh)*.3) calc(var(--rh)*1.2) rgba(0,0,0,.55),0 0 calc(var(--rh)*1) rgba(var(--a1),.5);transition:transform .55s cubic-bezier(.3,1.3,.5,1);z-index:9;max-width:90%}
+.lower.on{transform:translate(-50%,0)}
+.lower .fl{width:calc(var(--rh)*1.8);height:calc(var(--rh)*1.2);border-radius:calc(var(--rh)*.14);font-size:calc(var(--rh)*1.9)}
+.lower .l1{font:800 calc(var(--rh)*.62)/1.05 Syne,Outfit,sans-serif;text-transform:uppercase}
+.lower .l2{font-weight:600;font-size:calc(var(--rh)*.36);color:rgb(var(--muted))}
+.lower .l2 b{color:#fff;background:rgb(var(--a1));border-radius:calc(var(--rh)*.12);padding:0 calc(var(--rh)*.12);margin-right:calc(var(--rh)*.08)}
+.win{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(0,0,0,.65));opacity:0;pointer-events:none;transition:opacity .7s .2s;z-index:10}
+.win.on{opacity:1}
+.wc{text-align:center;padding:calc(var(--rh)*.7) calc(var(--rh)*1.4);border-radius:calc(var(--rh)*.5);background:linear-gradient(160deg,#fff3c4,#f2c14b 50%,#c98f12);color:#2b1a00;box-shadow:0 0 calc(var(--rh)*2.5) rgba(255,200,70,.6),0 calc(var(--rh)*.4) calc(var(--rh)*1.6) rgba(0,0,0,.6);transform:scale(.8);transition:transform .8s cubic-bezier(.3,1.4,.5,1) .2s;max-width:80%}
+.win.on .wc{transform:scale(1)}
+.wc .k{font-weight:800;letter-spacing:.3em;font-size:calc(var(--rh)*.36);text-transform:uppercase}
+.wc .fl{width:calc(var(--rh)*3.3);height:calc(var(--rh)*2.2);border-radius:calc(var(--rh)*.2);margin:calc(var(--rh)*.35) auto;box-shadow:0 calc(var(--rh)*.1) calc(var(--rh)*.4) rgba(0,0,0,.35);font-size:calc(var(--rh)*3.4)}
+.wc .n{font:800 calc(var(--rh)*1.05)/1 Syne,Outfit,sans-serif;text-transform:uppercase}
+.wc .en{font-weight:600;font-size:calc(var(--rh)*.36);margin-top:calc(var(--rh)*.15);opacity:.8}
+.wc .d{font-weight:700;font-size:calc(var(--rh)*.4);margin-top:calc(var(--rh)*.25);font-variant-numeric:tabular-nums}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.empty b{display:block;font:800 clamp(22px,3.4vw,44px)/1.1 Syne,Outfit,sans-serif;margin-bottom:8px}
+.empty span{color:rgb(var(--muted))}
+.fshint{position:absolute;right:16px;bottom:14px;font-size:13px;color:rgb(var(--muted));background:rgba(0,0,0,.35);padding:6px 11px;border-radius:99px;transition:opacity .6s;z-index:12}
+body.idle,body.idle *{cursor:none!important}
+@media(prefers-reduced-motion:reduce){.bgfx{animation:none!important}.bgfx::before,.bgfx::after{animation:none!important}}
+</style>
+</head>
+<body data-pal="purple">
+<div id="app">
+  <div id="boardHost"></div>
+  <aside id="panel">
+    <div class="ptop">
+      <div class="brand"><i>V</i>VoteNight</div>
+      <span class="link" id="link">One screen</span>
+      <button class="ib" data-a="screen" title="Scoreboard on a second screen" aria-label="Scoreboard on a second screen"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      <button class="ib" data-a="bonly" title="Scoreboard only (B)" aria-label="Scoreboard only"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <button class="ib" data-a="fs" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ib" data-a="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="setup">Setup</button>
+      <button data-tab="jury">Jury vote</button>
+      <button data-tab="tele">Televote</button>
+    </nav>
+    <div class="simbar" id="simbar" hidden></div>
+    <div class="pbody" id="pbody"></div>
+    <div id="updbar" hidden></div>
+    <div id="toasts"></div>
+  </aside>
+</div>
+<div id="modal"></div>
+
+<script>
+/*FLAGS*/
+</script>
+<script>
+{
+/* ============ data ============ */
+const C=[
+['AL','Albania','Albánie','e'],['AD','Andorra','Andorra','e'],['AM','Armenia','Arménie','e'],['AU','Australia','Austrálie','e'],['AT','Austria','Rakousko','e'],['AZ','Azerbaijan','Ázerbájdžán','e'],['BY','Belarus','Bělorusko','e'],['BE','Belgium','Belgie','e'],['BA','Bosnia & Herzegovina','Bosna a Hercegovina','e'],['BG','Bulgaria','Bulharsko','e'],['HR','Croatia','Chorvatsko','e'],['CY','Cyprus','Kypr','e'],['CZ','Czechia','Česko','e'],['DK','Denmark','Dánsko','e'],['EE','Estonia','Estonsko','e'],['FI','Finland','Finsko','e'],['FR','France','Francie','e'],['GE','Georgia','Gruzie','e'],['DE','Germany','Německo','e'],['GR','Greece','Řecko','e'],['HU','Hungary','Maďarsko','e'],['IS','Iceland','Island','e'],['IE','Ireland','Irsko','e'],['IL','Israel','Izrael','e'],['IT','Italy','Itálie','e'],['LV','Latvia','Lotyšsko','e'],['LT','Lithuania','Litva','e'],['LU','Luxembourg','Lucembursko','e'],['MT','Malta','Malta','e'],['MD','Moldova','Moldavsko','e'],['MC','Monaco','Monako','e'],['ME','Montenegro','Černá Hora','e'],['MA','Morocco','Maroko','e'],['NL','Netherlands','Nizozemsko','e'],['MK','North Macedonia','Severní Makedonie','e'],['NO','Norway','Norsko','e'],['PL','Poland','Polsko','e'],['PT','Portugal','Portugalsko','e'],['RO','Romania','Rumunsko','e'],['RU','Russia','Rusko','e'],['SM','San Marino','San Marino','e'],['RS','Serbia','Srbsko','e'],['SK','Slovakia','Slovensko','e'],['SI','Slovenia','Slovinsko','e'],['ES','Spain','Španělsko','e'],['SE','Sweden','Švédsko','e'],['CH','Switzerland','Švýcarsko','e'],['TR','Türkiye','Turecko','e'],['UA','Ukraine','Ukrajina','e'],['GB','United Kingdom','Spojené království','e'],
+['XK','Kosovo','Kosovo','w'],['LI','Liechtenstein','Lichtenštejnsko','w'],['US','United States','Spojené státy','w'],['CA','Canada','Kanada','w'],['MX','Mexico','Mexiko','w'],['BR','Brazil','Brazílie','w'],['AR','Argentina','Argentina','w'],['CL','Chile','Chile','w'],['CO','Colombia','Kolumbie','w'],['JP','Japan','Japonsko','w'],['KR','South Korea','Jižní Korea','w'],['CN','China','Čína','w'],['TW','Taiwan','Tchaj-wan','w'],['IN','India','Indie','w'],['PH','Philippines','Filipíny','w'],['TH','Thailand','Thajsko','w'],['VN','Vietnam','Vietnam','w'],['ID','Indonesia','Indonésie','w'],['SG','Singapore','Singapur','w'],['KZ','Kazakhstan','Kazachstán','w'],['KG','Kyrgyzstan','Kyrgyzstán','w'],['UZ','Uzbekistan','Uzbekistán','w'],['NZ','New Zealand','Nový Zéland','w'],['ZA','South Africa','Jihoafrická republika','w'],['NG','Nigeria','Nigérie','w'],['EG','Egypt','Egypt','w'],['KE','Kenya','Keňa','w'],['GH','Ghana','Ghana','w']];
+const BY=Object.create(null);C.forEach(c=>BY[c[0]]=c);
+/* sample: Eurovision Song Contest 2025, Grand Final in Basel, running order (data: Wikipedia, CC BY-SA 4.0) */
+const SAMPLE={name:'Grand Final',entries:[['NO','Kyle Alessandro','Lighter'],['LU','Laura Thorn','La poupée monte le son'],['EE','Tommy Cash','Espresso Macchiato'],['IL','Yuval Raphael','New Day Will Rise'],['LT','Katarsis','Tavo akys'],['ES','Melody','Esa diva'],['UA','Ziferblat','Bird of Pray'],['GB','Remember Monday','What the Hell Just Happened?'],['AT','JJ','Wasted Love'],['IS','Væb','Róa'],['LV','Tautumeitas','Bur man laimi'],['NL','Claude',"C'est la vie"],['FI','Erika Vikman','Ich komme'],['IT','Lucio Corsi','Volevo essere un duro'],['PL','Justyna Steczkowska','Gaja'],['DE','Abor & Tynna','Baller'],['GR','Klavdia','Asteromáta'],['AM','Parg','Survivor'],['CH','Zoë Më','Voyage'],['MT','Miriana Conte','Serving'],['PT','Napa','Deslocado'],['DK','Sissal','Hallucination'],['SE','KAJ','Bara bada bastu'],['FR','Louane','Maman'],['SM','Gabry Ponte',"Tutta l'Italia"],['AL','Shkodra Elektronike','Zjerm']],extras:['AU','AZ','BE','HR','CY','CZ','GE','IE','ME','RS','SI']};
+/* friendly neighbours for the computer show (a simple model, not real data) */
+const BLOCS=[['SE','NO','DK','FI','IS'],['EE','LV','LT','FI'],['HR','RS','BA','SI','ME','MK','AT'],['RU','UA','BY','AM','GE','MD','AZ','KZ'],['GR','CY'],['RO','MD'],['ES','PT','AD','FR'],['DE','AT','CH','NL'],['NL','BE','LU','FR'],['IT','SM','MT','AL','CH'],['AL','MK','XK','IT','GR'],['TR','AZ'],['GB','IE','AU','MT'],['IL','CY'],['PL','UA','LT','IE','GB'],['CZ','SK','PL','UA']];
+const BL_SET=new Set();BLOCS.forEach(g=>g.forEach(a=>g.forEach(b=>{if(a!==b)BL_SET.add(a+'>'+b)})));
+const THEMES=[['purple','Purple Night','#7B5CFF','#1D1570'],['red','Crimson','#E8243E','#5C0816'],['orange','Orange & Graphite','#FF7A18','#2C2C32'],['ocean','Ocean Blue','#14A0DC','#064062'],['emerald','Emerald','#20B46E','#0A482C'],['sunset','Sunset','#E23896','#640E54'],['blood','Blood Orange','#FF6C34','#972D15'],['navy','Navy Blue','#4862FF','#0B0B45']];
+const BGS=[['classic','Classic'],['aurora','Aurora'],['silk','Silk Lines'],['stars','Stars'],['grid','Grid']];
+const SCALE_DEF=[12,10,8,7,6,5,4,3,2,1];
+const BL={
+ en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
+ cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
+function czb(p){return p===1?'1 bod':(p>=2&&p<=4)?p+' body':p+' bodů'}
+
+const KEY='votenight.v1',SAVED='votenight.saved';
+const IS_BOARD=location.hash==='#board';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:true,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'e',revealAuto:false};
+function defState(){return{v:1,name:'Grand Final',parts:[],extras:[],order:[],customs:{},entries:{},scale:SCALE_DEF.slice(),jury:{},shown:{},cur:0,phase:'jury',tele:{},rotw:true,revealed:[],mode:'live',showWin:true,q:{},fx:{id:'init',type:'load'},cfg:Object.assign({},CFG_DEF)}}
+function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
+ const known=c=>typeof c==='string'&&(BY[c]||(o.customs&&o.customs[c]));
+ s.name=typeof o.name==='string'?o.name.slice(0,80):s.name;
+ s.customs={};if(o.customs&&typeof o.customs==='object')for(const k in o.customs){const n=o.customs[k]&&o.customs[k].name;if(/^X_/.test(k)&&typeof n==='string')s.customs[k]={name:n.slice(0,40)}}
+ s.parts=Array.isArray(o.parts)?[...new Set(o.parts.filter(known))]:[];
+ s.extras=Array.isArray(o.extras)?[...new Set(o.extras.filter(c=>known(c)&&!s.parts.includes(c)))]:[];
+ const all=[...s.parts,...s.extras];s.order=Array.isArray(o.order)?o.order.filter(c=>all.includes(c)):[];all.forEach(c=>{if(!s.order.includes(c))s.order.push(c)});
+ if(o.entries&&typeof o.entries==='object')for(const k in o.entries){const e=o.entries[k];if(Array.isArray(e)&&s.parts.includes(k))s.entries[k]=[String(e[0]||'').slice(0,80),String(e[1]||'').slice(0,80)]}
+ if(Array.isArray(o.scale)){const sc=[...new Set(o.scale.filter(v=>Number.isInteger(v)&&v>=1&&v<=12))].sort((a,b)=>b-a);if(sc.length>=3)s.scale=sc}
+ for(const k of ['jury','shown','tele','q'])if(o[k]&&typeof o[k]==='object')s[k]=o[k];
+ s.cur=Number.isInteger(o.cur)?Math.max(0,Math.min(o.cur,s.order.length)):0;
+ s.phase=['jury','juryres','tele','final'].includes(o.phase)?o.phase:'jury';
+ s.revealed=Array.isArray(o.revealed)?o.revealed.filter(c=>s.parts.includes(c)):[];
+ s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;
+ s.cfg=Object.assign({},CFG_DEF,o.cfg||{});if(!THEMES.some(t=>t[0]===s.cfg.theme))s.cfg.theme='purple';
+ if(o.fx&&o.fx.id)s.fx=o.fx;return s}
+
+let S;const DESK=window.votenight||null;let deskVer='',deskBoard=false,updState=null,updLater=false;
+function loadLocal(){try{const t=localStorage.getItem(KEY);if(t)return tidy(JSON.parse(t))}catch(e){}return null}
+let bc=null;try{bc=new BroadcastChannel('votenight')}catch(e){}
+
+/* ============ helpers on the state ============ */
+const nameOf=(c,lang)=>{if(S.customs[c])return S.customs[c].name;const r=BY[c];return r?(lang==='cs'?r[2]:r[1]):c};
+const pe=p=>p===1?'1 point':p+' points';
+const flag=(c,force)=>{if(FLAGS[c])return `<span class="fl">${FLAGS[c]}</span>`;if(!force&&S&&S.cfg&&!S.cfg.customFlags)return '';const n=nameOf(c,'en').replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase();return `<span class="fl"><span class="lb">${esc(n)}</span></span>`};
+const voterVals=v=>{const r=S.parts.filter(p=>p!==v).length;return S.scale.slice().sort((a,b)=>b-a).slice(0,Math.min(S.scale.length,r))};
+const giveOrder=v=>{const a=voterVals(v);return S.cfg.juryOrder==='up'?a.slice().reverse():a};
+const bigCount=()=>S.cfg.low==='all'?99:S.cfg.low==='last3'?3:1;
+const curVoter=()=>S.phase==='jury'&&S.cur<S.order.length?S.order[S.cur]:null;
+const given=v=>S.jury[v]||{};
+const shownOf=v=>S.shown[v]||[];
+const complete=v=>voterVals(v).every(x=>given(v)[x]&&S.parts.includes(given(v)[x]));
+function juryTotals(onlyShown){const t={};S.parts.forEach(p=>t[p]=0);for(const v of S.order){const g=given(v);const vals=onlyShown?shownOf(v):Object.keys(g).map(Number);for(const x of vals){const r=g[x];if(r in t&&r!==v)t[r]+=x}}return t}
+function pendingBig(v){const vals=voterVals(v),g=given(v);if(!vals.every(x=>g[x]))return[];const sh=shownOf(v);return vals.filter(x=>!sh.includes(x)).sort((a,b)=>a-b)}
+const anyPoints=()=>Object.values(S.jury).some(g=>g&&Object.keys(g).length)||S.phase!=='jury';
+function teleInfo(){const voters=S.order.length+(S.rotw?1:0);let total=0;for(const v of S.order)total+=voterVals(v).reduce((a,b)=>a+b,0);const rw=voterVals(null);if(S.rotw)total+=rw.reduce((a,b)=>a+b,0);
+ const top=Math.max(...S.scale);const cap=p=>top*(S.order.filter(v=>v!==p).length+(S.rotw?1:0));let entered=0;S.parts.forEach(p=>entered+=(+S.tele[p]||0));return{voters,total,cap,entered,left:total-entered,top}}
+function revealOrder(){const jt=juryTotals(false);const key=S.cfg.revealBy==='tele'?(p=>+S.tele[p]||0):(p=>jt[p]);return S.parts.slice().sort((a,b)=>key(a)-key(b)||S.parts.indexOf(b)-S.parts.indexOf(a))}
+
+/* ============ realistic random points ============ */
+function ensureQ(fresh){if(fresh||!S.q)S.q={};S.parts.forEach(p=>{if(!Array.isArray(S.q[p]))S.q[p]=[gauss(),gauss()]})}
+function appeal(p,kind){const[a,b]=S.q[p];if(kind==='j')return a;const r=S.cfg.agree/100;return r*a+Math.sqrt(1-r*r)*b}
+function ballot(v,kind){ensureQ();const bs=S.cfg.bloc/50;const cand=S.parts.filter(p=>p!==v);
+ return cand.map(p=>[p,appeal(p,kind)+(v&&BL_SET.has(v+'>'+p)?bs*(kind==='t'?1.15:.6):0)+gauss()*(kind==='j'?1.05:.85)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function fillJury(v){const vals=voterVals(v);const r=ballot(v,'j');const g={};vals.forEach((x,i)=>g[x]=r[i]);S.jury[v]=g}
+function fillTele(){const t={};S.parts.forEach(p=>t[p]=0);const add=v=>{const vals=voterVals(v),r=ballot(v,'t');vals.forEach((x,i)=>t[r[i]]+=x)};S.order.forEach(add);if(S.rotw)add(null);S.tele=t}
+
+/* ============ sound (synthesised, control window only) ============ */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f,t,d,type,g,f2){const a=AC;const o=a.createOscillator(),gn=a.createGain();o.type=type||'sine';const t0=a.currentTime+t;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);const v=(g||.2)*S.cfg.vol/100;gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(v,t0+.012);gn.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(gn).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+function sfx(k){if(IS_BOARD||!S.cfg.sfx||!ac())return;try{
+ if(k==='low'){tone(880,0,.16,'triangle',.12);tone(1320,.05,.14,'sine',.06)}
+ else if(k==='p8'){tone(587,0,.22,'triangle',.14);tone(880,.09,.3,'triangle',.14)}
+ else if(k==='p10'){tone(659,0,.25,'triangle',.15);tone(988,.1,.25,'triangle',.15);tone(1319,.2,.4,'sine',.1)}
+ else if(k==='p12'){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.06,1.1,'triangle',.13));tone(2093,.32,.9,'sine',.05);tone(130,0,.6,'sine',.25,65)}
+ else if(k==='tele'){tone(220,0,.5,'sawtooth',.05,880);tone(440,.45,.5,'triangle',.16);tone(660,.5,.6,'sine',.1)}
+ else if(k==='teleTop'){tone(220,0,.5,'sawtooth',.06,1100);[523,784,1047].forEach((f,i)=>tone(f,.45+i*.05,.9,'triangle',.13))}
+ else if(k==='win'){[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.13,i>5?1.4:.35,'triangle',.14));tone(65,0,1.6,'sine',.3,130)}
+}catch(e){}}
+const ptsSound=(v,x)=>{const vals=voterVals(v);const i=vals.indexOf(x);sfx(i===0?'p12':i===1?'p10':i===2?'p8':'low')};
+
+/* ============ scoreboard renderer (used in both windows) ============ */
+function makeBoard(host){
+ host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div></div>';
+ const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim');
+ const els={};let lastFx=null,hold=null,tele=null,teleT=[],lowT=null,ST=null,first=true,raf=0;
+ function onFx(fx){
+  if(fx.type==='pts'&&fx.top!=null&&fx.vals.includes(fx.top)){hold={voter:fx.voter,val:fx.top,until:performance.now()+780};setTimeout(()=>render(ST),800);
+   const rec=ST.jury[fx.voter]&&ST.jury[fx.voter][fx.top];if(ST.cfg.douze&&rec){const L=BL[ST.cfg.boardLang]||BL.en;const[a,b]=L.from(fx.top,nameOf(fx.voter,ST.cfg.boardLang));lowerEl.innerHTML=flag(rec,true)+`<div><div class="l1">${esc(nameOf(rec,ST.cfg.boardLang))}</div><div class="l2"><b>${esc(a)}</b>${esc(b)}</div></div>`;clearTimeout(lowT);setTimeout(()=>lowerEl.classList.add('on'),350);lowT=setTimeout(()=>lowerEl.classList.remove('on'),3900)}}
+  else if(fx.type==='tele'){teleT.forEach(clearTimeout);tele={code:fx.code,pts:fx.pts,stage:'badge'};teleT=[setTimeout(()=>{if(tele){tele.stage='merge';render(ST)}},1150),setTimeout(()=>{if(tele){tele.stage='count';render(ST)}},1500),setTimeout(()=>{tele=null;render(ST)},2900)]}
+  else{hold=null;tele=null;teleT.forEach(clearTimeout);lowerEl.classList.remove('on');if(fx.type==='load'){rowsEl.classList.add('nt');requestAnimationFrame(()=>requestAnimationFrame(()=>rowsEl.classList.remove('nt')))}}
+ }
+ function tween(el,to,dur){if(el._v===to&&!el._a)return;cancelAnimationFrame(el._a);if(!dur){el._v=to;el._sc.textContent=to;el._a=0;return}const from=el._v||0,t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);const v=Math.round(from+(to-from)*e);el._sc.textContent=v;if(p<1)el._a=requestAnimationFrame(st);else{el._v=to;el._a=0}};el._a=requestAnimationFrame(st);el._v=to}
+ function render(s,quiet){ST=s;if(!s)return;const c=s.cfg,L=BL[c.boardLang]||BL.en,lang=c.boardLang;
+  stage.dataset.pal=c.theme;stage.classList.toggle('sq',c.rowShape==='square');stage.classList.toggle('edge',c.flagStyle==='edge');stage.classList.toggle('fmf',c.font==='mf');
+  bgEl.className='bgfx '+c.bg;dimEl.style.opacity=c.dark/100;stage.style.setProperty('--ra',(c.rowOp/100).toFixed(2));
+  if(s.fx&&s.fx.id!==lastFx){lastFx=s.fx.id;if(!first)onFx(s.fx)}first=false;
+  const W=stage.clientWidth,H=stage.clientHeight;
+  if(s.parts.length<2||!W){emptyEl.hidden=false;bw.hidden=true;const w=s.waiting;emptyEl.innerHTML=`<div><b>${esc(w?L.waitC:L.wait)}</b><span>${esc(w?L.waitCT:L.waitT)}</span></div>`;winEl.classList.remove('on');return}
+  emptyEl.hidden=true;bw.hidden=false;
+  const n=s.parts.length,per=Math.ceil(n/2),g=.16,hd=1.6,hg=.42,awU=c.toAward?1.15:.1;
+  const uH=hd+hg+per*(1+g)-g+awU,colU=9.4,gapU=.55,uW=colU*2+gapU;
+  const rh=Math.max(8,Math.min(H*.92/uH,W*.95/uW,92));const colW=colU*rh,gap=gapU*rh,BW=uW*rh,BH=uH*rh;
+  stage.style.setProperty('--rh',rh+'px');Object.assign(bw.style,{left:(W-BW)/2+'px',top:(H-BH)/2+'px',width:BW+'px',height:BH+'px'});
+  head.style.width=BW+'px';head.style.height=hd*rh+'px';hl.style.width=(colW+gap)+'px';nowEl.style.width=colW+'px';
+  /* scores */
+  const now=performance.now();if(hold&&now>hold.until)hold=null;
+  const cv=s.phase==='jury'&&s.cur<s.order.length?s.order[s.cur]:null;
+  const sc={};s.parts.forEach(p=>sc[p]=0);
+  for(const v of s.order){const gv=s.jury[v]||{};for(const x of (s.shown[v]||[])){if(hold&&hold.voter===v&&hold.val===x)continue;const r=gv[x];if(r in sc&&r!==v)sc[r]+=x}}
+  if(s.phase==='tele'||s.phase==='final')for(const p of s.revealed){if(tele&&tele.code===p&&tele.stage!=='count')continue;sc[p]+=(+s.tele[p]||0)}
+  const sorted=s.parts.slice().sort((a,b)=>sc[b]-sc[a]||s.parts.indexOf(a)-s.parts.indexOf(b));
+  const topV=cv?(s.scale.slice().sort((a,b)=>b-a).slice(0,s.parts.filter(p=>p!==cv).length)[0]):null;
+  const recv={};if(cv){const gv=s.jury[cv]||{};for(const x of (s.shown[cv]||[]))if(gv[x])recv[gv[x]]=x}
+  const showPl=c.place==='always'||(c.place==='results'&&(s.phase==='juryres'||s.phase==='final'));
+  const winnerOn=s.phase==='final'&&!tele;
+  rowsEl.classList.toggle('slow',s.phase==='tele'||s.phase==='final');
+  for(const k in els)if(!s.parts.includes(k)){els[k].remove();delete els[k]}
+  sorted.forEach((p,i)=>{let el=els[p];if(!el){el=document.createElement('div');el.className='row';el.dataset.code=p;el.innerHTML='<div class="pl"></div><span class="fx"></span><div class="nm"></div><span class="tag"></span><div class="pp"></div><div class="sc">0</div>';el._pl=el.children[0];el._nm=el.children[2];el._tag=el.children[3];el._pp=el.children[4];el._sc=el.children[5];el._v=0;rowsEl.appendChild(el);els[p]=el;el._new=true}
+   const key=nameOf(p,lang)+'|'+c.customFlags;if(el._k!==key){el._k=key;el.children[1].outerHTML=flag(p)||'<span class="fx"></span>';el._nm.textContent=nameOf(p,lang);const e=s.entries[p];el.title=e?`${e[0]} – ${e[1]}`:''}
+   el._tag.textContent=L.voting;el._pl.hidden=!showPl;el._pl.textContent=i+1;
+   const col=i<per?0:1,r=col?i-per:i;const x=col*(colW+gap),y=(hd+hg)*rh+r*(1+g)*rh;
+   el.style.width=colW+'px';el.style.transform=`translate(${x}px,${y}px)`;
+   const got=recv[p];const isTop=got!=null&&got===topV;
+   el.classList.toggle('vt',!!c.voteTag&&p===cv);
+   el.classList.toggle('got',got!=null&&!isTop);el.classList.toggle('tw',isTop);
+   const tv=tele&&tele.code===p;el.classList.toggle('rv',!!tv&&tele.stage!=='count');
+   const dn=(s.phase==='tele'||s.phase==='final')&&s.revealed.includes(p)&&!tv;el.classList.toggle('dn',dn);
+   el.classList.toggle('wn',winnerOn&&i===0);
+   el.classList.toggle('ld',!!c.lead&&i===0&&sc[p]>0&&!winnerOn&&s.phase!=='tele');
+   const pp=el._pp;if(tv){pp.textContent='+'+tele.pts;pp.className='pp tv '+(tele.stage==='badge'?'on':'mg')}else if(got!=null){pp.textContent=got;pp.className='pp on'}else pp.className='pp';
+   const dur=(quiet||el._new)?0:(tv&&tele.stage==='count')?1300:500;tween(el,sc[p],dur);el._new=false});
+  /* header */
+  cnEl.textContent=c.showName?s.name:'';cnEl.hidden=!c.showName;
+  stEl.textContent=s.phase==='jury'?L.jury:s.phase==='juryres'?L.juryres:s.phase==='tele'?L.tele:L.final;
+  if(cv){const i=s.cur,nn=s.order.length;const dots=c.nowBar==='bar'||nn>60?`<div class="bar"><i style="width:${(i/nn*100).toFixed(1)}%"></i></div>`:`<div class="dots">${s.order.map((v,j)=>`<i class="${j<i?'y':j===i?'c':''}"></i>`).join('')}</div>`;
+   nowEl.innerHTML=flag(cv,true)+`<div class="nt"><div class="nl">${esc(L.now)}</div><div class="nn">${esc(nameOf(cv,lang))}</div></div><div class="nc"><div class="ct">${esc(L.juryN(i+1,nn))}</div>${dots}</div>`;nowEl.classList.remove('off')}
+  else if(s.phase==='tele'){const k=s.revealed.length,nn=s.parts.length;const who=tele?tele.code:revealOrder().find(p=>!s.revealed.includes(p));
+   nowEl.innerHTML=(who?flag(who,true):'')+`<div class="nt"><div class="nl">${esc(tele?L.tele:L.next)}</div><div class="nn">${esc(who?nameOf(who,lang):'')}</div></div><div class="nc"><div class="ct">${esc(L.tvN(k,nn))}</div><div class="bar"><i style="width:${(k/nn*100).toFixed(1)}%"></i></div></div>`;nowEl.classList.remove('off')}
+  else nowEl.classList.add('off');
+  /* points still to award */
+  const awTop=(hd+hg+per*(1+g)-g+.34)*rh;awEl.style.top=awTop+'px';awEl.style.width=BW+'px';
+  if(c.toAward&&cv){const vals=voterVals(cv);const sh=s.shown[cv]||[];const left=vals.filter(x=>!sh.includes(x)).sort((a,b)=>a-b);const key=cv+':'+left.join(',');if(awEl._k!==key){awEl._k=key;awEl.innerHTML=left.map(x=>`<i class="${x===vals[0]?'tp':''}">${x}</i>`).join('')}awEl.style.opacity=1}
+  else{awEl.style.opacity=0;awEl._k=''}
+  /* winner card */
+  if(s.phase==='final'){const w=sorted[0];const jt=juryTotalsOf(s)[w]||0,tv=+s.tele[w]||0;const e=s.entries[w];
+   const html=`<div class="k">${esc(L.winner)}</div>${flag(w,true)}<div class="n">${esc(nameOf(w,lang))}</div>${e?`<div class="en">${esc(e[0])} – „${esc(e[1])}“</div>`:''}<div class="d">${esc(L.pts(sc[w]))}${esc(L.det(jt,tv))}</div>`;if(wcEl._h!==html){wcEl._h=html;wcEl.innerHTML=html}}
+  winEl.classList.toggle('on',s.phase==='final'&&!tele&&c.winner&&s.showWin);
+ }
+ new ResizeObserver(()=>{if(ST){rowsEl.classList.add('nt');render(ST,true);requestAnimationFrame(()=>requestAnimationFrame(()=>rowsEl.classList.remove('nt')))}}).observe(stage);
+ stage.addEventListener('click',e=>{const r=e.target.closest('.row');if(r&&host.onRow)host.onRow(r.dataset.code)});
+ return{render,stage}
+}
+function juryTotalsOf(s){const t={};s.parts.forEach(p=>t[p]=0);for(const v of s.order){const g=s.jury[v]||{};for(const x in g){const r=g[x];if(r in t&&r!==v)t[r]+=+x}}return t}
+
+/* ============ BOARD WINDOW ============ */
+if(IS_BOARD){
+ document.getElementById('panel').remove();const app=$('#app');app.classList.add('bonly');
+ S=loadLocal()||Object.assign(defState(),{waiting:true});document.body.dataset.pal=S.cfg.theme;
+ const B=makeBoard($('#boardHost'));B.render(S,true);
+ const take=s=>{S=tidy(s);document.body.dataset.pal=S.cfg.theme;B.render(S)};
+ if(bc){bc.onmessage=e=>{const m=e.data;if(m&&m.t==='state')take(m.s)};bc.postMessage({t:'hello'});setInterval(()=>bc.postMessage({t:'ping'}),2000)}
+ addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!bc){try{take(JSON.parse(e.newValue))}catch(x){}}});
+ const hint=document.createElement('div');hint.className='fshint';hint.textContent='F = full screen · or double-click';$('#boardHost').appendChild(hint);
+ let idleT;const wake=()=>{document.body.classList.remove('idle');hint.style.opacity=document.fullscreenElement?0:1;clearTimeout(idleT);idleT=setTimeout(()=>{document.body.classList.add('idle');hint.style.opacity=0},2500)};wake();
+ addEventListener('mousemove',wake);
+ const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+ addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')fs()});addEventListener('dblclick',fs);
+}
+
+/* ============ CONTROL WINDOW ============ */
+else{
+S=loadLocal()||defState();
+const hist=[];let tab=S.parts.length?(S.phase==='jury'?'jury':'tele'):'setup',armed=null,filter='',openSec={},sTab='main';
+const B=makeBoard($('#boardHost'));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage({t:'state',s:S})}catch(e){}}
+let renderQ=0;
+function renderAll(){B.render(S);document.body.dataset.pal=S.cfg.theme;cancelAnimationFrame(renderQ);renderQ=requestAnimationFrame(renderPanel)}
+function commit(fn,undo=true){if(undo){hist.push(JSON.stringify(S));if(hist.length>150)hist.shift()}fn();save();renderAll()}
+function fx(o){S.fx=Object.assign({id:uid()},o)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3400)}
+function undo(){if(!hist.length){toast('Nothing to undo.');return}S=tidy(JSON.parse(hist.pop()));fx({type:'undo'});save();renderAll()}
+
+/* ---- modal ---- */
+function modal(html,cls){$('#modal').innerHTML=`<div class="ov"><div class="md ${cls||''}">${html}</div></div>`;const ov=$('#modal .ov');ov.addEventListener('mousedown',e=>{if(e.target===ov)closeModal()});return ov}
+function closeModal(){$('#modal').innerHTML=''}
+function ask(title,text,ok){return new Promise(res=>{const ov=modal(`<div class="mh"><h2>${esc(title)}</h2></div><div class="mb"><p class="note" style="font-size:15px;color:inherit">${esc(text)}</p></div><div class="mf2"><button class="btn gh" data-r="0">Cancel</button><button class="btn pri" data-r="1">${esc(ok||'Confirm')}</button></div>`,'sm');ov.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){closeModal();res(b.dataset.r==='1')}});ov.querySelector('.pri').focus()})}
+
+/* ---- contest actions ---- */
+function resetPoints(s){s.jury={};s.shown={};s.cur=0;s.phase='jury';s.tele={};s.revealed=[];s.showWin=true}
+function loadSample(){commit(()=>{const cfg=S.cfg;S=defState();S.cfg=cfg;S.name=SAMPLE.name;S.parts=SAMPLE.entries.map(e=>e[0]);SAMPLE.entries.forEach(e=>S.entries[e[0]]=[e[1],e[2]]);S.extras=SAMPLE.extras.slice();S.order=shuffle([...S.parts,...S.extras]);fx({type:'load'})});armed=null;toast('Sample loaded: Eurovision 2025 Grand Final.')}
+function setPart(c,role){if(lockParts()){toast('You cannot change the participants during the show. Use “Clear all points” first.');return}commit(()=>{S.parts=S.parts.filter(x=>x!==c);S.extras=S.extras.filter(x=>x!==c);if(role==='p')S.parts.push(c);if(role==='x')S.extras.push(c);if(role)!S.order.includes(c)&&S.order.push(c);else{S.order=S.order.filter(x=>x!==c);delete S.entries[c]}fx({type:'load'})})}
+const lockParts=()=>anyPoints()||sim;
+
+/* jury */
+function nextUnassigned(v){const g=given(v);return giveOrder(v).find(x=>!g[x])}
+function giveTo(code){const v=curVoter();if(!v){toast('Nobody is voting right now.');return}if(sim){toast('A computer show is running – stop it first.');return}
+ if(!S.parts.includes(code))return;if(code===v){toast(nameOf(v)+' cannot vote for itself.');return}
+ let val=armed!=null&&voterVals(v).includes(armed)?armed:nextUnassigned(v);if(val==null){toast('All scores from this jury are given – click a score first to change it.');return}
+ commit(()=>{const g=S.jury[v]||(S.jury[v]={});for(const k in g)if(g[k]===code&&+k!==val){delete g[k];S.shown[v]=shownOf(v).filter(x=>x!==+k)}g[val]=code;afterGive(v,val)});
+ armed=nextUnassigned(v)??null;renderPanel()}
+function afterGive(v,val){const vals=voterVals(v),sh=S.shown[v]||(S.shown[v]=[]);
+ if(S.cfg.low==='all'){if(!sh.includes(val))sh.push(val);fx({type:'pts',voter:v,vals:[val],top:vals[0]});ptsSound(v,val);return}
+ const all=vals.every(x=>S.jury[v][x]);
+ if(all&&!sh.length){const big=vals.slice(0,Math.min(bigCount(),vals.length));const low=vals.filter(x=>!big.includes(x));sh.push(...low);if(low.length){fx({type:'pts',voter:v,vals:low,top:vals[0]});sfx('low')}}
+ else if(sh.includes(val)){fx({type:'pts',voter:v,vals:[val],top:null})}}
+function revealNext(){if(S.phase==='tele'){teleNext();return}const v=curVoter();if(!v)return;const pb=pendingBig(v);if(!pb.length){toast(complete(v)?'All of this jury’s points are already on the scoreboard.':'The scoreboard waits until all scores are given.');return}
+ commit(()=>{S.shown[v].push(pb[0]);fx({type:'pts',voter:v,vals:[pb[0]],top:voterVals(v)[0]})});ptsSound(v,pb[0])}
+function showAll(v,silent){const g=given(v);const sh=S.shown[v]||(S.shown[v]=[]);const add=Object.keys(g).map(Number).filter(x=>!sh.includes(x));if(!add.length)return false;sh.push(...add);if(!silent)fx({type:'pts',voter:v,vals:add,top:voterVals(v)[0]});return true}
+function goJury(i){commit(()=>{const v=curVoter();if(v)showAll(v,true);S.cur=Math.max(0,Math.min(i,S.order.length));S.phase=S.cur>=S.order.length?'juryres':'jury';fx({type:'next'})});const v=curVoter();armed=v?nextUnassigned(v)??null:null}
+function nextJury(){if(S.phase!=='jury')return;if(!S.order.length){toast('Add countries in Setup first.');return}goJury(S.cur+1)}
+function prevJury(){if(S.phase==='juryres')goJury(S.order.length-1);else if(S.phase==='jury'&&S.cur>0)goJury(S.cur-1)}
+function randomJury(){const v=curVoter();if(!v)return;commit(()=>{fillJury(v);S.shown[v]=[];const vals=voterVals(v);if(S.cfg.low==='all'){S.shown[v]=vals.slice();fx({type:'pts',voter:v,vals,top:vals[0]})}else{const big=vals.slice(0,Math.min(bigCount(),vals.length));const low=vals.filter(x=>!big.includes(x));S.shown[v]=low;fx({type:'pts',voter:v,vals:low,top:null})}});sfx('low');armed=null}
+function clearJury(){const v=curVoter();if(!v)return;commit(()=>{delete S.jury[v];delete S.shown[v];fx({type:'next'})});armed=nextUnassigned(v)??null}
+
+/* televote */
+function teleStart(force){const issues=teleIssues();if(issues.length&&!force){ask('Start the televote reveal anyway?','Not everything is ready: '+issues.join(' · '),'Start anyway').then(ok=>ok&&teleStart(true));return}
+ commit(()=>{S.order.forEach(v=>showAll(v,true));S.phase='tele';S.cur=S.order.length;S.revealed=[];S.showWin=true;fx({type:'next'})});tab='tele';renderPanel()}
+function teleNext(){if(S.phase!=='tele')return;const nx=revealOrder().find(p=>!S.revealed.includes(p));if(!nx)return;const pts=+S.tele[nx]||0;
+ commit(()=>{S.revealed.push(nx);fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
+ const r=juryTotals(false);sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele');if(S.phase==='final'){autoStop();setTimeout(()=>sfx('win'),3000)}}
+function teleAll(){if(S.phase!=='tele')return;commit(()=>{S.revealed=S.parts.slice();S.phase='final';fx({type:'next'})});autoStop();sfx('win')}
+function backToEdit(){autoStop();commit(()=>{S.revealed=[];S.phase=S.order.length&&S.order.every(complete)?'juryres':'jury';S.cur=S.phase==='juryres'?S.order.length:Math.min(S.cur,S.order.length-1);if(S.cur<0)S.cur=0;fx({type:'next'})})}
+function teleIssues(){const out=[];const inc=S.order.filter(v=>!complete(v)).length;if(inc)out.push(inc===1?'1 jury hasn’t finished voting':inc+' juries haven’t finished voting');
+ const ti=teleInfo();const blank=S.parts.filter(p=>S.tele[p]==null||S.tele[p]==='').length;if(blank)out.push(blank===1?'1 country has no televote points yet':blank+' countries have no televote points yet');
+ if(ti.left>0)out.push(ti.left+' televote points still to give');if(ti.left<0)out.push((-ti.left)+' televote points too many');
+ S.parts.forEach(p=>{if((+S.tele[p]||0)>ti.cap(p))out.push(nameOf(p)+': more than the maximum of '+ti.cap(p))});return out}
+let autoT=null,autoLeft=0;
+function autoStart(){autoStop();autoLeft=5;autoT=setInterval(()=>{autoLeft--;if(autoLeft<=0){autoLeft=5;teleNext()}else renderPanel()},1000);renderPanel()}
+function autoStop(){if(autoT){clearInterval(autoT);autoT=null;renderPanel()}}
+
+/* computer show */
+let sim=null;
+function simPlan(){const A=[];S.order.forEach((v,i)=>{A.push({t:'jury',i,d:1500});const vals=voterVals(v);const bc2=S.cfg.low==='all'?3:bigCount();const big=vals.slice(0,Math.min(bc2,vals.length));const low=vals.filter(x=>!big.includes(x));if(low.length)A.push({t:'show',v,vals:low,d:1900});big.slice().sort((a,b)=>a-b).forEach(x=>A.push({t:'show',v,vals:[x],d:x===vals[0]?3700:1900}))});
+ A.push({t:'juryres',d:3800});if(sim&&sim.split)A.push({t:'wait'});A.push({t:'tele',d:1600});S.parts.forEach(()=>A.push({t:'reveal',d:3400}));return A}
+function simStart(){if(S.parts.length<2||!S.order.length){toast('Add at least 2 countries first.');return}
+ commit(()=>{ensureQ(true);resetPoints(S);S.order.forEach(fillJury);fillTele();fx({type:'next'})});
+ sim={i:0,paused:false,manual:!!simOpt.manual,split:!!simOpt.split,speed:simOpt.speed||1,timer:null,waiting:false};sim.plan=simPlan();tab='jury';simSched(400)}
+function simSched(d){clearTimeout(sim.timer);if(sim.paused||sim.manual||sim.waiting){renderPanel();return}sim.timer=setTimeout(simStep,d/sim.speed);renderPanel()}
+function simStep(){if(!sim)return;const a=sim.plan[sim.i++];if(!a){simStop(true);return}
+ if(a.t==='jury')commit(()=>{S.cur=a.i;S.phase='jury';fx({type:'next'})},false);
+ else if(a.t==='show'){commit(()=>{const sh=S.shown[a.v]||(S.shown[a.v]=[]);sh.push(...a.vals);fx({type:'pts',voter:a.v,vals:a.vals,top:voterVals(a.v)[0]})},false);ptsSound(a.v,Math.max(...a.vals))}
+ else if(a.t==='juryres')commit(()=>{S.phase='juryres';S.cur=S.order.length;fx({type:'next'})},false);
+ else if(a.t==='wait'){sim.waiting=true;renderPanel();return}
+ else if(a.t==='tele')commit(()=>{S.phase='tele';S.revealed=[];fx({type:'next'})},false);
+ else if(a.t==='reveal')teleNext();
+ if(sim.i>=sim.plan.length){setTimeout(()=>simStop(true),400);return}
+ simSched(a.d)}
+function simStop(done){if(!sim)return;clearTimeout(sim.timer);sim=null;renderPanel();if(done)toast('The show has finished.')}
+const simOpt={manual:false,split:false,speed:1};
+
+/* ---- panel rendering ---- */
+const ICON={prev:'<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>',undo:'<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',dice:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',skip:'<svg viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM19 5v14"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',shuffle:'<svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',trophy:'<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'};
+const sec=(id,title,small,body,openDef)=>{const o=openSec[id]!==undefined?openSec[id]:openDef;return `<details class="sec" data-sec="${id}" ${o?'open':''}><summary>${title}${small?`<small>${small}</small>`:''}</summary><div class="sb">${body}</div></details>`};
+
+function renderPanel(){
+ const ae=document.activeElement,aid=ae&&ae.id,sel=ae&&ae.selectionStart;
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ const sb=$('#simbar');if(sim){const a=sim.plan[sim.i];sb.hidden=false;sb.innerHTML=`<span>Computer show · ${sim.waiting?'waiting for the televote':S.phase==='tele'?'televote':S.phase==='juryres'?'jury results':'jury '+Math.min(S.cur+1,S.order.length)+' of '+S.order.length}${sim.paused?' · paused':''}</span>${sim.waiting?`<button class="btn pri" data-a="simGo" style="min-height:32px;padding:4px 10px">${ICON.phone}Start televote</button>`:''}${sim.manual&&!sim.waiting?`<button class="btn pri" data-a="simNext" style="min-height:32px;padding:4px 10px">Next (Space)</button>`:''}<button class="ib" data-a="simPause" title="${sim.paused?'Resume':'Pause'}">${sim.paused?ICON.play:ICON.pause}</button><button class="ib" data-a="simSkip" title="Skip ahead">${ICON.skip}</button><button class="ib" data-a="simStop" title="Stop">${ICON.stop}</button>`}else sb.hidden=true;
+ const pb=$('#pbody');pb.innerHTML=tab==='setup'?pSetup():tab==='jury'?pJury():pTele();
+ if(aid){const el=document.getElementById(aid);if(el){el.focus();try{if(sel!=null)el.setSelectionRange(sel,sel)}catch(e){}}}
+ const lk=$('#link');const on=Date.now()-lastPing<5000;lk.textContent=on?'Scoreboard linked':'One screen';lk.classList.toggle('on',on);
+}
+function countryList(){const f=filter.trim().toLowerCase();const lock=lockParts();
+ const all=[...C.map(c=>c[0]),...Object.keys(S.customs)];
+ return all.filter(c=>S.cfg.packs==='all'||!BY[c]||BY[c][3]==='e'||S.parts.includes(c)||S.extras.includes(c)).filter(c=>!f||nameOf(c).toLowerCase().includes(f)||nameOf(c,'en').toLowerCase().includes(f)||c.toLowerCase()===f).map(c=>{const p=S.parts.includes(c),x=S.extras.includes(c);
+  return `<div class="li"><span class="mf">${flag(c,true)}</span><span class="t">${esc(nameOf(c))}</span><button class="chip ${p?'on':''}" data-a="role" data-c="${c}" data-r="${p?'':'p'}" ${lock?'disabled':''} title="On the scoreboard – competes and votes">On board</button><button class="chip ${x?'on2':''}" data-a="role" data-c="${c}" data-r="${x?'':'x'}" ${lock?'disabled':''} title="Votes only – not on the scoreboard">Voter only</button></div>`}).join('')||'<p class="note">No countries found.</p>'}
+function ordList(kind){const arr=kind==='run'?S.parts:S.order;const lock=lockParts()&&kind==='run';
+ return arr.map((c,i)=>{const e=S.entries[c];return `<div class="li" draggable="${lock?'false':'true'}" data-drag="${kind}" data-i="${i}"><span class="n">${i+1}</span><span class="mf">${flag(c,true)}</span><span class="t">${esc(nameOf(c))}${e?`<small>${esc(e[0])} – ${esc(e[1])}</small>`:''}${kind==='vote'&&S.extras.includes(c)?'<small>voter only</small>':''}</span><button class="mini" data-a="mv" data-k="${kind}" data-i="${i}" data-d="-1" title="Move up" ${lock?'disabled':''}>↑</button><button class="mini" data-a="mv" data-k="${kind}" data-i="${i}" data-d="1" title="Move down" ${lock?'disabled':''}>↓</button></div>`}).join('')||'<p class="note">Empty so far.</p>'}
+function pSetup(){const lock=lockParts();
+ let h=sec('contest','Contest','',`<label class="lbl" for="cname">Contest name (shown on the scoreboard)</label><input class="inp" id="cname" value="${esc(S.name)}" maxlength="80">
+  <div class="row2" style="margin-top:10px"><button class="btn" data-a="sample">Sample: Eurovision 2025</button><button class="btn gh" data-a="empty">Empty contest</button><button class="btn warn" data-a="clear">Clear all points</button></div>
+  <p class="note">The sample loads the Eurovision 2025 Grand Final (26 finalists + 11 more voting countries). Data: Wikipedia, CC BY-SA 4.0.</p>`,true);
+ h+=sec('mode','Show mode','',`<div class="seg"><button class="${S.mode==='live'?'on':''}" data-a="mode" data-v="live">Live</button><button class="${S.mode==='ai'?'on':''}" data-a="mode" data-v="ai">Computer</button></div>
+  ${S.mode==='live'?'<p class="note">You give each jury’s points yourself on the <b>Jury vote</b> tab and they appear on the scoreboard straight away. Then you run the televote reveal.</p>':`<p class="note">The computer invents realistic jury and televote points and plays the whole show by itself (or step by step).</p>
+  <label class="lbl">Jury–televote agreement</label><div class="rng"><input type="range" min="30" max="90" step="5" value="${S.cfg.agree}" data-cfg="agree"><output>${S.cfg.agree} %</output></div>
+  <label class="lbl">Bloc voting (neighbours and friends)</label><div class="rng"><input type="range" min="10" max="90" step="5" value="${S.cfg.bloc}" data-cfg="bloc"><output>${S.cfg.bloc} %</output></div>
+  <div class="opt"><span>Pause before the televote</span><button class="tg2 ${simOpt.split?'on':''}" data-a="simo" data-k="split" aria-label="Pause before the televote"></button></div>
+  <div class="opt"><span>Advance manually (Space)</span><button class="tg2 ${simOpt.manual?'on':''}" data-a="simo" data-k="manual" aria-label="Advance manually"></button></div>
+  <div class="opt"><span>Speed</span><div class="seg">${[.5,1,2,4].map(v=>`<button class="${simOpt.speed===v?'on':''}" data-a="speed" data-v="${v}">${v}×</button>`).join('')}</div></div>
+  <div class="row2" style="margin-top:10px">${sim?`<button class="btn warn" data-a="simStop">${ICON.stop}Stop the show</button>`:`<button class="btn pri" data-a="simStart">${ICON.play}Generate points & run</button>`}</div>`}`,true);
+ h+=sec('parts','Participants',`${S.parts.length} on the scoreboard · ${S.extras.length} voter only`,`${lock?'<p class="note" style="margin:0 0 8px">🔒 Locked during the show. Click <b>Clear all points</b> if you want to change the participants.</p>':''}
+  <div class="row2"><input class="inp" id="filter" placeholder="Filter countries…" value="${esc(filter)}"><div class="seg" style="flex:none"><button class="${S.cfg.packs!=='all'?'on':''}" data-a="pack" data-v="e">Eurovision</button><button class="${S.cfg.packs==='all'?'on':''}" data-a="pack" data-v="all">World</button></div></div>
+  <div class="list" id="clist">${countryList()}</div>
+  <label class="lbl" for="custom">Not on the list? Type a name</label><div class="row2"><input class="inp" id="custom" maxlength="40" placeholder="e.g. Moravia" ${lock?'disabled':''}><button class="btn" data-a="addCustom" style="flex:none" ${lock?'disabled':''}>Add</button></div>`,!S.parts.length);
+ h+=sec('run','Running order',`${S.parts.length} on the scoreboard`,`<div class="row2"><button class="btn gh" data-a="shuf" data-k="run" ${lock?'disabled':''}>${ICON.shuffle}Shuffle order</button></div><div class="list">${ordList('run')}</div><p class="note">Drag with the mouse, or use the arrows.</p>`,false);
+ h+=sec('vote','Voting order',`${S.order.length} juries`,`<div class="row2"><button class="btn gh" data-a="shuf" data-k="vote">${ICON.shuffle}Shuffle order</button></div><div class="list">${ordList('vote')}</div>`,false);
+ h+=sec('io','Import / export a contest','',`<div class="row2"><button class="btn" data-a="export">Export (copy)</button><button class="btn" data-a="import">Import</button><button class="btn" data-a="saveNow">Add to saved contests</button></div><div class="list" style="max-height:200px">${savedList()}</div>`,false);
+ h+=DESK?sec('mon','Second screen (projector, TV)','',`<p class="note" style="margin:0">Click the <b>monitor button</b> at the top (or press <kbd>Ctrl+Shift+B</kbd>). With a second monitor or projector connected, the scoreboard opens there in full screen by itself; with one screen it opens as a normal window. Close it with the same button or <kbd>Ctrl+Shift+W</kbd>.</p><div class="row2" style="margin-top:10px"><button class="btn pri" data-a="screen">${deskBoard?'Close the Scoreboard window':'Open the Scoreboard window'}</button></div>`,false):sec('mon','Second screen (projector, TV)','',`<ol class="note" style="padding-left:18px;margin:0"><li>Open <b>the same link of this app</b> in a new browser window and add <b>#board</b> to the end of the address.</li><li>Drag that window to the projector or TV and press <kbd>F</kbd> (full screen).</li><li>Run the show from this window – every score appears on the scoreboard instantly. The top bar then says “Scoreboard linked”.</li></ol><p class="note">Only one screen? Press <kbd>B</kbd> – this window shows only the scoreboard; press <kbd>B</kbd> again to come back.</p>`,false);
+ h+=sec('keys','Keyboard','',`<div class="kbd"><kbd>1–9, 0, −, =</kbd><span>pick 1–9, 10, 11, 12 points</span><kbd>→ / PgDn</kbd><span>next jury</span><kbd>← / PgUp</kbd><span>previous jury</span><kbd>Space</kbd><span>reveal the next points / next televote country</span><kbd>R</kbd><span>fill this jury randomly</span><kbd>Ctrl+Z</kbd><span>undo</span><kbd>B</kbd><span>scoreboard only</span><kbd>F</kbd><span>full screen</span><kbd>Esc</kbd><span>close a window / leave scoreboard-only view</span></div>`,false);
+ return h}
+function savedList(){let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(e){}if(!L.length)return '<p class="note">No saved contests yet.</p>';return L.map((x,i)=>`<div class="li"><span class="t">${esc(x.name)}<small>${esc(x.date)} · ${x.data.parts.length} on the scoreboard</small></span><button class="chip" data-a="openSaved" data-i="${i}">Open</button><button class="mini" data-a="delSaved" data-i="${i}" title="Delete">${'×'}</button></div>`).join('')}
+
+function pJury(){
+ if(S.parts.length<2)return `<div class="box"><p class="note" style="margin:0">Add at least 2 countries in <b>Setup</b> first, or load the sample.</p><div class="row2" style="margin-top:10px"><button class="btn pri" data-a="sample">Load the Eurovision 2025 sample</button></div></div>`;
+ if(S.phase==='tele'||S.phase==='final')return `<div class="box"><p class="note" style="margin:0">The televote reveal is running. Go to <b>Televote → Back to editing</b> to change jury votes.</p></div>`;
+ const v=curVoter();
+ if(!v){const jt=juryTotals(false);const lead=S.parts.slice().sort((a,b)=>jt[b]-jt[a])[0];return `<div class="vcard">${flag(lead,true)}<div><div class="k">Jury vote complete · leader</div><div class="v">${esc(nameOf(lead))}</div><div class="tg">${pe(jt[lead])}</div></div></div><div class="row2"><button class="btn gh" data-a="prev">${ICON.prev}Previous jury</button><button class="btn pri" data-a="goTele">${ICON.phone}Go to televote</button></div>${allJuries()}`}
+ const vals=giveOrder(v),g=given(v),sh=shownOf(v);if(armed!=null&&!vals.includes(armed))armed=null;if(armed==null)armed=nextUnassigned(v)??null;
+ const isP=S.parts.includes(v);const cnt=vals.length;const split=cnt>5?Math.floor(cnt/2):cnt;const rowsP=[vals.slice(0,split),vals.slice(split)].filter(r=>r.length);
+ const pill=x=>`<button class="pill ${g[x]?'giv':''} ${armed===x?'arm':''} ${sh.includes(x)?'sh':''}" data-a="arm" data-v="${x}"><b>${x}</b>${g[x]?`<span class="mf" style="width:22px;height:15px">${flag(g[x],true)}</span><small>${esc(nameOf(g[x]))}</small>`:'<small>—</small>'}</button>`;
+ const pend=pendingBig(v);const allG=vals.every(x=>g[x]);
+ let note='';if(S.cfg.low!=='all'){if(!allG)note=`The scoreboard waits until all ${cnt} scores are given (${Object.keys(g).filter(k=>vals.includes(+k)).length} so far). Then the low points appear together and the highest one by one.`;else if(pend.length)note=`Still to reveal: <b>${pend.join(', ')}</b> – click “Reveal on scoreboard” or press Space.`;else note='All of this jury’s points are on the scoreboard.'}
+ const jt=juryTotals(false);
+ return `<div class="vcard">${flag(v,true)}<div style="flex:1"><div class="k">Now voting · jury ${S.cur+1} of ${S.order.length}</div><div class="v">${esc(nameOf(v))}</div><div class="tg">${isP?'Participant – cannot vote for itself':'Voting only – not on the scoreboard'}</div></div></div>
+ <div class="pills">${rowsP.map(r=>`<div>${r.map(pill).join('')}</div>`).join('')}</div>
+ <p class="hint">${armed!=null?`Giving <b>${pe(armed)}</b> – pick a country below or click its row on the scoreboard.`:`All scores given. Click a score to change who gets it.`}${note?'<br>'+note:''}</p>
+ <div class="row2"><button class="btn gh" data-a="prev" ${S.cur===0?'disabled':''}>${ICON.prev}Previous</button><button class="btn" data-a="undo">${ICON.undo}Undo</button><button class="btn" data-a="rand">${ICON.dice}Fill randomly</button><button class="btn gh" data-a="clearJ">Clear jury</button></div>
+ ${S.cfg.low!=='all'?`<div class="row2" style="margin-top:8px"><button class="btn" data-a="reveal" ${pend.length?'':'disabled'}>${ICON.eye}Reveal on scoreboard${pend.length?' ('+pend[0]+')':''}</button><button class="btn gh" data-a="showAll" ${allG&&pend.length?'':'disabled'}>Show all points now</button></div>`:''}
+ <div class="row2" style="margin-top:8px"><button class="btn pri" data-a="next">${S.cur+1<S.order.length?'Next jury':'Show jury results'}${ICON.next}</button></div>
+ <h3 style="margin:16px 2px 4px;font-size:14px">Give to</h3>
+ <div class="give">${S.parts.map(p=>{const gv=Object.keys(g).find(k=>g[k]===p);return `<button class="gv" data-a="give" data-c="${p}" ${p===v?'disabled title="Voting now – can’t give points to itself"':''}><span class="mf">${flag(p,true)}</span><span class="t">${esc(nameOf(p))}</span>${gv?`<span class="p">${gv}</span>`:`<span class="s">${jt[p]}</span>`}</button>`}).join('')}</div>
+ ${allJuries()}`}
+function allJuries(){const done=S.order.filter(complete).length;return sec('alljur','All juries',`${done} of ${S.order.length} complete`,`<div class="list">${S.order.map((v,i)=>{const n=Object.keys(given(v)).length;return `<div class="li" style="cursor:pointer" data-a="jump" data-i="${i}"><span class="n">${i+1}</span><span class="mf">${flag(v,true)}</span><span class="t">${esc(nameOf(v))}</span><span class="done ${complete(v)?'ok':n?'part':''}"></span>${i===S.cur&&S.phase==='jury'?'<small style="color:rgb(var(--a2));font-weight:700">NOW</small>':''}</div>`}).join('')}</div>`,false)}
+
+function pTele(){
+ if(S.parts.length<2)return `<div class="box"><p class="note" style="margin:0">Add at least 2 countries in <b>Setup</b> first.</p></div>`;
+ const ti=teleInfo(),jt=juryTotals(false),iss=teleIssues(),rev=S.phase==='tele'||S.phase==='final';
+ const rows=S.parts.slice().sort((a,b)=>jt[b]-jt[a]||S.parts.indexOf(a)-S.parts.indexOf(b));
+ let h=`<div class="box"><h3>Televote maths</h3><div class="maths"><span>Voting countries</span><b>${S.order.length}${S.rotw?' + Rest of the World':''}</b><span>Televote points in total</span><b>${ti.total}</b><span>Entered</span><b>${ti.entered} of ${ti.total}</b><span>Still to give</span><b class="${ti.left===0?'ok':'bad'}">${ti.left}</b><span>Max per country</span><b>${ti.top} × ${S.order.length-(S.parts.includes(S.order[0])?1:0)+(S.rotw?1:0)}</b></div>
+  <div class="opt" style="border:0;padding-bottom:0"><span>Rest of the World counts as one extra televote country</span><button class="tg2 ${S.rotw?'on':''}" data-a="rotw" ${rev?'disabled':''} aria-label="Rest of the World"></button></div></div>`;
+ h+=`<div class="box"><h3>Checks</h3>${iss.length?`<ul class="chk">${iss.map(t=>`<li class="bad">${esc(t)}</li>`).join('')}</ul>`:'<p class="chk ok" style="padding:0">Everything adds up.</p>'}</div>`;
+ if(!rev)h+=`<div class="box"><h3>Control</h3><div class="seg"><button class="${!S.cfg.revealAuto?'on':''}" data-a="rmode" data-v="0">Reveal manually</button><button class="${S.cfg.revealAuto?'on':''}" data-a="rmode" data-v="1">Reveal automatically</button></div><div class="row2" style="margin-top:10px"><button class="btn" data-a="tfill">${ICON.dice}Fill randomly</button><button class="btn gh" data-a="tclear">Clear points</button></div><div class="row2" style="margin-top:8px"><button class="btn pri" data-a="tstart">${ICON.phone}Start televote reveal</button></div><p class="note">Countries are revealed starting from the lowest jury score (you can change this in Settings).</p></div>`;
+ else{const nx=revealOrder().find(p=>!S.revealed.includes(p));
+  h+=`<div class="box"><h3>${S.phase==='final'?'Final result':'Reveal'}</h3>${S.phase==='final'?(()=>{const fin=S.parts.map(p=>[p,jt[p]+(+S.tele[p]||0)]).sort((a,b)=>b[1]-a[1]);return `<p class="note" style="margin:0 0 10px;font-size:15px;color:inherit">${ICON.trophy.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px;fill:none;stroke:#ffd75e;stroke-width:2"')} Winner: <b>${esc(nameOf(fin[0][0]))}</b> · ${pe(fin[0][1])}</p><div class="row2"><button class="btn" data-a="winTg">${S.showWin?'Hide winner card':'Show winner card'}</button><button class="btn gh" data-a="back">Back to editing</button></div>`})():
+  `<div class="row2"><button class="btn pri" data-a="tnext">${ICON.eye}Reveal ${esc(nameOf(nx))}</button></div><div class="row2" style="margin-top:8px">${autoT?`<button class="btn" data-a="autoStop">${ICON.pause}Pause · next country in ${autoLeft} s</button>`:`<button class="btn" data-a="autoGo">${ICON.play}Reveal automatically</button>`}<button class="btn gh" data-a="tall">Reveal all</button><button class="btn gh" data-a="back">Back to editing</button></div><p class="note">${S.revealed.length} of ${S.parts.length} revealed · Space = next country</p>`}</div>`}
+ h+=`<div class="box" style="padding:10px 8px"><h3 style="padding:0 6px">Televote points</h3><table class="tv"><thead><tr><th class="num">#</th><th>Country</th><th class="num">Jury</th><th class="num">Televote</th></tr></thead><tbody>${rows.map((p,i)=>{const t=S.tele[p];const over=(+t||0)>ti.cap(p);return `<tr class="${rev&&S.revealed.includes(p)?'rv':''}"><td class="num">${i+1}</td><td><div class="tvc"><span class="mf">${flag(p,true)}</span>${esc(nameOf(p))}</div></td><td class="num">${jt[p]}</td><td>${rev?`<div class="step"><b>${t==null||t===''?'–':+t}</b></div>`:`<div class="step"><button data-a="tstep" data-c="${p}" data-d="-10">−10</button><button data-a="tstep" data-c="${p}" data-d="-1">−1</button><input id="tv_${p}" inputmode="numeric" class="${over?'over':''}" value="${t==null?'':esc(t)}" data-tv="${p}" aria-label="Televote points for ${esc(nameOf(p))}"><button data-a="tstep" data-c="${p}" data-d="1">+1</button><button data-a="tstep" data-c="${p}" data-d="10">+10</button></div>`}</td></tr>`}).join('')}</tbody></table></div>`;
+ return h}
+
+/* ---- settings ---- */
+function settings(){const c=S.cfg;const locked=anyPoints()||!!sim;
+ const tg=(k,l)=>`<div class="opt"><span>${l}</span><button class="tg2 ${c[k]?'on':''}" data-set="${k}" data-tg="1" aria-label="${esc(l)}"></button></div>`;
+ const sg=(k,l,opts)=>`<div class="opt"><span>${l}</span><div class="seg">${opts.map(([v,t])=>`<button class="${String(c[k])===String(v)?'on':''}" data-set="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+ const tabs=[['main','Main'],['vis','Visual'],['vote','Voting']];
+ let b='';
+ if(sTab==='main')b=`<label class="lbl" for="sname">Contest name</label><input class="inp" id="sname" value="${esc(S.name)}" maxlength="80">`+sg('boardLang','Scoreboard language',[['en','English'],['cs','Czech']])+tg('sfx','Sound effects')+`<div class="opt"><span>Sound effects volume</span><div class="rng" style="width:200px"><input type="range" min="0" max="100" step="5" value="${c.vol}" data-cfg="vol"><output>${c.vol} %</output></div></div>`+tg('customFlags','Display flags for custom participants')+(DESK?`<div class="opt"><span>Version ${esc(deskVer)}<br><small style="color:rgb(var(--muted))">${esc(updText())}</small></span><button class="btn" data-a="updCheck">Check for updates</button></div>`:'');
+ if(sTab==='vis')b=`<label class="lbl">Colour theme</label><div class="sw">${THEMES.map(t=>`<button class="${c.theme===t[0]?'on':''}" data-set="theme" data-v="${t[0]}"><i style="background:linear-gradient(135deg,${t[2]},${t[3]})"></i>${t[1]}</button>`).join('')}</div>
+  <label class="lbl">Background</label><div class="seg" style="flex-wrap:wrap">${BGS.map(([v,t])=>`<button class="${c.bg===v?'on':''}" data-set="bg" data-v="${v}">${t}</button>`).join('')}</div>
+  <div class="opt"><span>Background darkness</span><div class="rng" style="width:200px"><input type="range" min="0" max="70" step="5" value="${c.dark}" data-cfg="dark"><output>${c.dark} %</output></div></div>
+  <div class="opt"><span>Row opacity</span><div class="rng" style="width:200px"><input type="range" min="70" max="100" step="5" value="${c.rowOp}" data-cfg="rowOp"><output>${c.rowOp} %</output></div></div>`+
+  sg('rowShape','Row shape',[['round','Rounded'],['square','Square']])+sg('flagStyle','Flag style',[['inset','Inset'],['edge','Edge-to-edge']])+sg('font','Font',[['default','Outfit'],['mf','Exo 2']])+sg('place','Show placements on scoreboard',[['always','Always'],['results','Results'],['never','Never']])+sg('nowBar','Now voting banner type',[['dots','Dots'],['bar','Bar']])+
+  tg('showName','Show contest name')+tg('voteTag','Mark the voting country (“VOTING”)')+tg('lead','Highlight the highest score')+tg('toAward','Show points still to be given')+tg('douze','“Highest points from” notification')+tg('winner','Winner card');
+ if(sTab==='vote')b=`<label class="lbl">Points scale ${locked?'(locked while the show is running)':''}</label><div class="scl">${[12,11,10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="${S.scale.includes(v)?'on':''}" data-a="scale" data-v="${v}" ${locked?'disabled':''}>${v}</button>`).join('')}</div><p class="note">Pick at least 3 values. Now: ${S.scale.join(', ')}</p>`+
+  sg('juryOrder','Order of points',[['down',`${Math.max(...S.scale)} → ${Math.min(...S.scale)}`],['up',`${Math.min(...S.scale)} → ${Math.max(...S.scale)}`]])+sg('low','Reveal individually',[['all','All'],['last3','Last 3'],['last1','Last 1']])+
+  `<p class="note">“Last 1”: the scoreboard waits until the jury has given every score, shows the low points together and the highest on its own. “All”: every point appears as soon as you give it.</p>`+sg('revealBy','Televote reveal order by',[['jury','Jury ranking'],['tele','Televote ranking']]);
+ const ov=modal(`<div class="mh"><h2>Settings</h2><button class="ib" data-a="mclose" aria-label="Close">${ICON.x}</button></div><div class="stabs">${tabs.map(([k,t])=>`<button class="${sTab===k?'on':''}" data-a="stab" data-v="${k}">${t}</button>`).join('')}</div><div class="mb">${b}</div><div class="mf2"><button class="btn gh" data-a="sdef">Restore default settings</button><button class="btn pri" data-a="mclose">Done</button></div>`);
+ ov.addEventListener('click',e=>{const t=e.target.closest('[data-set],[data-a]');if(!t)return;if(t.dataset.a==='updCheck'){updState={state:'checking'};DESK&&DESK.checkUpdates();settings();return}
+  if(t.dataset.set){const k=t.dataset.set;commit(()=>{S.cfg[k]=t.dataset.tg?!S.cfg[k]:t.dataset.v},false);settings();return}
+  const a=t.dataset.a;if(a==='mclose')closeModal();else if(a==='stab'){sTab=t.dataset.v;settings()}
+  else if(a==='scale'){const v=+t.dataset.v;let sc=S.scale.includes(v)?S.scale.filter(x=>x!==v):[...S.scale,v];if(sc.length<3){toast('At least 3 points must be chosen.');return}commit(()=>{S.scale=sc.sort((a,b)=>b-a)},false);settings()}
+  else if(a==='sdef'){commit(()=>{S.cfg=Object.assign({},CFG_DEF)},false);settings()}});
+ ov.addEventListener('input',e=>{const t=e.target;if(t.dataset.cfg){S.cfg[t.dataset.cfg]=+t.value;t.nextElementSibling.textContent=t.value+' %';save();B.render(S,true)}});
+ ov.addEventListener('change',e=>{if(e.target.id==='sname')commit(()=>{S.name=e.target.value.slice(0,80)||'Grand Final'},false)});
+}
+
+/* ---- export / import ---- */
+function exportC(){const data=JSON.stringify(Object.assign({app:'VoteNight',format:1},S,{fx:undefined}),null,1);
+ const ov=modal(`<div class="mh"><h2>Export this contest</h2><button class="ib" data-a="mclose" aria-label="Close">${ICON.x}</button></div><div class="mb"><p class="note" style="margin-top:0">Copy the text and keep it somewhere (e.g. in your notes). Import loads it back any time.</p><textarea class="inp" readonly id="exp">${esc(data)}</textarea></div><div class="mf2">${DESK?'<button class="btn" data-a="saveFile">Save as file</button>':''}<button class="btn pri" data-a="copy">Copy</button></div>`);
+ ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='mclose')closeModal();if(a.dataset.a==='saveFile'){const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download=(S.name||'contest').replace(/[^\w\- ]+/g,'').trim()+'.votenight.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}if(a.dataset.a==='copy'){navigator.clipboard.writeText(data).then(()=>toast('Copied to the clipboard.'),()=>{$('#exp').select();toast('Selected – copy it with Ctrl+C.')})}})}
+function importC(){const ov=modal(`<div class="mh"><h2>Import a contest</h2><button class="ib" data-a="mclose" aria-label="Close">${ICON.x}</button></div><div class="mb"><p class="note" style="margin-top:0">Paste the exported text, or choose a .json file. It replaces the current contest.</p><textarea class="inp" id="imp" placeholder='{"app":"VoteNight", …}'></textarea><input type="file" accept=".json,application/json,text/plain" id="impf" style="margin-top:10px"></div><div class="mf2"><button class="btn gh" data-a="mclose">Cancel</button><button class="btn pri" data-a="doimp">Import</button></div>`);
+ ov.querySelector('#impf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){toast('The file is too large to be a contest.');return}f.text().then(t=>$('#imp').value=t)});
+ ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='mclose')closeModal();if(a.dataset.a==='doimp'){let o;try{o=JSON.parse($('#imp').value)}catch(x){toast('This is not a valid contest export.');return}if(!o||!Array.isArray(o.parts)){toast('The list of countries is missing.');return}autoStop();simStop();commit(()=>{S=tidy(o);fx({type:'load'})});closeModal();toast('Contest loaded.')}})}
+function saveNow(){let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(e){}L.unshift({name:S.name+' ('+S.parts.length+')',date:new Date().toLocaleString('en-GB'),data:S});L=L.slice(0,30);try{localStorage.setItem(SAVED,JSON.stringify(L));toast('Added to saved contests.')}catch(e){toast('The contest could not be saved.')}renderPanel()}
+
+/* ---- events ---- */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;renderPanel();$('#pbody').scrollTop=0}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec)openSec[d.dataset.sec]=d.open},true);
+$('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,d=t.dataset;ac();
+ switch(a){
+ case 'screen':if(DESK){DESK.toggleBoard();break}openSec.mon=true;tab='setup';renderPanel();setTimeout(()=>{const s=document.querySelector('[data-sec=mon]');s&&s.scrollIntoView({behavior:'smooth'})},50);break;
+ case 'bonly':toggleBonly();break;case 'fs':fullscreen();break;case 'settings':settings();break;
+ case 'sample':if(!S.parts.length||await ask('Load the sample contest?','Your current contest (countries, points and voting order) will be replaced by the Eurovision 2025 Grand Final. Your settings stay.','Load sample')){autoStop();simStop();loadSample();tab='jury';renderPanel()}break;
+ case 'empty':if(await ask('Start an empty contest?','All countries, points and the voting order will be removed. Your settings stay.','Start over')){autoStop();simStop();commit(()=>{const cfg=S.cfg;S=defState();S.cfg=cfg;fx({type:'load'})});tab='setup';renderPanel();toast('Empty contest ready – add your countries.')}break;
+ case 'clear':if(await ask('Clear all points?','Every jury point and all televote points will be deleted. Your countries, voting order and settings stay.','Clear')){autoStop();simStop();commit(()=>{resetPoints(S);fx({type:'load'})});armed=null;toast('All points cleared.')}break;
+ case 'mode':commit(()=>{S.mode=d.v},false);break;
+ case 'simo':simOpt[d.k]=!simOpt[d.k];renderPanel();break;case 'speed':simOpt.speed=+d.v;if(sim)sim.speed=+d.v;renderPanel();break;
+ case 'simStart':if(anyPoints()&&!await ask('Run the computer show?','The points already given will be replaced by new ones.','Run'))break;autoStop();simStart();break;
+ case 'simStop':simStop();break;case 'simPause':if(sim){sim.paused=!sim.paused;if(!sim.paused)simSched(300);else{clearTimeout(sim.timer);renderPanel()}}break;
+ case 'simSkip':if(sim){clearTimeout(sim.timer);sim.waiting=false;simStep()}break;case 'simNext':if(sim){simStep()}break;case 'simGo':if(sim){sim.waiting=false;simStep()}break;
+ case 'role':setPart(d.c,d.r);break;
+ case 'pack':commit(()=>{S.cfg.packs=d.v},false);break;
+ case 'addCustom':{const inp=$('#custom');const n=inp.value.trim().slice(0,40);if(!n)return;const exist=C.find(c=>c[1].toLowerCase()===n.toLowerCase()||c[2].toLowerCase()===n.toLowerCase());if(exist){toast(`“${n}” is on the list as ${exist[1]}.`);setPart(exist[0],'p');return}const id='X_'+uid();commit(()=>{S.customs[id]={name:n};S.parts.push(id);S.order.push(id);fx({type:'load'})});break}
+ case 'shuf':if(d.k==='run'){if(lockParts())return;commit(()=>{S.parts=shuffle(S.parts);fx({type:'load'})})}else commit(()=>{S.order=shuffle(S.order)});break;
+ case 'mv':{const arr=d.k==='run'?'parts':'order';const i=+d.i,j=i+ +d.d;if(j<0||j>=S[arr].length)return;commit(()=>{const x=S[arr];[x[i],x[j]]=[x[j],x[i]];fx({type:'load'})});break}
+ case 'export':exportC();break;case 'import':importC();break;case 'saveNow':saveNow();break;
+ case 'openSaved':{let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(x){}const it=L[+d.i];if(it&&await ask('Open this saved contest?',`“${it.name}” will replace the current contest.`,'Open')){autoStop();simStop();commit(()=>{S=tidy(it.data);fx({type:'load'})})}break}
+ case 'delSaved':{let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(x){}L.splice(+d.i,1);try{localStorage.setItem(SAVED,JSON.stringify(L))}catch(x){}renderPanel();break}
+ case 'arm':armed=+d.v;renderPanel();break;
+ case 'give':giveTo(d.c);break;case 'next':nextJury();break;case 'prev':prevJury();break;case 'undo':undo();break;
+ case 'rand':randomJury();break;case 'clearJ':clearJury();break;case 'reveal':revealNext();break;
+ case 'showAll':{const v=curVoter();if(v){commit(()=>showAll(v));sfx('p12')}break}
+ case 'jump':goJury(+d.i);break;
+ case 'goTele':tab='tele';renderPanel();break;
+ case 'rotw':commit(()=>{S.rotw=!S.rotw},false);break;
+ case 'rmode':commit(()=>{S.cfg.revealAuto=d.v==='1'},false);break;
+ case 'tfill':if(Object.keys(S.tele).length&&!await ask('Replace the televote points?','All the televote points in the table will be replaced by new random ones. The jury points stay.','Replace'))break;commit(()=>{fillTele()});toast('Televote points filled in randomly.');break;
+ case 'tclear':if(await ask('Clear the televote points?','All the televote points will be deleted. The jury points stay.','Clear'))commit(()=>{S.tele={}});break;
+ case 'tstep':{if(S.phase==='tele'||S.phase==='final')return;commit(()=>{S.tele[d.c]=Math.max(0,(+S.tele[d.c]||0)+ +d.d)});break}
+ case 'tstart':teleStart();if(S.cfg.revealAuto&&S.phase==='tele')autoStart();break;
+ case 'tnext':teleNext();break;case 'tall':teleAll();break;case 'back':backToEdit();break;
+ case 'autoGo':autoStart();break;case 'autoStop':autoStop();break;
+ case 'winTg':commit(()=>{S.showWin=!S.showWin},false);break;
+ }});
+$('#app').addEventListener('input',e=>{const t=e.target;if(t.id==='filter'){filter=t.value;$('#clist').innerHTML=countryList()}else if(t.dataset.cfg){S.cfg[t.dataset.cfg]=+t.value;t.nextElementSibling.textContent=t.value+' %';save()}});
+$('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='cname')commit(()=>{S.name=t.value.slice(0,80)||'Grand Final'},false);else if(t.dataset.tv){const v=t.value.trim();commit(()=>{if(v==='')delete S.tele[t.dataset.tv];else S.tele[t.dataset.tv]=Math.max(0,Math.round(+v)||0)})}});
+$('#app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='custom')$('[data-a=addCustom]').click()});
+/* drag reorder */
+let dragI=null,dragK=null;
+$('#app').addEventListener('dragstart',e=>{const li=e.target.closest('[data-drag]');if(!li)return;dragI=+li.dataset.i;dragK=li.dataset.drag;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','x')}catch(x){}});
+$('#app').addEventListener('dragover',e=>{const li=e.target.closest('[data-drag]');if(li&&li.dataset.drag===dragK){e.preventDefault();document.querySelectorAll('.li.drop').forEach(x=>x.classList.remove('drop'));li.classList.add('drop')}});
+$('#app').addEventListener('drop',e=>{const li=e.target.closest('[data-drag]');if(!li||dragI==null||li.dataset.drag!==dragK)return;e.preventDefault();const to=+li.dataset.i,from=dragI;dragI=null;if(to===from){renderPanel();return}const arr=dragK==='run'?'parts':'order';commit(()=>{const x=S[arr];const [m]=x.splice(from,1);x.splice(to,0,m);fx({type:'load'})})});
+$('#app').addEventListener('dragend',()=>{dragI=null;document.querySelectorAll('.li.drop').forEach(x=>x.classList.remove('drop'))});
+$('#boardHost').onRow=c=>{if(S.phase==='jury'&&curVoter())giveTo(c)};
+
+function toggleBonly(){const a=$('#app');a.classList.toggle('bonly');B.render(S,true)}
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Full screen isn’t available right now.'))}catch(e){toast('Full screen isn’t available right now.')}}
+const KEYV={'1':1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'0':10,'-':11,'=':12};
+addEventListener('keydown',e=>{const tg=e.target;if($('#modal').innerHTML){if(e.key==='Escape')closeModal();return}
+ if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'))return;
+ if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')){e.preventDefault();undo();return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key;ac();
+ if(k in KEYV){const v=curVoter();if(v&&voterVals(v).includes(KEYV[k])){armed=KEYV[k];if(tab!=='jury')tab='jury';renderPanel()}return}
+ if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();nextJury()}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prevJury()}
+ else if(k===' '){e.preventDefault();if(sim&&(sim.manual||sim.waiting)){sim.waiting=false;simStep()}else if(!sim)revealNext()}
+ else if(k==='r'||k==='R'){if(!sim)randomJury()}
+ else if(k==='b'||k==='B')toggleBonly();
+ else if(k==='f'||k==='F')fullscreen();
+ else if(k==='Escape'&&$('#app').classList.contains('bonly'))toggleBonly()});
+let lastPing=0;
+if(bc)bc.onmessage=e=>{const m=e.data;if(!m)return;if(m.t==='hello'||m.t==='ping'){const was=Date.now()-lastPing<5000;lastPing=Date.now();if(m.t==='hello')bc.postMessage({t:'state',s:S});if(!was)renderPanel()}};
+setInterval(()=>{const on=Date.now()-lastPing<5000;const lk=$('#link');if(lk.classList.contains('on')!==on)renderPanel()},2500);
+
+/* desktop app (Electron) */
+if(DESK){
+ DESK.version().then(v=>{deskVer=v});DESK.isBoardOpen().then(v=>{deskBoard=v;renderPanel()});
+ DESK.onBoard(v=>{deskBoard=v;renderPanel()});
+ const upd=o=>{if(!o)return;updState=o;updBar()};DESK.lastUpdate().then(upd);DESK.onUpdate(upd);
+}
+function updText(){const u=updState;if(!u)return 'Updates are checked automatically.';return u.state==='checking'?'Checking for updates…':u.state==='latest'?'You have the latest version.':u.state==='downloading'?`Downloading version ${u.version||''}${u.percent?' · '+u.percent+' %':''}…`:u.state==='ready'?`Version ${u.version} is ready.`:u.state==='off'?'Automatic updates are not set up in this version yet.':u.state==='error'?'Couldn’t check for updates. Check your internet connection.':''}
+function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&&!updLater){b.hidden=false;b.innerHTML=`<span>Version ${esc(u.version)} is ready.${sim||(S.phase==='tele')?' A show is running – restarting interrupts it.':''}</span><button class="btn pri" data-a="updNow">Restart now</button><button class="btn gh" data-a="updLater">Later</button>`}else b.hidden=true;if($('#modal .stabs'))settings()}
+$('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
+if(!S.parts.length){loadSampleSilently()}
+function loadSampleSilently(){const cfg=S.cfg;S=defState();S.cfg=cfg;S.name=SAMPLE.name;S.parts=SAMPLE.entries.map(e=>e[0]);SAMPLE.entries.forEach(e=>S.entries[e[0]]=[e[1],e[2]]);S.extras=SAMPLE.extras.slice();S.order=shuffle([...S.parts,...S.extras]);S.fx={id:uid(),type:'load'};tab='jury';save()}
+B.render(S,true);renderPanel();
+}
+}
+</script>
+</body>
+</html>
