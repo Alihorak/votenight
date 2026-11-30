@@ -18,6 +18,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Tag this version
+        shell: bash
+        run: |
+          V=$(node -p "require('./package.json').version")
+          git tag "v$V" 2>/dev/null || true
+          git push origin "v$V" || true
       - run: npm install --no-audit --no-fund
       - run: python tools/build.py
       - run: npx electron-builder --win nsis --x64 --publish always
