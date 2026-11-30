@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
   windows:
     runs-on: windows-latest
@@ -18,21 +21,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Tag this version
-        shell: bash
-        run: |
-          V=$(node -p "require('./package.json').version")
-          git tag "v$V" 2>/dev/null || true
-          git push origin "v$V" || true
       - run: npm install --no-audit --no-fund
       - run: python tools/build.py
-      - run: npx electron-builder --win nsis --x64 --publish always
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Attach the blockmap (faster updates)
+      - run: npx electron-builder --win nsis --x64 --publish never
+      - name: Publish one release with the installer, latest.yml and blockmap
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V=$(node -p "require('./package.json').version")
-          gh release upload "v$V" dist/*.blockmap --clobber || true
+          ls -la dist
+          gh release create "v$V" \
+            "dist/DouzePunkte-Setup-$V.exe" \
+            "dist/DouzePunkte-Setup-$V.exe.blockmap" \
+            "dist/latest.yml" \
+            --target "$GITHUB_SHA" \
+            --title "Douze Punkte Simulator $V" \
+            --notes "Douze Punkte Simulator $V – installed copies update themselves." \
+            --latest
