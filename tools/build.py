@@ -16,7 +16,7 @@ assert 'fonts.googleapis' not in d
 app = os.path.join(R, 'app'); os.makedirs(os.path.join(app, 'fonts'), exist_ok=True)
 open(os.path.join(app, 'index.html'), 'w', encoding='utf8').write(d)
 out = []
-for pkg, ws in {'outfit': [400, 500, 600, 700, 800], 'syne': [700, 800], 'exo-2': [600, 700]}.items():
+for pkg, ws in {'montserrat': [500, 600, 700, 800], 'outfit': [400, 500, 600, 700, 800], 'syne': [700, 800], 'exo-2': [600, 700]}.items():
     base = os.path.join(R, 'node_modules', '@fontsource', pkg)
     for w in ws:
         css = open(os.path.join(base, f'{w}.css'), encoding='utf8').read()
