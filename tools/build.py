@@ -1,0 +1,27 @@
+# Builds app/index.html (desktop, local fonts) and dist-web/index.html (web) from web/src.html + web/flags.js
+import os, re, shutil
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+rd = lambda p: open(os.path.join(R, p), encoding='utf8').read()
+src = rd('web/src.html').replace('/*FLAGS*/', rd('web/flags.js'), 1)
+os.makedirs(os.path.join(R, 'dist-web'), exist_ok=True)
+open(os.path.join(R, 'dist-web/index.html'), 'w', encoding='utf8').write(src)
+d = re.sub(r'<link rel="preconnect"[^>]*>\n', '', src)
+d = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>', '<link rel="stylesheet" href="fonts.css">', d)
+d = d.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'self\' data: blob:; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\' data:; img-src \'self\' data: blob:">', 1)
+assert 'fonts.googleapis' not in d
+app = os.path.join(R, 'app'); os.makedirs(os.path.join(app, 'fonts'), exist_ok=True)
+open(os.path.join(app, 'index.html'), 'w', encoding='utf8').write(d)
+out = []
+for pkg, ws in {'outfit': [400, 500, 600, 700, 800], 'syne': [700, 800], 'exo-2': [600, 700]}.items():
+    base = os.path.join(R, 'node_modules', '@fontsource', pkg)
+    for w in ws:
+        css = open(os.path.join(base, f'{w}.css'), encoding='utf8').read()
+        for b in re.findall(r'/\*[^*]*\*/\s*@font-face\s*\{[^}]*\}', css):
+            if 'latin' not in b.split('*/')[0]: continue
+            b = re.sub(r",\s*url\([^)]*\.woff\)\s*format\('woff'\)", '', b)
+            for f in re.findall(r'\./files/([^)]+\.woff2)', b):
+                shutil.copy(os.path.join(base, 'files', f), os.path.join(app, 'fonts', f))
+            out.append(b.replace('./files/', 'fonts/'))
+open(os.path.join(app, 'fonts.css'), 'w', encoding='utf8').write('\n'.join(out))
+shutil.copy(os.path.join(R, 'build', 'icon.png'), os.path.join(app, 'icon.png'))
+print('built app/ and dist-web/ –', len(out), 'font faces')
