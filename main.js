@@ -1,4 +1,4 @@
-// VoteNight desktop – control window + scoreboard window on the second monitor, with automatic updates
+// Douze Punkte Simulator desktop – control window + scoreboard window on the second monitor, with automatic updates
 const { app, BrowserWindow, screen, Menu, ipcMain, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -10,6 +10,9 @@ const PAGE = path.join(__dirname, 'app', 'index.html');
 const PRELOAD = path.join(__dirname, 'preload.js');
 const ICON = path.join(__dirname, 'app', 'icon.png');
 let ctl = null, board = null, lastUpdate = null;
+
+// keep the saved contests and settings of installs made under the old name (VoteNight)
+app.setPath('userData', path.join(app.getPath('appData'), 'VoteNight'));
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 app.on('second-instance', () => { if (ctl) { if (ctl.isMinimized()) ctl.restore(); ctl.focus(); } });
@@ -24,7 +27,7 @@ function guard(win) {
 }
 
 function createControl() {
-  ctl = new BrowserWindow({ width: 1440, height: 900, minWidth: 900, minHeight: 600, backgroundColor: '#06072a', title: 'VoteNight', icon: ICON, show: false, webPreferences: web });
+  ctl = new BrowserWindow({ width: 1440, height: 900, minWidth: 900, minHeight: 600, backgroundColor: '#06072a', title: 'Douze Punkte Simulator', icon: ICON, show: false, webPreferences: web });
   guard(ctl);
   ctl.loadFile(PAGE);
   ctl.once('ready-to-show', () => { ctl.maximize(); ctl.show(); });
@@ -40,7 +43,7 @@ function otherDisplay() {
 function openBoard() {
   if (board && !board.isDestroyed()) { board.focus(); return; }
   const d = otherDisplay();
-  const opts = { backgroundColor: '#06072a', title: 'VoteNight – Scoreboard', icon: ICON, show: false, autoHideMenuBar: true, webPreferences: web };
+  const opts = { backgroundColor: '#06072a', title: 'Douze Punkte Simulator – Scoreboard', icon: ICON, show: false, autoHideMenuBar: true, webPreferences: web };
   if (d) Object.assign(opts, { x: d.bounds.x, y: d.bounds.y, width: d.bounds.width, height: d.bounds.height, frame: false });
   else Object.assign(opts, { width: 1280, height: 760 });
   board = new BrowserWindow(opts);
@@ -93,7 +96,7 @@ function buildMenu() {
       { type: 'separator' }, { role: 'togglefullscreen', label: 'Full screen' }, { role: 'toggleDevTools', label: 'Toggle developer tools' }] },
     { label: 'Help', submenu: [
       { label: 'Check for updates', click: () => checkUpdates(true) },
-      { label: 'About VoteNight', click: () => dialog.showMessageBox(ctl, { type: 'info', title: 'About VoteNight', message: 'VoteNight ' + app.getVersion(), detail: 'A scoreboard for song-contest style voting shows.\nSample contest data: Wikipedia contributors, CC BY-SA 4.0.\nFlags: country-flag-icons (MIT). Fonts: Outfit, Syne, Exo 2 (SIL OFL).', buttons: ['OK'] }) }] }
+      { label: 'About Douze Punkte Simulator', click: () => dialog.showMessageBox(ctl, { type: 'info', title: 'About Douze Punkte Simulator', message: 'Douze Punkte Simulator ' + app.getVersion(), detail: 'A scoreboard for song-contest style voting shows.\nSample contest data: Wikipedia contributors, CC BY-SA 4.0.\nFlags: country-flag-icons (MIT). Fonts: Outfit, Syne, Exo 2 (SIL OFL).', buttons: ['OK'] }) }] }
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
 }

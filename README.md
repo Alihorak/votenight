@@ -1,8 +1,8 @@
-# VoteNight
+# Douze Punkte Simulator
 
 A scoreboard for song-contest style voting shows – Windows app with automatic updates.
 
-**Download:** the newest `VoteNight-Setup-x.y.z.exe` from [Releases](../../releases/latest). Installed apps update themselves.
+**Download:** the newest `DouzePunkte-Setup-x.y.z.exe` from [Releases](../../releases/latest). Installed apps update themselves.
 
 ## How a new version ships
 1. Change the app in `web/src.html` (the whole app: HTML, CSS, JS).

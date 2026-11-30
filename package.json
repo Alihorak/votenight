@@ -1,10 +1,10 @@
 {
   "name": "votenight",
-  "productName": "VoteNight",
-  "version": "1.0.1",
-  "description": "VoteNight – scoreboard for song-contest style voting shows",
+  "productName": "Douze Punkte Simulator",
+  "version": "1.0.2",
+  "description": "Douze Punkte Simulator – scoreboard for song-contest style voting shows",
   "main": "main.js",
-  "author": "VoteNight",
+  "author": "Douze Punkte Simulator",
   "license": "UNLICENSED",
   "repository": "https://github.com/Alihorak/votenight",
   "scripts": {
@@ -23,11 +23,41 @@
   },
   "build": {
     "appId": "com.votenight.app",
-    "productName": "VoteNight",
-    "files": ["main.js", "preload.js", "app/**/*"],
-    "directories": { "output": "dist", "buildResources": "build" },
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
-    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "VoteNight-Setup-${version}.${ext}", "shortcutName": "VoteNight", "deleteAppDataOnUninstall": false },
-    "publish": [{ "provider": "github", "owner": "Alihorak", "repo": "votenight", "releaseType": "release" }]
+    "productName": "Douze Punkte Simulator",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "DouzePunkte-Setup-${version}.${ext}",
+      "shortcutName": "Douze Punkte Simulator",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Alihorak",
+        "repo": "votenight",
+        "releaseType": "release"
+      }
+    ]
   }
 }
