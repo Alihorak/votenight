@@ -38,7 +38,7 @@ button{cursor:pointer}
 @media(max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:44vh minmax(0,1fr)}#app.bonly,#app.ponly{grid-template-rows:1fr}}
 #panel{display:flex;flex-direction:column;background:rgb(var(--panel));border-left:1px solid rgba(var(--a1),.28);height:100%;overflow:hidden;position:relative}
 .ptop{display:flex;align-items:center;gap:8px;padding:10px 12px 8px}
-.brand{font:800 16px/1 Syne,Outfit,sans-serif;letter-spacing:.01em;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand{font:800 15px/1 Syne,Outfit,sans-serif;white-space:nowrap;letter-spacing:.01em;display:flex;align-items:center;gap:8px;margin-right:auto}
 .brand i{flex:none;width:26px;height:22px;border-radius:7px;background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));display:grid;place-items:center;font:800 13px Outfit;font-style:normal;color:#fff}
 .link{font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(var(--text),.07);color:rgb(var(--muted));white-space:nowrap}
 .link.on{background:rgba(60,220,140,.16);color:#8ff0bd}
@@ -159,6 +159,7 @@ tr.rv td{opacity:.55}
 .sw button{border:2px solid transparent;border-radius:11px;padding:6px;background:rgba(var(--text),.05);font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:5px;align-items:stretch}
 .sw button i{height:22px;border-radius:6px;display:block}
 .sw button.on{border-color:#fff}
+.cpk{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}.cpk label{flex:1 1 120px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(var(--text),.05);border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:600}.cpk input{width:44px;height:30px;border:0;background:none;padding:0;cursor:pointer}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(var(--text),.06);font-size:14px}
 .opt .seg{flex:none;min-width:180px}
 .tg2{width:44px;height:26px;border-radius:13px;border:0;background:rgba(var(--text),.18);position:relative;flex:none;padding:0}
@@ -189,9 +190,17 @@ textarea.inp{min-height:160px;font:12.5px/1.4 ui-monospace,Consolas,monospace;re
 .dim{position:absolute;inset:0;background:#000;pointer-events:none}
 .bw{position:absolute}
 .head{position:absolute;left:0;top:0;display:flex;align-items:stretch}
-.hl{display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-left:calc(var(--rh)*.1)}
+.hl{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;overflow:hidden;padding-left:calc(var(--rh)*.1)}
 .cn{font:800 calc(var(--rh)*.6)/1.05 Syne,Outfit,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st{font-weight:600;font-size:calc(var(--rh)*.32);color:rgb(var(--muted));text-transform:uppercase;letter-spacing:.14em;margin-top:calc(var(--rh)*.06);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc{display:flex;align-items:center;gap:calc(var(--rh)*.3);padding:calc(var(--rh)*.16) calc(var(--rh)*.45) calc(var(--rh)*.16) calc(var(--rh)*.18);border-radius:calc(var(--rh)*.3);background:rgba(var(--bg0),.62);border:2px solid rgba(var(--a2),.85);box-shadow:0 0 calc(var(--rh)*.6) rgba(var(--a1),.35);opacity:0;transform:translateY(calc(var(--rh)*-.25)) scale(.96);transform-origin:left;transition:opacity .35s,transform .5s cubic-bezier(.3,1.35,.5,1);align-self:flex-start;max-width:100%}
+.hc.on{opacity:1;transform:none}
+.hc>div{min-width:0}
+.hc .fl{width:calc(var(--rh)*1.38);height:calc(var(--rh)*.92);border-radius:calc(var(--rh)*.12);font-size:calc(var(--rh)*1.5);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.hc .l1{font:800 calc(var(--rh)*.5)/1.05 Syne,Outfit,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc .l2{font-weight:600;font-size:calc(var(--rh)*.3);color:rgb(var(--muted));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(var(--rh)*.06)}
+.hc .l2 b{color:#fff;background:rgb(var(--a1));border-radius:calc(var(--rh)*.1);padding:0 calc(var(--rh)*.12);margin-right:calc(var(--rh)*.12)}
+.bgfx>img,.bgfx>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .now{display:flex;align-items:center;gap:calc(var(--rh)*.25);padding:0 calc(var(--rh)*.3) 0 calc(var(--rh)*.22);border-radius:calc(var(--rh)*.3);background:rgba(var(--bg0),.5);border:1px solid rgba(var(--a1),.5);box-shadow:0 0 calc(var(--rh)*.6) rgba(var(--a1),.25);transition:opacity .35s}
 .now.off{opacity:0}
 .now .fl{width:calc(var(--rh)*1.14);height:calc(var(--rh)*.76);border-radius:calc(var(--rh)*.1);font-size:calc(var(--rh)*1.2)}
@@ -315,8 +324,8 @@ const THEMES=[['purple','Purple Night','#7B5CFF','#1D1570'],['red','Crimson','#E
 const BGS=[['classic','Classic'],['aurora','Aurora'],['silk','Silk Lines'],['stars','Stars'],['grid','Grid']];
 const SCALE_DEF=[12,10,8,7,6,5,4,3,2,1];
 const BL={
- en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
- cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
+ en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',fromC:c=>'from '+c,tvp:'televote points',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
+ cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',fromC:c=>'od: '+c,tvp:'od diváků',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
 function czb(p){return p===1?'1 bod':(p>=2&&p<=4)?p+' body':p+' bodů'}
 
 const KEY='votenight.v1',SAVED='votenight.saved';
@@ -327,7 +336,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:true,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'e',revealAuto:false};
+const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:false,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'e',revealAuto:false,showSign:false,douzePos:'top',boardSize:100,boardX:50,cAccent:'#ff6c34',cBg:'#3a1208',cRow:'#c8462a',bgMedia:null,cv:2};
 function defState(){return{v:1,name:'Grand Final',parts:[],extras:[],order:[],customs:{},entries:{},scale:SCALE_DEF.slice(),jury:{},shown:{},cur:0,phase:'jury',tele:{},rotw:true,revealed:[],mode:'live',showWin:true,q:{},fx:{id:'init',type:'load'},cfg:Object.assign({},CFG_DEF)}}
 function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  const known=c=>typeof c==='string'&&(BY[c]||(o.customs&&o.customs[c]));
@@ -343,7 +352,8 @@ function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  s.phase=['jury','juryres','tele','final'].includes(o.phase)?o.phase:'jury';
  s.revealed=Array.isArray(o.revealed)?o.revealed.filter(c=>s.parts.includes(c)):[];
  s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;
- s.cfg=Object.assign({},CFG_DEF,o.cfg||{});if(!THEMES.some(t=>t[0]===s.cfg.theme))s.cfg.theme='purple';
+ s.cfg=Object.assign({},CFG_DEF,o.cfg||{});if(!o.cfg||!o.cfg.cv){s.cfg.showName=false;s.cfg.showSign=false;s.cfg.douzePos=(o.cfg&&o.cfg.douze===false)?'off':'top';s.cfg.cv=2}
+ if(s.cfg.theme!=='custom'&&!THEMES.some(t=>t[0]===s.cfg.theme))s.cfg.theme='purple';for(const k of ['cAccent','cBg','cRow'])if(!/^#[0-9a-f]{6}$/i.test(s.cfg[k]||''))s.cfg[k]=CFG_DEF[k];s.cfg.boardSize=Math.max(50,Math.min(100,+s.cfg.boardSize||100));s.cfg.boardX=Math.max(0,Math.min(100,+s.cfg.boardX));if(isNaN(s.cfg.boardX))s.cfg.boardX=50;if(s.cfg.bgMedia&&!(s.cfg.bgMedia.id&&/^(image|video)$/.test(s.cfg.bgMedia.type)))s.cfg.bgMedia=null;if(s.cfg.bg==='custom'&&!s.cfg.bgMedia)s.cfg.bg='classic';
  if(o.fx&&o.fx.id)s.fx=o.fx;return s}
 
 let S;const DESK=window.votenight||null;let deskVer='',deskBoard=false,updState=null,updLater=false;
@@ -391,29 +401,42 @@ function sfx(k){if(IS_BOARD||!S.cfg.sfx||!ac())return;try{
 }catch(e){}}
 const ptsSound=(v,x)=>{const vals=voterVals(v);const i=vals.indexOf(x);sfx(i===0?'p12':i===1?'p10':i===2?'p8':'low')};
 
+/* ============ custom colours ============ */
+const VARS=['--bg0','--bg1','--bg2','--panel','--a1','--a2','--row1','--row2','--row3','--ink','--text','--muted','--rt','--scb','--dbg','--dink'];
+function themeVars(c){const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=hx(c.cAccent),B=hx(c.cBg),Rw=hx(c.cRow),k=[0,0,0],w=[255,255,255];
+ const mix=(x,y,t)=>x.map((v,i)=>Math.round(v+(y[i]-v)*t)),j=a=>a.join(','),lum=a=>(.2126*a[0]+.7152*a[1]+.0722*a[2])/255,light=lum(Rw)>.58;
+ return{'--bg0':j(mix(B,k,.72)),'--bg1':j(mix(B,k,.42)),'--bg2':j(B),'--panel':j(mix(B,k,.62)),'--a1':j(A),'--a2':j(mix(A,w,.28)),'--row1':j(Rw),'--row2':j(mix(Rw,k,.3)),'--row3':j(mix(Rw,k,.55)),'--ink':j(mix(A,k,.5)),'--text':'255,255,255','--muted':j(mix(w,B,.38)),'--rt':light?j(mix(Rw,k,.85)):'255,255,255','--scb':`rgba(${j(mix(B,k,.72))},.45)`,'--dbg':light?`linear-gradient(90deg,rgb(${j(A)}),rgb(${j(mix(A,k,.2))}))`:`linear-gradient(90deg,#fff,rgb(${j(mix(w,A,.18))}))`,'--dink':light?'#fff':`rgb(${j(mix(A,k,.6))})`}}
+function applyTheme(el,c){el.dataset.pal=c.theme;if(c.theme==='custom'){const v=themeVars(c);for(const k in v)el.style.setProperty(k,v[k])}else VARS.forEach(k=>el.style.removeProperty(k))}
+/* custom background files live in IndexedDB (too big for the saved state), shared by both windows */
+const IDB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(this.db);try{const r=indexedDB.open('douzepunkte',1);r.onupgradeneeded=()=>r.result.createObjectStore('media');r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
+ req(mode,fn){return this.open().then(db=>new Promise((res,rej)=>{const st=db.transaction('media',mode).objectStore('media');const q=fn(st);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))},
+ get(k){return this.req('readonly',st=>st.get(k))},put(k,v){return this.req('readwrite',st=>st.put(v,k))},del(k){return this.req('readwrite',st=>st.delete(k))}};
+
 /* ============ scoreboard renderer (used in both windows) ============ */
 function makeBoard(host){
- host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div></div>';
- const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim');
+ host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div><div class="hc"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div></div>';
+ const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim'),hcEl=stage.querySelector('.hc');let mediaId=null,mediaUrl=null,hcKey='';
  const els={};let lastFx=null,hold=null,tele=null,teleT=[],lowT=null,ST=null,first=true,raf=0;
  function onFx(fx){
   if(fx.type==='pts'&&fx.top!=null&&fx.vals.includes(fx.top)){hold={voter:fx.voter,val:fx.top,until:performance.now()+780};setTimeout(()=>render(ST),800);
-   const rec=ST.jury[fx.voter]&&ST.jury[fx.voter][fx.top];if(ST.cfg.douze&&rec){const L=BL[ST.cfg.boardLang]||BL.en;const[a,b]=L.from(fx.top,nameOf(fx.voter,ST.cfg.boardLang));lowerEl.innerHTML=flag(rec,true)+`<div><div class="l1">${esc(nameOf(rec,ST.cfg.boardLang))}</div><div class="l2"><b>${esc(a)}</b>${esc(b)}</div></div>`;clearTimeout(lowT);setTimeout(()=>lowerEl.classList.add('on'),350);lowT=setTimeout(()=>lowerEl.classList.remove('on'),3900)}}
+   const rec=ST.jury[fx.voter]&&ST.jury[fx.voter][fx.top];if(ST.cfg.douzePos==='bottom'&&rec){const L=BL[ST.cfg.boardLang]||BL.en;const[a,b]=L.from(fx.top,nameOf(fx.voter,ST.cfg.boardLang));lowerEl.innerHTML=flag(rec,true)+`<div><div class="l1">${esc(nameOf(rec,ST.cfg.boardLang))}</div><div class="l2"><b>${esc(a)}</b>${esc(b)}</div></div>`;clearTimeout(lowT);setTimeout(()=>lowerEl.classList.add('on'),350);lowT=setTimeout(()=>lowerEl.classList.remove('on'),3900)}}
   else if(fx.type==='tele'){teleT.forEach(clearTimeout);tele={code:fx.code,pts:fx.pts,stage:'badge'};teleT=[setTimeout(()=>{if(tele){tele.stage='merge';render(ST)}},1150),setTimeout(()=>{if(tele){tele.stage='count';render(ST)}},1500),setTimeout(()=>{tele=null;render(ST)},2900)]}
   else{hold=null;tele=null;teleT.forEach(clearTimeout);lowerEl.classList.remove('on');if(fx.type==='load'){rowsEl.classList.add('nt');requestAnimationFrame(()=>requestAnimationFrame(()=>rowsEl.classList.remove('nt')))}}
  }
  function tween(el,to,dur){if(el._v===to&&!el._a)return;cancelAnimationFrame(el._a);if(!dur){el._v=to;el._sc.textContent=to;el._a=0;return}const from=el._v||0,t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);const v=Math.round(from+(to-from)*e);el._sc.textContent=v;if(p<1)el._a=requestAnimationFrame(st);else{el._v=to;el._a=0}};el._a=requestAnimationFrame(st);el._v=to}
+ function syncMedia(c){const want=c.bg==='custom'&&c.bgMedia?c.bgMedia.id:null;if(want===mediaId)return;mediaId=want;bgEl.querySelectorAll('img,video').forEach(x=>x.remove());if(mediaUrl){URL.revokeObjectURL(mediaUrl);mediaUrl=null}if(!want)return;
+  IDB.get('bg').then(r=>{if(!r||r.id!==mediaId||!r.blob)return;mediaUrl=URL.createObjectURL(r.blob);const v=r.type==='video';const el=document.createElement(v?'video':'img');if(v){el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true}el.src=mediaUrl;bgEl.appendChild(el);if(v)el.play&&el.play().catch(()=>{})}).catch(()=>{})}
  function render(s,quiet){ST=s;if(!s)return;const c=s.cfg,L=BL[c.boardLang]||BL.en,lang=c.boardLang;
-  stage.dataset.pal=c.theme;stage.classList.toggle('sq',c.rowShape==='square');stage.classList.toggle('edge',c.flagStyle==='edge');stage.classList.toggle('fmf',c.font==='mf');
-  bgEl.className='bgfx '+c.bg;dimEl.style.opacity=c.dark/100;stage.style.setProperty('--ra',(c.rowOp/100).toFixed(2));
+  applyTheme(stage,c);stage.classList.toggle('sq',c.rowShape==='square');stage.classList.toggle('edge',c.flagStyle==='edge');stage.classList.toggle('fmf',c.font==='mf');
+  bgEl.className='bgfx '+c.bg;syncMedia(c);dimEl.style.opacity=c.dark/100;stage.style.setProperty('--ra',(c.rowOp/100).toFixed(2));
   if(s.fx&&s.fx.id!==lastFx){lastFx=s.fx.id;if(!first)onFx(s.fx)}first=false;
   const W=stage.clientWidth,H=stage.clientHeight;
   if(s.parts.length<2||!W){emptyEl.hidden=false;bw.hidden=true;const w=s.waiting;emptyEl.innerHTML=`<div><b>${esc(w?L.waitC:L.wait)}</b><span>${esc(w?L.waitCT:L.waitT)}</span></div>`;winEl.classList.remove('on');return}
   emptyEl.hidden=true;bw.hidden=false;
   const n=s.parts.length,per=Math.ceil(n/2),g=.16,hd=1.6,hg=.42,awU=c.toAward?1.15:.1;
   const uH=hd+hg+per*(1+g)-g+awU,colU=9.4,gapU=.55,uW=colU*2+gapU;
-  const rh=Math.max(8,Math.min(H*.92/uH,W*.95/uW,92));const colW=colU*rh,gap=gapU*rh,BW=uW*rh,BH=uH*rh;
-  stage.style.setProperty('--rh',rh+'px');Object.assign(bw.style,{left:(W-BW)/2+'px',top:(H-BH)/2+'px',width:BW+'px',height:BH+'px'});
+  const rh=Math.max(8,Math.min(H*.92/uH,W*.95/uW,130)*((c.boardSize||100)/100));const colW=colU*rh,gap=gapU*rh,BW=uW*rh,BH=uH*rh;
+  stage.style.setProperty('--rh',rh+'px');Object.assign(bw.style,{left:(W-BW)*((c.boardX??50)/100)+'px',top:(H-BH)/2+'px',width:BW+'px',height:BH+'px'});
   head.style.width=BW+'px';head.style.height=hd*rh+'px';hl.style.width=(colW+gap)+'px';nowEl.style.width=colW+'px';
   /* scores */
   const now=performance.now();if(hold&&now>hold.until)hold=null;
@@ -443,7 +466,14 @@ function makeBoard(host){
    const pp=el._pp;if(tv){pp.textContent='+'+tele.pts;pp.className='pp tv '+(tele.stage==='badge'?'on':'mg')}else if(got!=null){pp.textContent=got;pp.className='pp on'}else pp.className='pp';
    const dur=(quiet||el._new)?0:(tv&&tele.stage==='count')?1300:500;tween(el,sc[p],dur);el._new=false});
   /* header */
-  cnEl.textContent=c.showName?s.name:'';cnEl.hidden=!c.showName;
+  /* top-left: the card of the highest points of this jury, or of the televote country just revealed */
+  let card=null;
+  if(c.douzePos==='top'){
+   if(cv&&topV!=null&&(s.shown[cv]||[]).includes(topV)){const rec=(s.jury[cv]||{})[topV];if(rec)card={code:rec,pill:L.pts(topV),txt:L.fromC(nameOf(cv,lang))}}
+   else if(s.phase==='tele'){const who=tele?tele.code:s.revealed[s.revealed.length-1];if(who)card={code:who,pill:'+'+(+s.tele[who]||0),txt:L.tvp}}}
+  if(card){const k=card.code+'|'+card.pill+'|'+card.txt+'|'+lang;if(k!==hcKey){const fresh=hcKey.split('|')[0]!==card.code;hcKey=k;hcEl.innerHTML=flag(card.code,true)+`<div><div class="l1">${esc(nameOf(card.code,lang))}</div><div class="l2"><b>${esc(card.pill)}</b>${esc(card.txt)}</div></div>`;if(fresh){hcEl.classList.remove('on');void hcEl.offsetWidth}}hcEl.classList.add('on');hcEl.hidden=false}
+  else{hcKey='';hcEl.classList.remove('on');hcEl.hidden=true}
+  cnEl.textContent=s.name;cnEl.hidden=!!card||!c.showName;stEl.hidden=!!card||!c.showSign;
   stEl.textContent=s.phase==='jury'?L.jury:s.phase==='juryres'?L.juryres:s.phase==='tele'?L.tele:L.final;
   if(cv){const i=s.cur,nn=s.order.length;const dots=c.nowBar==='bar'||nn>60?`<div class="bar"><i style="width:${(i/nn*100).toFixed(1)}%"></i></div>`:`<div class="dots">${s.order.map((v,j)=>`<i class="${j<i?'y':j===i?'c':''}"></i>`).join('')}</div>`;
    nowEl.innerHTML=flag(cv,true)+`<div class="nt"><div class="nl">${esc(L.now)}</div><div class="nn">${esc(nameOf(cv,lang))}</div></div><div class="nc"><div class="ct">${esc(L.juryN(i+1,nn))}</div>${dots}</div>`;nowEl.classList.remove('off')}
@@ -468,9 +498,9 @@ function juryTotalsOf(s){const t={};s.parts.forEach(p=>t[p]=0);for(const v of s.
 /* ============ BOARD WINDOW ============ */
 if(IS_BOARD){
  document.getElementById('panel').remove();const app=$('#app');app.classList.add('bonly');
- S=loadLocal()||Object.assign(defState(),{waiting:true});document.body.dataset.pal=S.cfg.theme;
+ S=loadLocal()||Object.assign(defState(),{waiting:true});applyTheme(document.body,S.cfg);
  const B=makeBoard($('#boardHost'));B.render(S,true);
- const take=s=>{S=tidy(s);document.body.dataset.pal=S.cfg.theme;B.render(S)};
+ const take=s=>{S=tidy(s);applyTheme(document.body,S.cfg);B.render(S)};
  if(bc){bc.onmessage=e=>{const m=e.data;if(m&&m.t==='state')take(m.s)};bc.postMessage({t:'hello'});setInterval(()=>bc.postMessage({t:'ping'}),2000)}
  addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!bc){try{take(JSON.parse(e.newValue))}catch(x){}}});
  const hint=document.createElement('div');hint.className='fshint';hint.textContent='F = full screen · or double-click';$('#boardHost').appendChild(hint);
@@ -487,7 +517,7 @@ const hist=[];let tab=S.parts.length?(S.phase==='jury'?'jury':'tele'):'setup',ar
 const B=makeBoard($('#boardHost'));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage({t:'state',s:S})}catch(e){}}
 let renderQ=0;
-function renderAll(){B.render(S);document.body.dataset.pal=S.cfg.theme;cancelAnimationFrame(renderQ);renderQ=requestAnimationFrame(renderPanel)}
+function renderAll(){B.render(S);applyTheme(document.body,S.cfg);cancelAnimationFrame(renderQ);renderQ=requestAnimationFrame(renderPanel)}
 function commit(fn,undo=true){if(undo){hist.push(JSON.stringify(S));if(hist.length>150)hist.shift()}fn();save();renderAll()}
 function fx(o){S.fx=Object.assign({id:uid()},o)}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3400)}
@@ -646,12 +676,17 @@ function settings(){const c=S.cfg;const locked=anyPoints()||!!sim;
  const tabs=[['main','Main'],['vis','Visual'],['vote','Voting']];
  let b='';
  if(sTab==='main')b=`<label class="lbl" for="sname">Contest name</label><input class="inp" id="sname" value="${esc(S.name)}" maxlength="80">`+sg('boardLang','Scoreboard language',[['en','English'],['cs','Czech']])+tg('sfx','Sound effects')+`<div class="opt"><span>Sound effects volume</span><div class="rng" style="width:200px"><input type="range" min="0" max="100" step="5" value="${c.vol}" data-cfg="vol"><output>${c.vol} %</output></div></div>`+tg('customFlags','Display flags for custom participants')+(DESK?`<div class="opt"><span>Version ${esc(deskVer)}<br><small style="color:rgb(var(--muted))">${esc(updText())}</small></span><button class="btn" data-a="updCheck">Check for updates</button></div>`:'');
- if(sTab==='vis')b=`<label class="lbl">Colour theme</label><div class="sw">${THEMES.map(t=>`<button class="${c.theme===t[0]?'on':''}" data-set="theme" data-v="${t[0]}"><i style="background:linear-gradient(135deg,${t[2]},${t[3]})"></i>${t[1]}</button>`).join('')}</div>
-  <label class="lbl">Background</label><div class="seg" style="flex-wrap:wrap">${BGS.map(([v,t])=>`<button class="${c.bg===v?'on':''}" data-set="bg" data-v="${v}">${t}</button>`).join('')}</div>
+ if(sTab==='vis')b=`<label class="lbl">Colour theme</label><div class="sw">${THEMES.map(t=>`<button class="${c.theme===t[0]?'on':''}" data-set="theme" data-v="${t[0]}"><i style="background:linear-gradient(135deg,${t[2]},${t[3]})"></i>${t[1]}</button>`).join('')}<button class="${c.theme==='custom'?'on':''}" data-set="theme" data-v="custom"><i style="background:linear-gradient(135deg,${c.cAccent},${c.cRow} 55%,${c.cBg})"></i>Custom</button></div>
+  ${c.theme==='custom'?`<div class="cpk"><label>Accent<input type="color" value="${c.cAccent}" data-cfgs="cAccent"></label><label>Rows<input type="color" value="${c.cRow}" data-cfgs="cRow"></label><label>Background<input type="color" value="${c.cBg}" data-cfgs="cBg"></label></div>`:''}
+  <label class="lbl">Background</label><div class="seg" style="flex-wrap:wrap">${BGS.map(([v,t])=>`<button class="${c.bg===v?'on':''}" data-set="bg" data-v="${v}">${t}</button>`).join('')}<button class="${c.bg==='custom'?'on':''}" data-a="bgPick">Your own…</button></div>
+  <div class="opt"><span>Your own background<br><small style="color:rgb(var(--muted))">${c.bgMedia?esc(c.bgMedia.name)+' · '+(c.bgMedia.type==='video'?'video':'image'):'Image, animated GIF or video (JPG, PNG, GIF, WebP, MP4, WebM) – up to 150 MB'}</small></span><span class="row2" style="flex:none"><button class="btn" data-a="bgPick">${c.bgMedia?'Change':'Choose file'}</button>${c.bgMedia?'<button class="btn gh" data-a="bgDel">Remove</button>':''}</span></div>
+  <input type="file" id="bgfile" accept="image/*,video/mp4,video/webm" hidden>
+  <div class="opt"><span>Scoreboard size</span><div class="rng" style="width:200px"><input type="range" min="50" max="100" step="5" value="${c.boardSize}" data-cfg="boardSize"><output>${c.boardSize} %</output></div></div>
+  <div class="opt"><span>Scoreboard position<br><small style="color:rgb(var(--muted))">left ↔ right, when the scoreboard is smaller</small></span><div class="rng" style="width:200px"><input type="range" min="0" max="100" step="5" value="${c.boardX}" data-cfg="boardX"><output>${c.boardX===50?'centre':c.boardX<50?'left '+(50-c.boardX)*2+' %':'right '+(c.boardX-50)*2+' %'}</output></div></div>
   <div class="opt"><span>Background darkness</span><div class="rng" style="width:200px"><input type="range" min="0" max="70" step="5" value="${c.dark}" data-cfg="dark"><output>${c.dark} %</output></div></div>
   <div class="opt"><span>Row opacity</span><div class="rng" style="width:200px"><input type="range" min="70" max="100" step="5" value="${c.rowOp}" data-cfg="rowOp"><output>${c.rowOp} %</output></div></div>`+
   sg('rowShape','Row shape',[['round','Rounded'],['square','Square']])+sg('flagStyle','Flag style',[['inset','Inset'],['edge','Edge-to-edge']])+sg('font','Font',[['default','Outfit'],['mf','Exo 2']])+sg('place','Show placements on scoreboard',[['always','Always'],['results','Results'],['never','Never']])+sg('nowBar','Now voting banner type',[['dots','Dots'],['bar','Bar']])+
-  tg('showName','Show contest name')+tg('voteTag','Mark the voting country (“VOTING”)')+tg('lead','Highlight the highest score')+tg('toAward','Show points still to be given')+tg('douze','“Highest points from” notification')+tg('winner','Winner card');
+  sg('douzePos','“12 points from…” card',[['top','Top left'],['bottom','Bottom'],['off','Off']])+`<p class="note" style="margin:0 0 4px">Top left: the card of the highest points stays there while the jury votes; in the televote it shows the country just revealed.</p>`+tg('showName','Show contest name (when there is no card)')+tg('showSign','Show voting step (JURY VOTE, TELEVOTE…)')+tg('voteTag','Mark the voting country (“VOTING”)')+tg('lead','Highlight the highest score')+tg('toAward','Show points still to be given')+tg('winner','Winner card');
  if(sTab==='vote')b=`<label class="lbl">Points scale ${locked?'(locked while the show is running)':''}</label><div class="scl">${[12,11,10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="${S.scale.includes(v)?'on':''}" data-a="scale" data-v="${v}" ${locked?'disabled':''}>${v}</button>`).join('')}</div><p class="note">Pick at least 3 values. Now: ${S.scale.join(', ')}</p>`+
   sg('juryOrder','Order of points',[['down',`${Math.max(...S.scale)} → ${Math.min(...S.scale)}`],['up',`${Math.min(...S.scale)} → ${Math.max(...S.scale)}`]])+sg('low','Reveal individually',[['all','All'],['last3','Last 3'],['last1','Last 1']])+
   `<p class="note">“Last 1”: the scoreboard waits until the jury has given every score, shows the low points together and the highest on its own. “All”: every point appears as soon as you give it.</p>`+sg('revealBy','Televote reveal order by',[['jury','Jury ranking'],['tele','Televote ranking']]);
@@ -659,10 +694,12 @@ function settings(){const c=S.cfg;const locked=anyPoints()||!!sim;
  ov.addEventListener('click',e=>{const t=e.target.closest('[data-set],[data-a]');if(!t)return;if(t.dataset.a==='updCheck'){updState={state:'checking'};DESK&&DESK.checkUpdates();settings();return}
   if(t.dataset.set){const k=t.dataset.set;commit(()=>{S.cfg[k]=t.dataset.tg?!S.cfg[k]:t.dataset.v},false);settings();return}
   const a=t.dataset.a;if(a==='mclose')closeModal();else if(a==='stab'){sTab=t.dataset.v;settings()}
+  else if(a==='bgPick'){if(S.cfg.bgMedia&&t.closest('.seg')){commit(()=>{S.cfg.bg='custom'},false);settings()}else ov.querySelector('#bgfile').click()}
+  else if(a==='bgDel'){IDB.del('bg').catch(()=>{});commit(()=>{S.cfg.bgMedia=null;if(S.cfg.bg==='custom')S.cfg.bg='classic'},false);settings()}
   else if(a==='scale'){const v=+t.dataset.v;let sc=S.scale.includes(v)?S.scale.filter(x=>x!==v):[...S.scale,v];if(sc.length<3){toast('At least 3 points must be chosen.');return}commit(()=>{S.scale=sc.sort((a,b)=>b-a)},false);settings()}
   else if(a==='sdef'){commit(()=>{S.cfg=Object.assign({},CFG_DEF)},false);settings()}});
- ov.addEventListener('input',e=>{const t=e.target;if(t.dataset.cfg){S.cfg[t.dataset.cfg]=+t.value;t.nextElementSibling.textContent=t.value+' %';save();B.render(S,true)}});
- ov.addEventListener('change',e=>{if(e.target.id==='sname')commit(()=>{S.name=e.target.value.slice(0,80)||'Grand Final'},false)});
+ ov.addEventListener('input',e=>{const t=e.target;if(t.dataset.cfg){const k=t.dataset.cfg,v=+t.value;S.cfg[k]=v;t.nextElementSibling.textContent=k==='boardX'?(v===50?'centre':v<50?'left '+(50-v)*2+' %':'right '+(v-50)*2+' %'):v+' %';save();B.render(S,true)}else if(t.dataset.cfgs){S.cfg[t.dataset.cfgs]=t.value;save();B.render(S,true);applyTheme(document.body,S.cfg);const sw=ov.querySelector('[data-v=custom] i');if(sw)sw.style.background=`linear-gradient(135deg,${S.cfg.cAccent},${S.cfg.cRow} 55%,${S.cfg.cBg})`}});
+ ov.addEventListener('change',e=>{if(e.target.id==='bgfile'){const f=e.target.files[0];if(!f)return;const vid=/^video\//.test(f.type);if(!vid&&!/^image\//.test(f.type)){toast('Choose an image, a GIF or an MP4/WebM video.');return}if(f.size>150*1024*1024){toast('The file is too large (max 150 MB).');return}const id=uid();IDB.put('bg',{id,type:vid?'video':'image',blob:f}).then(()=>{commit(()=>{S.cfg.bg='custom';S.cfg.bgMedia={id,type:vid?'video':'image',name:f.name.slice(0,60)}},false);settings();toast('Background set: '+f.name)}).catch(()=>toast('The background could not be saved in this browser.'));return}if(e.target.id==='sname')commit(()=>{S.name=e.target.value.slice(0,80)||'Grand Final'},false)});
 }
 
 /* ---- export / import ---- */
