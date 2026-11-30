@@ -1,4 +1,4 @@
-name: Build and release VoteNight
+name: Build and release Douze Punkte Simulator
 # Runs when package.json changes on main (bump "version" to ship an update), or by hand from the Actions tab.
 on:
   push:
