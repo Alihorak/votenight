@@ -1,7 +1,7 @@
 {
   "name": "votenight",
   "productName": "Douze Punkte Simulator",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Douze Punkte Simulator – scoreboard for song-contest style voting shows",
   "main": "main.js",
   "author": "Douze Punkte Simulator",
@@ -46,8 +46,12 @@
       "icon": "build/icon.png"
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
       "artifactName": "DouzePunkte-Setup-${version}.${ext}",
       "shortcutName": "Douze Punkte Simulator",
       "deleteAppDataOnUninstall": false
