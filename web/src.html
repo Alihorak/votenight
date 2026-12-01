@@ -509,6 +509,10 @@ select.inp{padding-right:30px}
 /* voting panel: one font, the same as the country names on the board */
 .sp,.sp *{font-family:var(--ff)!important}
 .sp .snm,.sp .s12 .r,.sp .st3 b{font-weight:800;letter-spacing:.01em}
+
+/* jury list in the panel: no flags, names get the room */
+.sp .sl:not(.one)>div{gap:calc(var(--rh)*.18)}
+.sp .sl:not(.one) .n{padding-right:calc(var(--rh)*.05)}
 </style>
 </head>
 <body data-pal="purple">
@@ -728,7 +732,7 @@ function makeBoard(host){
    const pop=tr&&spTop!==tr;spTop=tr;
    h+=`<div class="s12 ${tr?'on':''} ${pop?'pop':''}"><div class="k">${esc(T('spGo')(top))}</div><div class="r">${tr?flag(tr,true)+`<span class="n"><span class="fit">${nm(tr)}</span></span>`:'<span class="q">?</span>'}</div></div>`;
    const g=vals.filter(x=>x!==top&&sh.includes(x)&&gv[x]);
-   h+=`<div class="sl">${g.map(x=>`<div class="${spPrev.has(x)?'':'nw'}"><b>${x}</b>${flag(gv[x],true)}<span class="n"><span class="fit">${nm(gv[x])}</span></span></div>`).join('')}</div>`;
+   h+=`<div class="sl">${g.map(x=>`<div class="${spPrev.has(x)?'':'nw'}"><b>${x}</b><span class="n"><span class="fit">${nm(gv[x])}</span></span></div>`).join('')}</div>`;
    g.forEach(x=>spPrev.add(x));
    const left=vals.filter(x=>!sh.includes(x)).sort((a,b)=>a-b);
    h+=`<div class="spaw">${left.map(x=>`<i class="${x===top?'tp':''}">${x}</i>`).join('')}</div>`}
