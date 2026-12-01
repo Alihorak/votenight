@@ -633,6 +633,35 @@ select.inp{padding-right:30px}
 .sp .spi .t2 i{display:block;width:calc(var(--rh)*.9);height:1px;background:linear-gradient(90deg,transparent,rgb(var(--a2)))}.sp .spi .t2 i:last-child{transform:scaleX(-1)}
 .sp .spi .t3{margin-top:calc(var(--rh)*.25);font-size:calc(var(--rh)*.3);color:rgba(255,255,255,.75);letter-spacing:.05em;animation:ifade 1s ease 1.4s both}
 [data-skin=starlight] .sp .spi .t1{text-transform:none;font-weight:700}
+
+/* ===== televote reveal ===== */
+.row .pp.tv{visibility:hidden}
+.rows.focus .row:not(.tvx){filter:brightness(.55) saturate(.8);transition:filter .5s ease,transform 1.6s cubic-bezier(.65,0,.25,1)}
+.row.tvx{z-index:9;scale:1.045;filter:brightness(1.15);box-shadow:0 0 calc(var(--rh)*.9) rgba(var(--a2),.75)!important;transition:scale .45s cubic-bezier(.2,1.4,.4,1),filter .4s,transform 1.6s cubic-bezier(.65,0,.25,1)}
+[data-skin=pill] .row.tvx,[data-skin=bubble] .row.tvx{box-shadow:none!important;--ring:0 0 0 3px rgb(var(--a2)),0 0 calc(var(--rh)*.9) rgba(var(--a2),.9)}
+.row.cnt .sc{animation:cntp .32s ease-in-out 4 alternate}
+@keyframes cntp{to{filter:brightness(1.6);scale:1.12}}
+.tvpop{position:absolute;left:0;top:0;z-index:21;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:calc(var(--rh)*.12) calc(var(--rh)*.45) calc(var(--rh)*.16);border-radius:calc(var(--rh)*.35);background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));color:#fff;box-shadow:0 0 calc(var(--rh)*1.2) rgba(var(--a2),.85),0 calc(var(--rh)*.15) calc(var(--rh)*.5) rgba(0,0,0,.4)}
+.tvpop small{font-size:calc(var(--rh)*.2);font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.tvpop b{font:800 calc(var(--rh)*.95)/1 var(--ffd);letter-spacing:.01em}
+[data-skin=starlight] .tvpop{border-radius:0}
+.burst.sm{border-color:rgba(255,255,255,.85);box-shadow:0 0 calc(var(--rh)*.3) rgba(var(--a2),.8)}
+/* panel numbers */
+.sp .st3{gap:calc(var(--rh)*.18)}
+.sp .st3>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--rh)*.2) 0 calc(var(--rh)*.22);border-radius:calc(var(--rh)*.18);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.sp .st3 small{font-size:calc(var(--rh)*.2);color:rgba(255,255,255,.62);margin-bottom:calc(var(--rh)*.06)}
+.sp .st3 b{font-weight:800;font-size:calc(var(--rh)*.58);line-height:1;font-variant-numeric:tabular-nums}
+.sp .st3 .hi{background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));box-shadow:0 0 calc(var(--rh)*.6) rgba(var(--a2),.55)}
+.sp .st3 .hi small{color:rgba(255,255,255,.85)}
+[data-skin=starlight] .sp .st3>div{border-radius:0}
+/* ===== Starlight rows: gradient of the theme colour ===== */
+[data-skin=starlight] .row{background:linear-gradient(90deg,rgba(var(--a1),.38) 0%,rgba(var(--a1),.16) 22%,rgba(var(--bg1),.92) 55%,rgba(var(--bg0),.92) 100%)!important}
+[data-skin=starlight] .row.got{background:linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.82) 40%,rgba(var(--a2),.5) 100%)!important}
+[data-skin=starlight] .row.tw{background:linear-gradient(90deg,rgb(var(--a2)) 0%,rgb(var(--a1)) 55%,rgba(var(--a1),.75) 100%)!important}
+[data-skin=starlight] .row.dn{background:linear-gradient(90deg,rgba(var(--a2),.7) 0%,rgba(var(--a1),.55) 35%,rgba(var(--bg1),.9) 100%)!important}
+[data-skin=starlight] .row.tvx{background:linear-gradient(90deg,rgb(var(--a2)) 0%,rgb(var(--a1)) 60%,rgba(var(--a1),.8) 100%)!important}
+[data-skin=starlight] .row.wn{background:linear-gradient(90deg,#ffd36b 0%,rgb(var(--a2)) 45%,rgb(var(--a1)) 100%)!important}
+[data-skin=starlight] .row .nm{text-shadow:0 1px 3px rgba(0,0,0,.35)}
 </style>
 </head>
 <body data-pal="purple">
@@ -816,7 +845,7 @@ function makeBoard(host){
   if(fx.type==='pts'&&ST.phase==='jury'){const sr=stage.getBoundingClientRect();const side=ST.cfg.layout==='side';const pills=side?[...spEl.querySelectorAll('.spaw i')]:awEl.style.opacity!=='0'?[...awEl.children]:[];const nb=(side?spEl.querySelector('.big')||spEl:nowEl).getBoundingClientRect();fx.vals.forEach((v,k)=>{const p=pills.find(e=>+e.textContent===v);const r=p?p.getBoundingClientRect():nb;flights.push({v,voter:fx.voter,x:r.left-sr.left+r.width/2,y:r.top-sr.top+r.height/2,k})})}
   if(fx.type==='pts'&&fx.top!=null&&fx.vals.includes(fx.top)){hold={voter:fx.voter,val:fx.top,until:performance.now()+1180};setTimeout(()=>render(ST),1200);
    const rec=ST.jury[fx.voter]&&ST.jury[fx.voter][fx.top];if(ST.cfg.douzePos==='bottom'&&rec){const L=BL[ST.cfg.boardLang]||BL.en;const[a,b]=L.from(fx.top,nameOf(fx.voter,ST.cfg.boardLang));lowerEl.innerHTML=flag(rec,true)+`<div><div class="l1">${esc(nameOf(rec,ST.cfg.boardLang))}</div><div class="l2"><b>${esc(a)}</b>${esc(b)}</div></div>`;clearTimeout(lowT);setTimeout(()=>lowerEl.classList.add('on'),350);lowT=setTimeout(()=>lowerEl.classList.remove('on'),3900)}}
-  else if(fx.type==='tele'){teleT.forEach(clearTimeout);tele={code:fx.code,pts:fx.pts,stage:'badge'};teleT=[setTimeout(()=>{if(tele){tele.stage='merge';render(ST)}},1150),setTimeout(()=>{if(tele){tele.stage='count';render(ST)}},1500),setTimeout(()=>{tele=null;render(ST)},2900)]}
+  else if(fx.type==='tele'){teleT.forEach(clearTimeout);tele={code:fx.code,pts:fx.pts,stage:'badge'};requestAnimationFrame(()=>tvShow(fx.code,fx.pts));teleT=[setTimeout(()=>{if(tele){tele.stage='merge';render(ST)}},1150),setTimeout(()=>{if(tele){tele.stage='count';render(ST)}},1500),setTimeout(()=>{tele=null;render(ST);tvLand(fx.code,fx.pts)},2900)]}
   else{hold=null;tele=null;teleT.forEach(clearTimeout);lowerEl.classList.remove('on');if(fx.type==='load'){rowsEl.classList.add('nt');requestAnimationFrame(()=>requestAnimationFrame(()=>rowsEl.classList.remove('nt')))}}
  }
  function tween(el,to,dur){if(el._v===to&&!el._a)return;cancelAnimationFrame(el._a);if(!dur){el._v=to;el._sc.textContent=to;el._a=0;return}const from=el._v||0,t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);const v=Math.round(from+(to-from)*e);el._sc.textContent=v;if(p<1)el._a=requestAnimationFrame(st);else{el._v=to;el._a=0}};el._a=requestAnimationFrame(st);el._v=to}
@@ -829,6 +858,14 @@ function makeBoard(host){
   const dur=top?1050:820,dl=f.k*90;
   const an=d.animate([{transform:`translate(${f.x-w}px,${f.y-h}px) scale(${top?.6:.8})`,opacity:0},{transform:`translate(${f.x-w}px,${f.y-h}px) scale(${top?1.3:1})`,opacity:1,offset:.12},{transform:`translate(${mx-w}px,${my-h}px) scale(${top?1.6:1.12})`,opacity:1,offset:.5},{transform:`translate(${tx-w}px,${ty-h}px) scale(.75)`,opacity:.85}],{duration:dur,delay:dl,easing:'cubic-bezier(.33,0,.2,1)',fill:'both'});
   an.onfinish=()=>{d.remove();if(top)douze(el,tx,ty,rh);else{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}}}
+ function tvShow(code,pts){const el=els[code];if(!el||!ST||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;
+  stage.querySelectorAll('.tvpop').forEach(x=>x.remove());rowsEl.classList.add('focus');Object.values(els).forEach(e=>e.classList.remove('tvx','cnt'));el.classList.add('tvx');
+  const sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=el._sc.getBoundingClientRect();
+  const d=document.createElement('div');d.className='tvpop';d.innerHTML=`<small>${esc(ST.cfg&&BL[ST.cfg.boardLang]?BL[ST.cfg.boardLang].tele:'Televote')}</small><b>+${pts}</b>`;stage.appendChild(d);
+  const w=d.offsetWidth/2,h=d.offsetHeight/2,cx=Math.min(sr.width-w-rh*.3,Math.max(w+rh*.3,r.left-sr.left+r.width*.55)),cy=r.top-sr.top+r.height/2,tx=sc.left-sr.left+sc.width/2,ty=sc.top-sr.top+sc.height/2;
+  d.animate([{transform:`translate(${cx-w}px,${cy-h}px) scale(.2)`,opacity:0},{transform:`translate(${cx-w}px,${cy-h-rh*.9}px) scale(1.18)`,opacity:1,offset:.2},{transform:`translate(${cx-w}px,${cy-h-rh*.8}px) scale(1)`,opacity:1,offset:.32},{transform:`translate(${cx-w}px,${cy-h-rh*.8}px) scale(1)`,opacity:1,offset:.72},{transform:`translate(${tx-w}px,${ty-h}px) scale(.3)`,opacity:.3}],{duration:1550,easing:'cubic-bezier(.3,0,.2,1)',fill:'both'}).onfinish=()=>{d.remove();el.classList.add('cnt');const R=rh*.5,ring=document.createElement('div');ring.className='burst sm';stage.appendChild(ring);ring.animate([{transform:`translate(${tx-R}px,${ty-R}px) scale(.3)`,opacity:1},{transform:`translate(${tx-R}px,${ty-R}px) scale(3)`,opacity:0}],{duration:700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>ring.remove()}}
+ function tvLand(code,pts){rowsEl.classList.remove('focus');const el=els[code];if(!el)return;el.classList.remove('cnt');setTimeout(()=>{el.classList.remove('tvx');if(!ST)return;const all=ST.parts.map(p=>+ST.tele[p]||0).sort((a,b)=>b-a);const big=pts>0&&pts>=(all[2]||0);const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;const sr=stage.getBoundingClientRect(),sc=el._sc.getBoundingClientRect();
+   if(big)douze(el,sc.left-sr.left+sc.width/2,sc.top-sr.top+sc.height/2,rh);else{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}},900)}
  function douze(el,tx,ty,rh){el.classList.remove('douze');void el.offsetWidth;el.classList.add('douze');setTimeout(()=>el.classList.remove('douze'),1500);
   const sh=document.createElement('span');sh.className='shine';el.appendChild(sh);setTimeout(()=>sh.remove(),1400);
   const ring=document.createElement('div');ring.className='burst';stage.appendChild(ring);const R=rh*.5;
@@ -869,7 +906,7 @@ function makeBoard(host){
    g.forEach(x=>spPrev.add(x));
    const left=vals.filter(x=>!sh.includes(x)).sort((a,b)=>a-b);
    h+=`<div class="spaw">${left.map(x=>`<i class="${x===top?'tp':''}">${x}</i>`).join('')}</div>`}
-  else if(mode==='t'){const jt=juryTotalsOf(s)[code]||0,rv=!!tele||s.revealed.includes(code),tp=+s.tele[code]||0;
+  else if(mode==='t'){const jt=juryTotalsOf(s)[code]||0,rv=tele?tele.stage!=='badge':s.revealed.includes(code),tp=+s.tele[code]||0;
    h+=`<div class="st3"><div><small>${esc(T('spJury'))}</small><b>${jt}</b></div><div class="${rv?'hi':''}"><small>${esc(T('tele'))}</small><b>${rv?'+'+tp:'?'}</b></div><div><small>${esc(T('spTotal'))}</small><b>${rv?jt+tp:'–'}</b></div></div>`;
    const last=s.revealed.filter(p=>p!==code).slice(-5).reverse();
    if(last.length)h+=`<div class="sk">${esc(T('spLast'))}</div><div class="sl one">${last.map(p=>`<div><b>+${+s.tele[p]||0}</b>${flag(p,true)}<span class="n"><span class="fit">${nm(p)}</span></span></div>`).join('')}</div>`}
