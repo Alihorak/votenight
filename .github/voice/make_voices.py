@@ -1,5 +1,6 @@
 # Generates the spoken spokesperson clips with Piper (open-source neural TTS, voices from rhasspy/piper-voices).
 # Output: web/voice/*.ogg + web/voice/voice.json (manifest read by tools/build.py)
+import urllib.parse
 import os, re, io, json, wave, hashlib, subprocess, urllib.request, tempfile, time, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(R, 'web', 'voice'); os.makedirs(OUT, exist_ok=True)
@@ -69,7 +70,7 @@ def h(s): return int(hashlib.md5(s.encode('utf8')).hexdigest(), 16)
 def get(url, path=None, tries=4):
     for t in range(tries):
         try:
-            data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'douzepunkte-voice'}), timeout=120).read()
+            data = urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url, safe=':/?=&%'), headers={'User-Agent': 'douzepunkte-voice'}), timeout=120).read()
             if path: open(path, 'wb').write(data)
             return data
         except Exception as e:
