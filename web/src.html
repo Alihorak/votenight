@@ -513,6 +513,79 @@ select.inp{padding-right:30px}
 /* jury list in the panel: no flags, names get the room */
 .sp .sl:not(.one)>div{gap:calc(var(--rh)*.18)}
 .sp .sl:not(.one) .n{padding-right:calc(var(--rh)*.05)}
+
+/* bubble: the dark name capsule is exactly as tall as the flag */
+[data-skin=bubble] .row .nm{height:var(--fh)!important}
+/* ===== Starlight skin: flat navy bars, white point discs ===== */
+.sp .snm i{font-style:normal}
+[data-skin=starlight] .row{border-radius:0;background:rgba(16,20,56,.8);box-shadow:none!important;color:#fff;transition:transform .8s cubic-bezier(.5,0,.2,1),background .6s ease}
+[data-skin=starlight] .row::before,[data-skin=starlight] .row::after{display:none}
+[data-skin=starlight] .row.got{background:rgba(48,62,150,.92);transition:transform .8s cubic-bezier(.5,0,.2,1),background .6s ease .6s}
+[data-skin=starlight] .row.tw{background:rgba(72,96,214,.96);transition:transform .8s cubic-bezier(.5,0,.2,1),background .6s ease 1s}
+[data-skin=starlight] .row.dn,[data-skin=starlight] .row.rv{background:rgba(40,54,130,.92)}
+[data-skin=starlight] .row.wn{background:linear-gradient(90deg,rgba(255,200,90,.9),rgba(72,96,214,.95))}
+[data-skin=starlight] .row .pl{display:none}
+[data-skin=starlight] .row .sc{order:-1;flex:none;width:calc(var(--rh)*1.25);height:auto;margin:0;padding-right:calc(var(--rh)*.12);background:none!important;border:0;border-radius:0;color:#fff!important;justify-items:end;font-weight:700;font-size:calc(var(--rh)*.4)}
+[data-skin=starlight] .row .fl{box-shadow:none!important}
+[data-skin=starlight] .row .nm{flex:1;max-width:none;height:auto;margin-left:calc(var(--rh)*.25);padding:0;background:none;color:#fff;text-transform:none;letter-spacing:.01em;font-weight:600;font-size:calc(var(--rh)*.42);font-family:var(--ff)}
+[data-skin=starlight] .row .pp{position:absolute;left:calc(var(--rh)*1.25 + var(--fml) + (var(--fw) - var(--fh))/2);top:50%;width:var(--fh);min-width:0;height:var(--fh);margin:calc(var(--fh)/-2) 0 0;padding:0;border-radius:50%;background:#fff!important;color:#141a44!important;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.32);opacity:0;transform:scale(.3);transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+[data-skin=starlight] .row .pp.on{opacity:1;transform:none}
+[data-skin=starlight] .row .pp.tv{position:static;width:auto;height:auto;margin:0 calc(var(--rh)*.35) 0 auto;border-radius:0;background:none!important;color:#b8c6ff!important;font-size:calc(var(--rh)*.4);transform:none}
+[data-skin=starlight] .row .tag{background:#4a63ff;color:#fff}
+[data-skin=starlight] .fly{border-radius:50%;padding:0;min-width:calc(var(--rh)*.62);width:calc(var(--rh)*.62);height:calc(var(--rh)*.62);background:#fff;color:#141a44;box-shadow:0 0 calc(var(--rh)*.5) rgba(120,150,255,.85)}
+[data-skin=starlight] .fly.t12{width:calc(var(--rh)*.85);min-width:calc(var(--rh)*.85);height:calc(var(--rh)*.85);background:radial-gradient(circle at 35% 30%,#fff,#dfe6ff);color:#2a3cc7;box-shadow:0 0 calc(var(--rh)*.9) rgba(110,140,255,1)}
+[data-skin=starlight] .row .shine{left:0;border-radius:0}
+[data-skin=starlight] .aw i,[data-skin=starlight] .sp .spaw i{min-width:0;width:calc(var(--rh)*.46);height:calc(var(--rh)*.46);padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:rgba(255,255,255,.55);font-size:calc(var(--rh)*.22);font-weight:700}
+[data-skin=starlight] .aw i.tp,[data-skin=starlight] .sp .spaw i.tp{background:#4a63ff;color:#fff;box-shadow:0 0 calc(var(--rh)*.3) rgba(74,99,255,.8)}
+[data-skin=starlight] .sp{border-radius:0;background:linear-gradient(180deg,rgba(18,24,70,.9),rgba(8,10,34,.95));box-shadow:0 0 calc(var(--rh)*1.2) rgba(40,60,180,.35),inset 0 0 0 1px rgba(120,150,255,.18)}
+[data-skin=starlight] .sp .snm{text-transform:none;font-weight:700}
+[data-skin=starlight] .sp .snm i{font-weight:300}
+[data-skin=starlight] .sp .lab{color:#9fb0ff}
+[data-skin=starlight] .sp .s12,[data-skin=starlight] .sp .sl>div,[data-skin=starlight] .sp .sl>div b,[data-skin=starlight] .sp .st3>div{border-radius:0}
+[data-skin=starlight] .sp .s12.on,[data-skin=starlight] .sp .st3 .hi{background:linear-gradient(135deg,#3346c9,#5c76ff)}
+[data-skin=starlight] .sp .sl>div{background:rgba(16,20,56,.8)}
+[data-skin=starlight] .sp .sl>div b{background:none;color:#fff;min-width:calc(var(--rh)*.62)}
+[data-skin=starlight] .sp .ft{background:rgba(255,255,255,.05);color:#dfe5ff;font-weight:600;font-size:calc(var(--rh)*.3);letter-spacing:.02em}
+[data-skin=starlight] .sp .ft i{top:auto;bottom:0;background:#4a63ff;box-shadow:0 0 calc(var(--rh)*.2) #4a63ff}
+/* ===== voting panel v2: picture on top, airy layout ===== */
+.sp{--spbg:rgb(var(--bg0));background:var(--spbg)!important}
+[data-skin=starlight] .sp{--spbg:#0a0e2e}
+.sp .bgf{inset:0 0 auto 0;height:calc(var(--rh)*6.2);opacity:.55;filter:blur(calc(var(--rh)*.35)) saturate(1.3);z-index:0;overflow:hidden}
+.sp .bgf::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,30,.45) 0%,rgba(6,8,30,0) 28%,rgba(6,8,30,.1) 50%,transparent 60%,var(--spbg) 100%)}
+.sp.hasph .bgf{opacity:1;filter:none}
+.sp .bgf img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.sp .cred{position:absolute;top:calc(var(--rh)*5.95);right:calc(var(--rh)*.3);z-index:2;max-width:70%;font-size:calc(var(--rh)*.16);color:rgba(255,255,255,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .in{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;align-content:start;column-gap:calc(var(--rh)*.3);text-align:left;padding:calc(var(--rh)*.5) calc(var(--rh)*.6) calc(var(--rh)*.45);align-items:center}
+.sp .lab{grid-column:1/3;text-align:left;font-size:calc(var(--rh)*.26);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.sp .cap{grid-column:1/3;margin-top:calc(var(--rh)*.06);font-size:calc(var(--rh)*.22);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .big{grid-column:1;margin:calc(var(--rh)*3.75) 0 0}
+.sp.hasph .big{margin-top:calc(var(--rh)*3.45)}
+.sp .big .fl{width:calc(var(--rh)*1.05)!important;height:calc(var(--rh)*.7)!important;border-radius:calc(var(--rh)*.1)!important}
+[data-fs=square] .sp .big .fl,[data-fs=circle] .sp .big .fl{width:calc(var(--rh)*.95)!important;height:calc(var(--rh)*.95)!important}
+[data-fs=circle] .sp .big .fl{border-radius:50%!important}
+.sp .snm{grid-column:2;margin-top:calc(var(--rh)*3.75);justify-content:flex-start;font-size:calc(var(--rh)*.66);text-shadow:0 2px 14px rgba(0,0,0,.55);min-width:0}
+.sp.hasph .snm{margin-top:calc(var(--rh)*3.45)}
+.sp .snm .fit{transform-origin:left center}
+.sp .se{grid-column:1/3;text-align:left;margin-top:calc(var(--rh)*.18);font-size:calc(var(--rh)*.27);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .se b{display:inline;font-size:calc(var(--rh)*.29);margin-right:calc(var(--rh)*.15)}
+.sp .sbody{grid-column:1/3;margin-top:calc(var(--rh)*.55);gap:calc(var(--rh)*.4)}
+.sp .s12{padding:calc(var(--rh)*.2) calc(var(--rh)*.3) calc(var(--rh)*.25);text-align:left}
+.sp .s12 .k{font-size:calc(var(--rh)*.22)}
+.sp .s12 .r{justify-content:flex-start;height:calc(var(--rh)*.7);font-size:calc(var(--rh)*.46)}
+.sp .sl{gap:calc(var(--rh)*.16) calc(var(--rh)*.3)}
+.sp .sl>div{height:calc(var(--rh)*.5);font-size:calc(var(--rh)*.28);background:none!important;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0!important;gap:calc(var(--rh)*.2)}
+.sp .sl>div b{min-width:calc(var(--rh)*.5);height:calc(var(--rh)*.42);font-size:calc(var(--rh)*.24);border-radius:calc(var(--rh)*.1)}
+.sp .sl.rank>div{height:calc(var(--rh)*.6);font-size:calc(var(--rh)*.32)}
+[data-skin=starlight] .sp .sl>div b{background:rgba(74,99,255,.35)}
+.sp .st3>div{padding:calc(var(--rh)*.18) 0}
+.sp .sk{margin-bottom:calc(var(--rh)*-.2)}
+.sp .ft{font-size:calc(var(--rh)*.28);padding:calc(var(--rh)*.18) 0}
+
+.ib.rec{color:#ff5a6e}.ib.rec .dot{fill:currentColor;stroke:none}
+.ib.rec.on{width:auto;padding:0 10px;gap:6px;display:inline-flex;align-items:center;background:rgba(255,60,90,.18);border-color:rgba(255,90,110,.6)}
+.ib.rec.on .dot{animation:recb 1s steps(2) infinite}.ib.rec .rt{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+@keyframes recb{50%{opacity:.2}}
 </style>
 </head>
 <body data-pal="purple">
@@ -524,6 +597,7 @@ select.inp{padding-right:30px}
       <span class="link" id="link">One screen</span>
       <button class="ib" data-a="home" title="Main menu" aria-label="Main menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
       <button class="ib" data-a="screen" title="Scoreboard on a second screen" aria-label="Scoreboard on a second screen"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      <button class="ib rec" data-a="rec" id="recbtn" hidden title="Record the scoreboard (second screen)" aria-label="Record the scoreboard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle class="dot" cx="12" cy="12" r="4"/></svg><span class="rt"></span></button>
       <button class="ib" data-a="bonly" title="Scoreboard only (B)" aria-label="Scoreboard only"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
       <button class="ib" data-a="fs" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="ib" data-a="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -556,7 +630,7 @@ const SAMPLE={name:'Grand Final',entries:[['NO','Kyle Alessandro','Lighter'],['L
 const BLOCS=[['SE','NO','DK','FI','IS'],['EE','LV','LT','FI'],['HR','RS','BA','SI','ME','MK','AT'],['RU','UA','BY','AM','GE','MD','AZ','KZ'],['GR','CY'],['RO','MD'],['ES','PT','AD','FR'],['DE','AT','CH','NL'],['NL','BE','LU','FR'],['IT','SM','MT','AL','CH'],['AL','MK','XK','IT','GR'],['TR','AZ'],['GB','IE','AU','MT'],['IL','CY'],['PL','UA','LT','IE','GB'],['CZ','SK','PL','UA']];
 const BL_SET=new Set();BLOCS.forEach(g=>g.forEach(a=>g.forEach(b=>{if(a!==b)BL_SET.add(a+'>'+b)})));
 const THEMES=[['purple','Violet Stage','#7B5CFF','#1D1570'],['midnight','Arena Blue','#408CFF','#081A4A'],['lagoon','Aurora Teal','#1EC8AA','#063A3C'],['red','Ruby Spotlight','#E8243E','#5C0816'],['ocean','Baltic Wave','#14A0DC','#064062'],['emerald','Emerald Isle','#20B46E','#0A482C'],['sunset','Flamingo','#E23896','#640E54'],['blood','Ember','#FF6C34','#972D15'],['navy','Royal Navy (light rows)','#4862FF','#0B0B45']];
-const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the right','purple','rect'],['pill','Pill','Score outside, round flags, lowercase names','midnight','circle'],['block','Block','Square flags, score right next to the flag','lagoon','square'],['bubble','Bubble','Score bubble, dark name tag on a light row','navy','circle'],['banner','Banner','Rows that turn dark when they get points','red','rect']];
+const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the right','purple','rect'],['pill','Pill','Score outside, round flags, lowercase names','midnight','circle'],['block','Block','Square flags, score right next to the flag','lagoon','square'],['bubble','Bubble','Score bubble, dark name tag on a light row','navy','circle'],['banner','Banner','Rows that turn dark when they get points','red','rect'],['starlight','Starlight','Flat navy bars, points pop up in a white disc over the flag','navy','circle']];
 const BGS=[['classic','Classic'],['aurora','Aurora'],['silk','Silk Lines'],['stars','Stars'],['grid','Grid']];
 const SCALE_DEF=[12,10,8,7,6,5,4,3,2,1];
 const BL={
@@ -572,7 +646,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:false,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'all',revealAuto:false,skin:'classic',flagShape:'rect',showSign:false,douzePos:'top',boardSize:100,boardX:50,cAccent:'#ff6c34',cBg:'#3a1208',cRow:'#c8462a',bgMedia:null,cv:3,customSaved:[],snd:{},awPos:'bottom',layout:'side',uiFont:'montserrat',fontFile:null};
+const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:false,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'all',revealAuto:false,skin:'classic',flagShape:'rect',showSign:false,douzePos:'top',boardSize:100,boardX:50,cAccent:'#ff6c34',cBg:'#3a1208',cRow:'#c8462a',bgMedia:null,cv:3,customSaved:[],snd:{},awPos:'bottom',layout:'side',photos:true,uiFont:'montserrat',fontFile:null};
 function defState(){return{v:1,name:'Grand Final',parts:[],extras:[],order:[],customs:{},entries:{},scale:SCALE_DEF.slice(),jury:{},shown:{},cur:0,phase:'jury',tele:{},rotw:true,revealed:[],mode:'live',showWin:true,q:{},fx:{id:'init',type:'load'},cfg:Object.assign({},CFG_DEF)}}
 function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  const known=c=>typeof c==='string'&&(BY[c]||(o.customs&&o.customs[c]));
@@ -587,7 +661,7 @@ function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  s.cur=Number.isInteger(o.cur)?Math.max(0,Math.min(o.cur,s.order.length)):0;
  s.phase=['jury','juryres','tele','final'].includes(o.phase)?o.phase:'jury';
  s.revealed=Array.isArray(o.revealed)?o.revealed.filter(c=>s.parts.includes(c)):[];
- s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;
+ s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;s.pseed=typeof o.pseed==='number'?o.pseed:(Math.random()*1e9|0);
  s.cfg=Object.assign({},CFG_DEF,o.cfg||{});if(o.cfg&&o.cfg.cv===2){s.cfg.packs='all';s.cfg.uiFont='montserrat';s.cfg.cv=3}
  if(!s.cfg.snd||typeof s.cfg.snd!=='object')s.cfg.snd={};if(!['bottom','left','right','off'].includes(s.cfg.awPos))s.cfg.awPos=s.cfg.toAward===false?'off':'bottom';
  if(!o.cfg||!o.cfg.cv){s.cfg.showName=false;s.cfg.showSign=false;s.cfg.douzePos=(o.cfg&&o.cfg.douze===false)?'off':'top';s.cfg.cv=2}
@@ -604,6 +678,8 @@ let bc=null;try{bc=new BroadcastChannel('votenight')}catch(e){}
 const nameOf=(c,lang)=>{if(S.customs[c])return S.customs[c].name;const r=BY[c];return r?(lang==='cs'?r[2]:r[1]):c};
 const pe=p=>p===1?'1 point':p+' points';
 const flag=(c,force)=>{const i=FIDX[c];if(i!=null){const x=(i%FC)/(FC-1)*100,y=Math.floor(i/FC)/(FR-1)*100;return `<span class="fl"><i style="background-position:${x.toFixed(3)}% ${y.toFixed(3)}%"></i></span>`}if(!force&&S&&S.cfg&&!S.cfg.customFlags)return '';const n=nameOf(c,'en').replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase();return `<span class="fl"><span class="lb">${esc(n)}</span></span>`};
+const PHOTOS=/*PHOTOS*/{};
+const photoFor=(c,seed)=>{const a=PHOTOS[c];if(!a||!a.length)return null;let h=seed|0;for(const ch of c)h=(h*31+ch.charCodeAt(0))|0;return a[Math.abs(h)%a.length]};
 const voterVals=v=>{const r=S.parts.filter(p=>p!==v).length;return S.scale.slice().sort((a,b)=>b-a).slice(0,Math.min(S.scale.length,r))};
 const giveOrder=v=>{const a=voterVals(v);return S.cfg.juryOrder==='up'?a.slice().reverse():a};
 const bigCount=()=>S.cfg.low==='all'?99:S.cfg.low==='last3'?3:1;
@@ -724,7 +800,8 @@ function makeBoard(host){
   if(!code){spEl.classList.remove('on');return}
   const id=mode+code;
   if(spCode!==id){spCode=id;spTop=null;spPrev=new Set();const e=s.entries[code];
-   spEl.innerHTML=`<div class="bgf">${flag(code,true)}</div><div class="in sw"><div class="lab"></div><div class="big">${flag(code,true)}</div><div class="snm"><span class="fit">${nm(code)}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}<div class="sbody"></div></div><div class="ft"><i></i><span></span></div>`;
+   const ph=c.photos!==false?photoFor(code,s.pseed):null;spEl.classList.toggle('hasph',!!ph);
+   spEl.innerHTML=`<div class="bgf">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:flag(code,true)}</div>${ph?`<div class="cred">Photo: ${esc(ph.a)} · ${esc(ph.l)}</div>`:''}<div class="in sw"><div class="lab"></div>${ph?`<div class="cap">${esc(ph.t)}</div>`:''}<div class="big">${flag(code,true)}</div><div class="snm"><span class="fit">${(()=>{const t=nameOf(code,lang),k=Math.max(1,Math.ceil(t.length*.35));return `<i>${esc(t.slice(0,k))}</i>${esc(t.slice(k))}`})()}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}<div class="sbody"></div></div><div class="ft"><i></i><span></span></div>`;
    spEl._lab=spEl.querySelector('.lab');spEl._body=spEl.querySelector('.sbody');spEl._ft=spEl.querySelector('.ft span');spEl._pg=spEl.querySelector('.ft i')}
   spEl._lab.textContent=lab;spEl._ft.textContent=foot;spEl._pg.style.width=(Math.min(1,prog)*100).toFixed(1)+'%';
   let h='';
@@ -743,13 +820,14 @@ function makeBoard(host){
   else{h+=`<div class="sl one rank">${sorted.slice(0,6).map((p,i)=>`<div class="${i?'':'lead'}"><b>${sc[p]}</b>${flag(p,true)}<span class="n"><span class="fit">${nm(p)}</span></span></div>`).join('')}</div>`}
   sset(spEl._body,h);
  }
- function fitAll(){stage.querySelectorAll('.fit').forEach(sp=>{const box=sp.parentElement;if(!box)return;sp.style.transform='';const w=sp.scrollWidth,avail=box.clientWidth-(box.classList.contains('nm')?parseFloat(getComputedStyle(box).paddingLeft)+parseFloat(getComputedStyle(box).paddingRight):0);if(w>avail&&avail>0){sp.style.transform=`scaleX(${Math.max(.45,avail/w).toFixed(3)})`}})}
+ function fitAll(){stage.querySelectorAll('.fit').forEach(sp=>{const box=sp.parentElement;if(!box)return;sp.style.transform='';if(box.classList.contains('n')&&box.closest('.sl')){sp.style.fontSize='';const w=sp.scrollWidth,av=box.clientWidth;if(w>av&&av>0)sp.style.fontSize=Math.max(55,Math.floor(av/w*100))+'%';return}const w=sp.scrollWidth,avail=box.clientWidth-(box.classList.contains('nm')?parseFloat(getComputedStyle(box).paddingLeft)+parseFloat(getComputedStyle(box).paddingRight):0);if(w>avail&&avail>0){sp.style.transform=`scaleX(${Math.max(.45,avail/w).toFixed(3)})`}})}
  function render(s,quiet){ST=s;if(!s)return;const c=s.cfg,L=BL[c.boardLang]||BL.en,lang=c.boardLang;
   applyTheme(stage,c);stage.dataset.skin=c.skin||'classic';stage.dataset.fs=c.flagShape||'rect';
-  {const shp=c.flagShape||'rect',round=c.skin==='pill'||c.skin==='bubble',full=(c.skin==='block')||(c.flagStyle==='edge'&&shp!=='circle'&&!round);const st=stage.style,u=x=>`calc(var(--rh)*${x})`;
+  {const shp=c.flagShape||'rect',star=c.skin==='starlight',round=!star&&(c.skin==='pill'||c.skin==='bubble'),full=!star&&((c.skin==='block')||(c.flagStyle==='edge'&&shp!=='circle'&&!round));const st=stage.style,u=x=>`calc(var(--rh)*${x})`;
    if(full){st.setProperty('--fw',u(shp==='rect'?1.5:1));st.setProperty('--fh','100%');st.setProperty('--fml','0px');st.setProperty('--frad','0px')}
    else{st.setProperty('--fw',u(shp==='rect'?1:.76));st.setProperty('--fh',u(shp==='rect'?.66:.76));st.setProperty('--fml',u(.16));st.setProperty('--frad',shp==='circle'?'50%':u(.1));
-    if(round){if(shp==='circle'){st.setProperty('--fw',u(1));st.setProperty('--fh',u(1));st.setProperty('--fml','0px')}else if(shp==='square'){st.setProperty('--fw',u(1));st.setProperty('--fh',u(1));st.setProperty('--fml','0px');st.setProperty('--frad',u(.18))}else{st.setProperty('--fw',u(1.05));st.setProperty('--fh',u(.7));st.setProperty('--fml',u(.15));st.setProperty('--frad',u(.12))}}}}stage.classList.toggle('sq',c.rowShape==='square');stage.classList.toggle('edge',c.flagStyle==='edge');stage.classList.toggle('fmf',c.font==='mf');
+    if(star){const r=shp==='rect';st.setProperty('--fw',u(r?.78:.6));st.setProperty('--fh',u(r?.52:.6));st.setProperty('--fml',u(.12));st.setProperty('--frad',shp==='circle'?'50%':u(.06))}
+    if(round){const bz=c.skin==='bubble'?.8:1,bm=c.skin==='bubble'?.1:0;if(shp==='circle'){st.setProperty('--fw',u(bz));st.setProperty('--fh',u(bz));st.setProperty('--fml',u(bm))}else if(shp==='square'){st.setProperty('--fw',u(bz));st.setProperty('--fh',u(bz));st.setProperty('--fml',u(bm));st.setProperty('--frad',u(.18))}else{st.setProperty('--fw',u(1.05));st.setProperty('--fh',u(.7));st.setProperty('--fml',u(.15));st.setProperty('--frad',u(.12))}}}}stage.classList.toggle('sq',c.rowShape==='square');stage.classList.toggle('edge',c.flagStyle==='edge');stage.classList.toggle('fmf',c.font==='mf');
   bgEl.className='bgfx '+c.bg;syncMedia(c);dimEl.style.opacity=c.dark/100;stage.style.setProperty('--ra',(c.rowOp/100).toFixed(2));
   if(s.fx&&s.fx.id!==lastFx){lastFx=s.fx.id;if(!first)onFx(s.fx)}first=false;
   const W=stage.clientWidth,H=stage.clientHeight;
@@ -838,7 +916,7 @@ if(IS_BOARD){
 
 /* ============ CONTROL WINDOW ============ */
 else{
-S=loadLocal()||defState();
+S=loadLocal()||defState();S.pseed=Math.random()*1e9|0;
 const hist=[];let tab=S.parts.length?(S.phase==='jury'?'jury':'tele'):'setup',armed=null,filter='',openSec={},sTab='main';
 const B=makeBoard($('#boardHost'));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage({t:'state',s:S})}catch(e){}}
@@ -1026,7 +1104,7 @@ function settings(){const c=S.cfg;const locked=anyPoints()||!!sim;
   <div class="opt"><span>Background darkness</span><div class="rng" style="width:200px"><input type="range" min="0" max="70" step="5" value="${c.dark}" data-cfg="dark"><output>${c.dark} %</output></div></div>
   <div class="opt"><span>Row opacity</span><div class="rng" style="width:200px"><input type="range" min="70" max="100" step="5" value="${c.rowOp}" data-cfg="rowOp"><output>${c.rowOp} %</output></div></div>`+
   sg('flagShape','Flag shape',[['rect','Rectangle'],['square','Square'],['circle','Circle']])+sg('rowShape','Row shape',[['round','Rounded'],['square','Square']])+sg('flagStyle','Flag style',[['inset','Inset'],['edge','Edge-to-edge']])+''+sg('place','Show placements on scoreboard',[['always','Always'],['results','Results'],['never','Never']])+sg('nowBar','Now voting banner type',[['dots','Dots'],['bar','Bar']])+
-  sg('douzePos','“12 points from…” card',[['top','Top left'],['bottom','Bottom'],['off','Off']])+`<p class="note" style="margin:0 0 4px">Top left: the card of the highest points stays there while the jury votes; in the televote it shows the country just revealed.</p>`+tg('showName','Show contest name (when there is no card)')+sg('layout','Layout',[['side','Scoreboard + voting panel'],['classic','Classic (header on top)']])+tg('showSign','Show voting step (JURY VOTE, TELEVOTE…)')+tg('voteTag','Mark the voting country (“VOTING”)')+tg('lead','Highlight the highest score')+(S.cfg.layout==='side'?'':sg('awPos','Points still to give (1–12)',[['bottom','Bottom'],['left','Left'],['right','Right'],['off','Off']]))+tg('winner','Winner card');
+  sg('douzePos','“12 points from…” card',[['top','Top left'],['bottom','Bottom'],['off','Off']])+`<p class="note" style="margin:0 0 4px">Top left: the card of the highest points stays there while the jury votes; in the televote it shows the country just revealed.</p>`+tg('showName','Show contest name (when there is no card)')+sg('layout','Layout',[['side','Scoreboard + voting panel'],['classic','Classic (header on top)']])+(S.cfg.layout==='side'?tg('photos','Photo of the country in the voting panel'):'')+tg('showSign','Show voting step (JURY VOTE, TELEVOTE…)')+tg('voteTag','Mark the voting country (“VOTING”)')+tg('lead','Highlight the highest score')+(S.cfg.layout==='side'?'':sg('awPos','Points still to give (1–12)',[['bottom','Bottom'],['left','Left'],['right','Right'],['off','Off']]))+tg('winner','Winner card');
  if(sTab==='vote')b=`<label class="lbl">Points scale ${locked?'(locked while the show is running)':''}</label><div class="scl">${[12,11,10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="${S.scale.includes(v)?'on':''}" data-a="scale" data-v="${v}" ${locked?'disabled':''}>${v}</button>`).join('')}</div><p class="note">Pick at least 3 values. Now: ${S.scale.join(', ')}</p>`+
   sg('juryOrder','Order of points',[['down',`${Math.max(...S.scale)} → ${Math.min(...S.scale)}`],['up',`${Math.min(...S.scale)} → ${Math.max(...S.scale)}`]])+sg('low','Reveal individually',[['all','All'],['last3','Last 3'],['last1','Last 1']])+
   `<p class="note">“Last 1”: the scoreboard waits until the jury has given every score, shows the low points together and the highest on its own. “All”: every point appears as soon as you give it.</p>`+sg('revealBy','Televote reveal order by',[['jury','Jury ranking'],['tele','Televote ranking']]);
@@ -1067,6 +1145,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec)openSec[d.dataset.sec]=d.open},true);
 $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,d=t.dataset;ac();
  switch(a){
+ case 'rec':recToggle();break;
  case 'screen':if(DESK){DESK.toggleBoard();break}openSec.mon=true;tab='setup';renderPanel();setTimeout(()=>{const s=document.querySelector('[data-sec=mon]');s&&s.scrollIntoView({behavior:'smooth'})},50);break;
  case 'bonly':toggleBonly();break;case 'home':showMenu();break;case 'fs':fullscreen();break;case 'settings':settings();break;
  case 'sample':if(!S.parts.length||await ask('Load the sample contest?','Your current contest (countries, points and voting order) will be replaced by the Eurovision 2025 Grand Final. Your settings stay.','Load sample')){autoStop();simStop();loadSample();tab='jury';renderPanel()}break;
@@ -1135,9 +1214,23 @@ setInterval(()=>{const on=Date.now()-lastPing<5000;const lk=$('#link');if(lk.cla
 /* desktop app (Electron) */
 if(DESK){
  DESK.version().then(v=>{deskVer=v});DESK.isBoardOpen().then(v=>{deskBoard=v;renderPanel()});
- DESK.onBoard(v=>{deskBoard=v;renderPanel()});
+ DESK.onBoard(v=>{deskBoard=v;renderPanel();recUI()});DESK.displays().then(n=>{deskDisp=n;recUI()});DESK.onDisplays(n=>{deskDisp=n;recUI()});
  const upd=o=>{if(!o)return;updState=o;updBar()};DESK.lastUpdate().then(upd);DESK.onUpdate(upd);
 }
+/* recording the scoreboard window – desktop app with two screens only */
+let deskDisp=1,rec=null,recT0=0,recTick=0,recQ=Promise.resolve();
+function recUI(){const b=$('#recbtn');if(!b)return;b.hidden=!(rec||(DESK&&deskBoard&&deskDisp>=2));b.classList.toggle('on',!!rec);
+ const t=rec?Math.floor((Date.now()-recT0)/1000):0;b.querySelector('.rt').textContent=rec?`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`:'';b.title=rec?'Stop recording':'Record the scoreboard (second screen)'}
+async function recToggle(){if(!DESK)return;if(rec){rec.stop();return}
+ if(!(deskBoard&&deskDisp>=2)){toast('Recording works when the scoreboard is open on a second screen.');return}
+ let st;try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60}},audio:true})}catch(e){toast('The recording could not start.');return}
+ const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+ if(!mime){st.getTracks().forEach(t=>t.stop());toast('Recording is not supported here.');return}
+ await DESK.recStart();const r=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:10e6,audioBitsPerSecond:192e3});
+ r.ondataavailable=e=>{if(e.data&&e.data.size){const d=e.data;recQ=recQ.then(()=>d.arrayBuffer()).then(b=>DESK.recChunk(new Uint8Array(b))).catch(()=>{})}};
+ r.onstop=()=>{st.getTracks().forEach(t=>t.stop());rec=null;clearInterval(recTick);recUI();recQ.then(()=>DESK.recEnd(S.name)).then(f=>{if(f){toast('Recording saved.');DESK.recShow(f)}})};
+ st.getVideoTracks()[0].addEventListener('ended',()=>{if(r.state!=='inactive')r.stop()});
+ r.start(1000);rec=r;recT0=Date.now();recTick=setInterval(recUI,1000);recUI();toast('Recording the scoreboard… click the red button again to stop.')}
 function updText(){const u=updState;if(!u)return 'Updates are checked automatically.';return u.state==='checking'?'Checking for updates…':u.state==='latest'?'You have the latest version.':u.state==='downloading'?`Downloading version ${u.version||''}${u.percent?' · '+u.percent+' %':''}…`:u.state==='ready'?`Version ${u.version} is ready.`:u.state==='off'?'Automatic updates are not set up in this version yet.':u.state==='error'?'Couldn’t check for updates. Check your internet connection.':''}
 function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&&!updLater){b.hidden=false;b.innerHTML=`<span>Version ${esc(u.version)} is ready.${sim||(S.phase==='tele')?' A show is running – restarting interrupts it.':''}</span><button class="btn pri" data-a="updNow">Restart now</button><button class="btn gh" data-a="updLater">Later</button>`}else b.hidden=true;if($('#modal .stabs'))settings()}
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
