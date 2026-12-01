@@ -1,7 +1,7 @@
 {
   "name": "votenight",
   "productName": "Douze Punkte Simulator",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "Douze Punkte Simulator – scoreboard for song-contest style voting shows",
   "main": "main.js",
   "author": "Douze Punkte Simulator",
