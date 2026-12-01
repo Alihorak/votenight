@@ -9,5 +9,11 @@ contextBridge.exposeInMainWorld('votenight', {
   onUpdate: cb => ipcRenderer.on('update', (_e, v) => cb(v)),
   checkUpdates: () => ipcRenderer.send('update:check'),
   installUpdate: () => ipcRenderer.send('update:install'),
-  quit: () => ipcRenderer.send('app:quit')
+  quit: () => ipcRenderer.send('app:quit'),
+  displays: () => ipcRenderer.invoke('app:displays'),
+  onDisplays: cb => ipcRenderer.on('displays', (_e, v) => cb(v)),
+  recStart: () => ipcRenderer.invoke('rec:start'),
+  recChunk: buf => ipcRenderer.invoke('rec:chunk', buf),
+  recEnd: name => ipcRenderer.invoke('rec:end', name),
+  recShow: file => ipcRenderer.send('rec:show', file)
 });

@@ -2,6 +2,7 @@
 const { app, BrowserWindow, screen, Menu, ipcMain, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
 let autoUpdater = null;
 try { autoUpdater = require('electron-updater').autoUpdater; } catch (e) { autoUpdater = null; }
@@ -78,6 +79,28 @@ function setupUpdater() {
   setInterval(() => checkUpdates(false), 3 * 3600 * 1000);
 }
 
+/* ---------- recording the scoreboard window (only offered with two screens) ---------- */
+let rec = null; // { tmp, fd }
+ipcMain.handle('app:displays', () => screen.getAllDisplays().length);
+ipcMain.handle('rec:start', () => {
+  if (rec) return true;
+  const tmp = path.join(os.tmpdir(), 'douzepunkte-rec-' + Date.now() + '.webm');
+  rec = { tmp, fd: fs.openSync(tmp, 'w') };
+  return true;
+});
+ipcMain.handle('rec:chunk', (_e, buf) => { if (rec && buf) fs.writeSync(rec.fd, Buffer.from(buf)); return true; });
+ipcMain.handle('rec:end', async (_e, name) => {
+  if (!rec) return null;
+  const { tmp, fd } = rec; rec = null; fs.closeSync(fd);
+  const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ').replace(':', '-');
+  const safe = String(name || 'Scoreboard').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'Scoreboard';
+  const r = await dialog.showSaveDialog(ctl, { title: 'Save the scoreboard recording', defaultPath: path.join(app.getPath('videos'), `Douze Punkte - ${safe} - ${stamp}.webm`), filters: [{ name: 'WebM video', extensions: ['webm'] }] });
+  if (r.canceled || !r.filePath) { fs.rmSync(tmp, { force: true }); return null; }
+  try { fs.renameSync(tmp, r.filePath); } catch (e) { fs.copyFileSync(tmp, r.filePath); fs.rmSync(tmp, { force: true }); }
+  return r.filePath;
+});
+ipcMain.on('rec:show', (_e, f) => { if (f) shell.showItemInFolder(f); });
+
 ipcMain.handle('board:toggle', () => { toggleBoard(); return !!board; });
 ipcMain.handle('board:isOpen', () => !!(board && !board.isDestroyed()));
 ipcMain.handle('app:version', () => app.getVersion());
@@ -97,13 +120,19 @@ function buildMenu() {
       { type: 'separator' }, { role: 'togglefullscreen', label: 'Full screen' }, { role: 'toggleDevTools', label: 'Toggle developer tools' }] },
     { label: 'Help', submenu: [
       { label: 'Check for updates', click: () => checkUpdates(true) },
-      { label: 'About Douze Punkte Simulator', click: () => dialog.showMessageBox(ctl, { type: 'info', title: 'About Douze Punkte Simulator', message: 'Douze Punkte Simulator ' + app.getVersion(), detail: 'A scoreboard for song-contest style voting shows.\nSample contest data: Wikipedia contributors, CC BY-SA 4.0.\nFlag images: the supplied flag set (rectangle, square, circle). Fonts: Outfit, Syne, Exo 2 (SIL OFL).', buttons: ['OK'] }) }] }
+      { label: 'About Douze Punkte Simulator', click: () => dialog.showMessageBox(ctl, { type: 'info', title: 'About Douze Punkte Simulator', message: 'Douze Punkte Simulator ' + app.getVersion(), detail: 'A scoreboard for song-contest style voting shows.\nSample contest data: Wikipedia contributors, CC BY-SA 4.0.\nFlag images: the supplied flag set (rectangle, square, circle). Fonts: Outfit, Syne, Exo 2 (SIL OFL).\nCountry photos: Wikimedia Commons contributors – author and licence are shown on each photo.', buttons: ['OK'] }) }] }
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
 }
 
 app.whenReady().then(() => {
   buildMenu();
+  // the control window asks to record: hand it the scoreboard window as the picture and the app's own sound
+  const { session } = require('electron');
+  session.defaultSession.setDisplayMediaRequestHandler((req, cb) => {
+    if (!ctl || !board || board.isDestroyed() || req.frame !== ctl.webContents.mainFrame) { cb(null); return; }
+    try { cb({ video: board.webContents.mainFrame, audio: ctl.webContents.mainFrame, enableLocalEcho: true }); } catch (e) { cb(null); }
+  });
   createControl();
   setupUpdater();
   screen.on('display-added', () => send('displays', screen.getAllDisplays().length));
