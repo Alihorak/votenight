@@ -662,6 +662,78 @@ select.inp{padding-right:30px}
 [data-skin=starlight] .row.tvx{background:linear-gradient(90deg,rgb(var(--a2)) 0%,rgb(var(--a1)) 60%,rgba(var(--a1),.8) 100%)!important}
 [data-skin=starlight] .row.wn{background:linear-gradient(90deg,#ffd36b 0%,rgb(var(--a2)) 45%,rgb(var(--a1)) 100%)!important}
 [data-skin=starlight] .row .nm{text-shadow:0 1px 3px rgba(0,0,0,.35)}
+
+.row .pp.wait{opacity:0!important;transform:scale(.3)!important;transition:none!important}
+.pcred{position:absolute;right:1.2cqw;bottom:1.2cqh;z-index:35;max-width:45cqw;font-size:max(9px,1.25cqh);color:rgba(255,255,255,.5);text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.pcred:empty{display:none}
+
+/* card: photo fits the frame, border drawn on top */
+.sp::after{content:'';position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(var(--a1),.25)}
+.sp,[data-skin=starlight] .sp{box-shadow:0 calc(var(--rh)*.3) calc(var(--rh)*1.2) rgba(0,0,0,.45)!important}
+.sp .bgf{height:calc(var(--rh)*6.8);background:var(--spbg)}
+.sp .bgf::after{background:linear-gradient(180deg,rgba(6,8,30,.45) 0%,rgba(6,8,30,0) 26%,transparent 48%,rgba(0,0,0,0) 50%,var(--spbg) 92%)!important}
+/* Starlight rows: shades of the main colour going dark (no second colour) */
+[data-skin=starlight] .row.got{background:linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.8) 42%,rgba(var(--bg1),.92) 100%)!important}
+[data-skin=starlight] .row.tw,[data-skin=starlight] .row.tvx{background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.9) 50%,rgba(var(--bg1),.9) 100%)!important}
+[data-skin=starlight] .row.dn{background:linear-gradient(90deg,rgba(var(--a1),.72) 0%,rgba(var(--a1),.42) 38%,rgba(var(--bg1),.92) 100%)!important}
+[data-skin=starlight] .row.tvx{box-shadow:0 0 calc(var(--rh)*.9) rgba(var(--a1),.75)!important}
+[data-skin=starlight] .sp .s12.on,[data-skin=starlight] .sp .st3 .hi,[data-skin=starlight] .tvpop{background:linear-gradient(135deg,rgb(var(--a1)),rgba(var(--a1),.7))}
+
+[data-skin=starlight] .row.tvx{scale:1;transition:filter .4s,transform 1.6s cubic-bezier(.65,0,.25,1)}
+[data-skin=starlight] .row.cnt .sc{animation:none}
+[data-skin=starlight] .row.douze{animation:none}
+[data-skin=starlight] .sp .st3 .hi{animation:none}
+/* ===== points still to give, in the card ===== */
+.sp .spaw{margin-top:auto;padding-top:calc(var(--rh)*.3);display:block;text-align:center}
+.sp .spaw small{display:block;font-size:calc(var(--rh)*.2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:calc(var(--rh)*.14)}
+.sp .spaw>div{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--rh)*.12)}
+.sp .spaw i,[data-skin=starlight] .sp .spaw i{min-width:calc(var(--rh)*.56);width:auto;height:calc(var(--rh)*.5);padding:0 calc(var(--rh)*.08);border-radius:calc(var(--rh)*.25);background:rgba(255,255,255,.12);color:#fff;font-size:calc(var(--rh)*.27);font-weight:800;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);animation:chipIn .4s cubic-bezier(.2,1.4,.4,1) both}
+.sp .spaw i.tp,[data-skin=starlight] .sp .spaw i.tp{background:linear-gradient(135deg,rgb(var(--a1)),rgba(var(--a1),.7));box-shadow:0 0 calc(var(--rh)*.35) rgba(var(--a1),.7)}
+[data-skin=starlight] .sp .spaw i{border-radius:50%;width:calc(var(--rh)*.5);min-width:0;padding:0}
+@keyframes chipIn{from{transform:scale(.4);opacity:0}}
+/* ===== top 6 after the jury vote ===== */
+.row.t6::before{opacity:1}
+.row.t6 .pl{color:#ffd36b}
+[data-skin=starlight] .row.t6{background:linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.75) 45%,rgba(var(--bg1),.92) 100%)!important}
+[data-skin=pill] .row.t6,[data-skin=bubble] .row.t6{--ring:0 0 0 2px rgba(var(--a1),.9)}
+/* ===== results cards ===== */
+.sp .in.rc,.sp .in.fin{display:flex;flex-direction:column;align-items:stretch}
+.sp .rc .rtitle{margin-top:calc(var(--rh)*2.6);font-weight:800;font-size:calc(var(--rh)*.6);line-height:1.1;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+[data-skin=starlight] .sp .rc .rtitle{text-transform:none}
+.sp .rc .sbody{margin-top:calc(var(--rh)*.35)}
+.sp .sl.rank>div{gap:calc(var(--rh)*.16)}
+.sp .sl.rank>div em{margin-left:auto;font-style:normal;font-weight:800;font-size:calc(var(--rh)*.3);padding-right:calc(var(--rh)*.1)}
+.sp .sl.rj>div{height:calc(var(--rh)*.48)!important;font-size:calc(var(--rh)*.28)!important}
+.sp .sl.rj>div.t6 b{background:linear-gradient(135deg,#ffd36b,#ffb340)!important;color:#2b1a00!important}
+.sp .fin .wtag{margin-top:calc(var(--rh)*1.6);align-self:flex-start;padding:calc(var(--rh)*.06) calc(var(--rh)*.2);border-radius:calc(var(--rh)*.1);background:linear-gradient(135deg,#ffd36b,#ffb340);color:#2b1a00;font-weight:800;font-size:calc(var(--rh)*.22);letter-spacing:.16em;text-transform:uppercase}
+.sp .in.fin{display:grid}
+.sp .fin .wtag{grid-column:1/3}
+.sp .fin .big,.sp .fin .snm{margin-top:calc(var(--rh)*.25)!important}
+.sp .fin .sbody{gap:calc(var(--rh)*.3)}
+.sp .hostb{position:relative;margin-top:auto;height:calc(var(--rh)*1.6);border-radius:calc(var(--rh)*.2);overflow:hidden;background:rgba(255,255,255,.06)}
+[data-skin=starlight] .sp .hostb{border-radius:0}
+.sp .hostb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.sp .hostb::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.15))}
+.sp .hostb .hi2{position:relative;z-index:1;display:flex;align-items:center;gap:calc(var(--rh)*.22);height:100%;padding:0 calc(var(--rh)*.3)}
+.sp .hostb .fl{width:calc(var(--rh)*.6)!important;height:calc(var(--rh)*.4)!important;border-radius:calc(var(--rh)*.06)!important}
+[data-fs=circle] .sp .hostb .fl,[data-fs=square] .sp .hostb .fl{width:calc(var(--rh)*.5)!important;height:calc(var(--rh)*.5)!important}
+.sp .hostb small{display:block;font-size:calc(var(--rh)*.18);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.sp .hostb span{font-weight:700;font-size:calc(var(--rh)*.3)}
+/* opening card: host photo behind */
+.sp .spi .ibg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;z-index:0;animation:kb 14s ease-out both}
+.sp .spi::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(var(--bg0),.35),rgba(var(--bg0),.85))}
+
+[data-skin=starlight] .row .pl:not([hidden]){display:grid;place-items:center;order:-2;flex:none;width:calc(var(--rh)*.62);align-self:stretch;margin:0;background:rgba(0,0,0,.25);color:rgba(255,255,255,.85);font-weight:700;font-size:calc(var(--rh)*.28);border-radius:0}
+[data-skin=starlight] .row.wn .pl,[data-skin=starlight] .row.t6 .pl{color:#ffd36b}
+
+[data-skin=starlight] .row.wn{background:linear-gradient(90deg,#ffd36b 0%,#ffb340 30%,rgba(var(--a1),.85) 70%,rgba(var(--bg1),.9) 100%)!important;color:#2b1a00}
+[data-skin=starlight] .row.wn .nm,[data-skin=starlight] .row.wn .sc{color:#2b1a00!important;text-shadow:none}
+.row.t6 .pl,.row.wn .pl{background:linear-gradient(135deg,#ffd36b,#ffb340)!important;color:#2b1a00!important}
+.row.t6{filter:brightness(1.07)}
+
+/* bubble: flag and name together inside the dark capsule */
+[data-skin=bubble] .row .fl{position:relative;z-index:2}
+[data-skin=bubble] .row .nm,[data-skin=bubble]:not([data-fs=circle]) .row .nm{position:relative;z-index:1;height:calc(var(--fh) + var(--rh)*.16)!important;margin-left:calc(-1 * var(--fw) - var(--rh)*.33)!important;padding-left:calc(var(--fw) + var(--rh)*.42)!important;padding-right:calc(var(--rh)*.4)}
 </style>
 </head>
 <body data-pal="purple">
@@ -710,8 +782,8 @@ const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the
 const BGS=[['classic','Classic'],['aurora','Aurora'],['silk','Silk Lines'],['stars','Stars'],['grid','Grid']];
 const SCALE_DEF=[12,10,8,7,6,5,4,3,2,1];
 const BL={
- en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',fromC:c=>'from '+c,spGo:v=>v+' points go to',spJury:'Jury',spTotal:'Total',spLast:'Just revealed',spLead:'Leader',spSoon:'The voting starts soon',tvp:'televote points',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
- cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',spGo:v=>v+' bodů získává',spJury:'Porota',spTotal:'Celkem',spLast:'Právě odhaleno',spLead:'Vede',spSoon:'Hlasování brzy začne',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',fromC:c=>'od: '+c,tvp:'od diváků',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
+ en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',fromC:c=>'from '+c,spGo:v=>v+' points go to',spJury:'Jury',spTotal:'Total',spLast:'Just revealed',spLead:'Leader',spSoon:'The voting starts soon',rjLab:'Results after the jury vote',spLeft:'Points still to give',offRes:'Official results',hostL:'Host country',winL:'Winner',tvp:'televote points',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
+ cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',spGo:v=>v+' bodů získává',spJury:'Porota',spTotal:'Celkem',spLast:'Právě odhaleno',spLead:'Vede',spSoon:'Hlasování brzy začne',rjLab:'Výsledky po hlasování poroty',spLeft:'Body, které zbývá rozdat',offRes:'Oficiální výsledky',hostL:'Pořadatelská země',winL:'Vítěz',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',fromC:c=>'od: '+c,tvp:'od diváků',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
 function czb(p){return p===1?'1 bod':(p>=2&&p<=4)?p+' body':p+' bodů'}
 
 const KEY='votenight.v1',SAVED='votenight.saved';
@@ -722,7 +794,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:false,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'all',revealAuto:false,skin:'classic',flagShape:'rect',showSign:false,douzePos:'top',boardSize:100,boardX:50,cAccent:'#ff6c34',cBg:'#3a1208',cRow:'#c8462a',bgMedia:null,cv:3,customSaved:[],snd:{},awPos:'bottom',layout:'side',photos:true,logo:null,uiFont:'montserrat',fontFile:null};
+const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:false,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'all',revealAuto:false,skin:'classic',flagShape:'rect',showSign:false,douzePos:'top',boardSize:100,boardX:50,cAccent:'#ff6c34',cBg:'#3a1208',cRow:'#c8462a',bgMedia:null,cv:3,customSaved:[],snd:{},awPos:'bottom',layout:'side',photos:true,logo:null,tvSec:5,uiFont:'montserrat',fontFile:null};
 function defState(){return{v:1,name:'Grand Final',parts:[],extras:[],order:[],customs:{},entries:{},scale:SCALE_DEF.slice(),jury:{},shown:{},cur:0,phase:'jury',tele:{},rotw:true,revealed:[],mode:'live',showWin:true,q:{},fx:{id:'init',type:'load'},cfg:Object.assign({},CFG_DEF)}}
 function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  const known=c=>typeof c==='string'&&(BY[c]||(o.customs&&o.customs[c]));
@@ -737,7 +809,7 @@ function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  s.cur=Number.isInteger(o.cur)?Math.max(0,Math.min(o.cur,s.order.length)):0;
  s.phase=['jury','juryres','tele','final'].includes(o.phase)?o.phase:'jury';
  s.revealed=Array.isArray(o.revealed)?o.revealed.filter(c=>s.parts.includes(c)):[];
- s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;s.pseed=typeof o.pseed==='number'?o.pseed:(Math.random()*1e9|0);s.intro=!!o.intro;s.edition=typeof o.edition==='string'?o.edition.slice(0,40):'';s.tagline=typeof o.tagline==='string'?o.tagline.slice(0,80):'';
+ s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;s.pseed=typeof o.pseed==='number'?o.pseed:(Math.random()*1e9|0);s.intro=!!o.intro;s.host=typeof o.host==='string'&&(BY[o.host]||(o.customs&&o.customs[o.host]))?o.host:'';s.edition=typeof o.edition==='string'?o.edition.slice(0,40):'';s.tagline=typeof o.tagline==='string'?o.tagline.slice(0,80):'';
  s.cfg=Object.assign({},CFG_DEF,o.cfg||{});if(o.cfg&&o.cfg.cv===2){s.cfg.packs='all';s.cfg.uiFont='montserrat';s.cfg.cv=3}
  if(!s.cfg.snd||typeof s.cfg.snd!=='object')s.cfg.snd={};if(!['bottom','left','right','off'].includes(s.cfg.awPos))s.cfg.awPos=s.cfg.toAward===false?'off':'bottom';
  if(!o.cfg||!o.cfg.cv){s.cfg.showName=false;s.cfg.showSign=false;s.cfg.douzePos=(o.cfg&&o.cfg.douze===false)?'off':'top';s.cfg.cv=2}
@@ -838,11 +910,11 @@ const IDB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(t
 
 /* ============ scoreboard renderer (used in both windows) ============ */
 function makeBoard(host){
- host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div><div class="hc"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div><div class="sp"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div><div class="intro"><div class="beams"></div><div class="ic"></div></div></div>';
- const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim'),hcEl=stage.querySelector('.hc'),spEl=stage.querySelector('.sp'),introEl=stage.querySelector('.intro'),introIc=introEl.querySelector('.ic');let logoId=null,logoUrl=null,introKey='';let spCode='',spTop=null,spPrev=new Set();let mediaId=null,mediaUrl=null,hcKey='';const flights=[];
+ host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div><div class="hc"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div><div class="sp"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div><div class="intro"><div class="beams"></div><div class="ic"></div></div><div class="pcred"></div></div>';
+ const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim'),hcEl=stage.querySelector('.hc'),spEl=stage.querySelector('.sp'),introEl=stage.querySelector('.intro'),introIc=introEl.querySelector('.ic'),pcredEl=stage.querySelector('.pcred');let logoId=null,logoUrl=null,introKey='';let spCode='',spTop=null,spPrev=new Set();let mediaId=null,mediaUrl=null,hcKey='';const flights=[];
  const els={};let lastFx=null,hold=null,tele=null,teleT=[],lowT=null,ST=null,first=true,raf=0;
  function onFx(fx){
-  if(fx.type==='pts'&&ST.phase==='jury'){const sr=stage.getBoundingClientRect();const side=ST.cfg.layout==='side';const pills=side?[...spEl.querySelectorAll('.spaw i')]:awEl.style.opacity!=='0'?[...awEl.children]:[];const nb=(side?spEl.querySelector('.big')||spEl:nowEl).getBoundingClientRect();fx.vals.forEach((v,k)=>{const p=pills.find(e=>+e.textContent===v);const r=p?p.getBoundingClientRect():nb;flights.push({v,voter:fx.voter,x:r.left-sr.left+r.width/2,y:r.top-sr.top+r.height/2,k})})}
+  if(fx.type==='pts'&&ST.phase==='jury'){const sr=stage.getBoundingClientRect();const side=ST.cfg.layout==='side';const pills=side?[...spEl.querySelectorAll('.spaw i')]:awEl.style.opacity!=='0'?[...awEl.children]:[];const nb=(side?spEl.querySelector('.big')||spEl:nowEl).getBoundingClientRect();fx.vals.forEach((v,k)=>{const p=pills.find(e=>+e.textContent===v);const r=p?p.getBoundingClientRect():nb;const n=fx.vals.length,off=p?0:(k-(n-1)/2)*Math.min(r.width*.9,40)/Math.max(1,n-1)*2;flights.push({v,voter:fx.voter,x:r.left-sr.left+r.width/2+off,y:r.top-sr.top+r.height/2,k,chip:!!p})})}
   if(fx.type==='pts'&&fx.top!=null&&fx.vals.includes(fx.top)){hold={voter:fx.voter,val:fx.top,until:performance.now()+1180};setTimeout(()=>render(ST),1200);
    const rec=ST.jury[fx.voter]&&ST.jury[fx.voter][fx.top];if(ST.cfg.douzePos==='bottom'&&rec){const L=BL[ST.cfg.boardLang]||BL.en;const[a,b]=L.from(fx.top,nameOf(fx.voter,ST.cfg.boardLang));lowerEl.innerHTML=flag(rec,true)+`<div><div class="l1">${esc(nameOf(rec,ST.cfg.boardLang))}</div><div class="l2"><b>${esc(a)}</b>${esc(b)}</div></div>`;clearTimeout(lowT);setTimeout(()=>lowerEl.classList.add('on'),350);lowT=setTimeout(()=>lowerEl.classList.remove('on'),3900)}}
   else if(fx.type==='tele'){teleT.forEach(clearTimeout);tele={code:fx.code,pts:fx.pts,stage:'badge'};requestAnimationFrame(()=>tvShow(fx.code,fx.pts));teleT=[setTimeout(()=>{if(tele){tele.stage='merge';render(ST)}},1150),setTimeout(()=>{if(tele){tele.stage='count';render(ST)}},1500),setTimeout(()=>{tele=null;render(ST);tvLand(fx.code,fx.pts)},2900)]}
@@ -854,14 +926,16 @@ function makeBoard(host){
  function fly(f){const rec=(ST.jury[f.voter]||{})[f.v];const el=els[rec];if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;
   const top=f.v===voterVals(f.voter)[0]&&f.v>=10;
   const bx=parseFloat(bw.style.left)||0,by=parseFloat(bw.style.top)||0,pp=el._pp;const tx=bx+el._tx+pp.offsetLeft+pp.offsetWidth/2,ty=by+el._ty+rh/2;
+  pp.classList.add('wait');
   const d=document.createElement('div');d.className='fly'+(top?' t12':'');d.textContent=f.v;stage.appendChild(d);const w=d.offsetWidth/2,h=d.offsetHeight/2;const mx=(f.x+tx)/2,my=Math.min(f.y,ty)-rh*(top?2.6:1.4);
   const dur=top?1050:820,dl=f.k*90;
-  const an=d.animate([{transform:`translate(${f.x-w}px,${f.y-h}px) scale(${top?.6:.8})`,opacity:0},{transform:`translate(${f.x-w}px,${f.y-h}px) scale(${top?1.3:1})`,opacity:1,offset:.12},{transform:`translate(${mx-w}px,${my-h}px) scale(${top?1.6:1.12})`,opacity:1,offset:.5},{transform:`translate(${tx-w}px,${ty-h}px) scale(.75)`,opacity:.85}],{duration:dur,delay:dl,easing:'cubic-bezier(.33,0,.2,1)',fill:'both'});
-  an.onfinish=()=>{d.remove();if(top)douze(el,tx,ty,rh);else{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}}}
+  const an=d.animate([{transform:`translate(${f.x-w}px,${f.y-h}px) scale(${f.chip?.85:top?.6:.8})`,opacity:f.chip?1:0},{transform:`translate(${f.x-w}px,${f.y-h-rh*.25}px) scale(${top?1.45:1.25})`,opacity:1,offset:.14},{transform:`translate(${mx-w}px,${my-h}px) scale(${top?1.6:1.12})`,opacity:1,offset:.5},{transform:`translate(${tx-w}px,${ty-h}px) scale(.75)`,opacity:.85}],{duration:dur,delay:dl,easing:'cubic-bezier(.33,0,.2,1)',fill:'both'});
+  an.onfinish=()=>{d.remove();pp.style.transitionDelay='0s';pp.classList.remove('wait');if(top)douze(el,tx,ty,rh);else{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}}}
+ function countUp(el,from,to,dur,pre){if(!el)return;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=(pre||'')+Math.round(from+(to-from)*e);if(p<1&&el.isConnected)requestAnimationFrame(f)};el.textContent=(pre||'')+from;requestAnimationFrame(f)}
  function tvShow(code,pts){const el=els[code];if(!el||!ST||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;
   stage.querySelectorAll('.tvpop').forEach(x=>x.remove());rowsEl.classList.add('focus');Object.values(els).forEach(e=>e.classList.remove('tvx','cnt'));el.classList.add('tvx');
   const sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=el._sc.getBoundingClientRect();
-  const d=document.createElement('div');d.className='tvpop';d.innerHTML=`<small>${esc(ST.cfg&&BL[ST.cfg.boardLang]?BL[ST.cfg.boardLang].tele:'Televote')}</small><b>+${pts}</b>`;stage.appendChild(d);
+  const d=document.createElement('div');d.className='tvpop';d.innerHTML=`<small>${esc(ST.cfg&&BL[ST.cfg.boardLang]?BL[ST.cfg.boardLang].tele:'Televote')}</small><b>+${pts}</b>`;stage.appendChild(d);setTimeout(()=>countUp(d.querySelector('b'),0,pts,Math.min(900,300+pts*12),'+'),180);
   const w=d.offsetWidth/2,h=d.offsetHeight/2,cx=Math.min(sr.width-w-rh*.3,Math.max(w+rh*.3,r.left-sr.left+r.width*.55)),cy=r.top-sr.top+r.height/2,tx=sc.left-sr.left+sc.width/2,ty=sc.top-sr.top+sc.height/2;
   d.animate([{transform:`translate(${cx-w}px,${cy-h}px) scale(.2)`,opacity:0},{transform:`translate(${cx-w}px,${cy-h-rh*.9}px) scale(1.18)`,opacity:1,offset:.2},{transform:`translate(${cx-w}px,${cy-h-rh*.8}px) scale(1)`,opacity:1,offset:.32},{transform:`translate(${cx-w}px,${cy-h-rh*.8}px) scale(1)`,opacity:1,offset:.72},{transform:`translate(${tx-w}px,${ty-h}px) scale(.3)`,opacity:.3}],{duration:1550,easing:'cubic-bezier(.3,0,.2,1)',fill:'both'}).onfinish=()=>{d.remove();el.classList.add('cnt');const R=rh*.5,ring=document.createElement('div');ring.className='burst sm';stage.appendChild(ring);ring.animate([{transform:`translate(${tx-R}px,${ty-R}px) scale(.3)`,opacity:1},{transform:`translate(${tx-R}px,${ty-R}px) scale(3)`,opacity:0}],{duration:700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>ring.remove()}}
  function tvLand(code,pts){rowsEl.classList.remove('focus');const el=els[code];if(!el)return;el.classList.remove('cnt');setTimeout(()=>{el.classList.remove('tvx');if(!ST)return;const all=ST.parts.map(p=>+ST.tele[p]||0).sort((a,b)=>b-a);const big=pts>0&&pts>=(all[2]||0);const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;const sr=stage.getBoundingClientRect(),sc=el._sc.getBoundingClientRect();
@@ -880,21 +954,36 @@ function makeBoard(host){
   const k=[s.name,edTxt,s.tagline,logoUrl].join('|');
   if(k!==introKey){introKey=k;introIc.innerHTML=`<div class="lg">${logoUrl?`<img src="${logoUrl}" alt="">`:'<div class="emb"><span>12</span></div>'}</div><div class="t1"><span>${esc(s.name||'Grand Final')}</span></div>${edTxt?`<div class="t2"><i></i><span>${esc(edTxt)}</span><i></i></div>`:''}${s.tagline?`<div class="t3">${esc(s.tagline)}</div>`:''}`;if(on){introEl.classList.remove('on');void introEl.offsetWidth}}
   introEl.classList.toggle('on',on&&c.layout!=='side')}
+ const side0=c=>c.layout==='side';
+ const edText=s=>{const ed=(s.edition||'').trim();return ed?(/^\d+$/.test(ed)?'Edition '+ed:ed):''};
+ function phImg(code,c,s){const ph=code&&c.photos!==false?photoFor(code,s.pseed):null;return ph}
+ function resultsCard(s,c,T,nm,sorted,sc){
+  const fin=s.phase==='final',host=s.host,hp=phImg(host,c,s),ed=edText(s);
+  if(!fin){const top=sorted.slice(0,10),id='rj|'+top.map(p=>p+sc[p]).join(',')+'|'+host+'|'+(hp&&hp.f);
+   if(spCode===id)return;spCode=id;spEl.classList.toggle('hasph',!!hp);pcredEl.textContent=hp?`Photo: ${hp.t} · ${hp.a} · ${hp.l}`:'';
+   spEl.innerHTML=`<div class="bgf">${hp?`<img src="photos/${esc(hp.f)}" alt="">`:(host?flag(host,true):'')}</div><div class="in sw rc"><div class="lab">${esc(T('rjLab'))}</div>${host?`<div class="cap">${esc(T('hostL'))} · ${nm(host)}</div>`:''}<div class="rtitle">${esc(s.name||'Grand Final')}</div><div class="sbody"><div class="sl one rank rj">${top.map((p,i)=>`<div class="${i<6?'t6':''}"><b>${i+1}</b>${flag(p,true)}<span class="n"><span class="fit">${nm(p)}</span></span><em>${sc[p]}</em></div>`).join('')}</div></div></div><div class="ft"><i style="width:100%"></i><span>${esc(ed||T('juryres'))}</span></div>`;return}
+  const w=sorted[0],wp=phImg(w,c,s),jt=juryTotalsOf(s)[w]||0,tv=+s.tele[w]||0,e=s.entries[w];const id='fin|'+w+sc[w]+'|'+host+'|'+(wp&&wp.f)+'|'+(hp&&hp.f);
+  if(spCode===id)return;spCode=id;spEl.classList.toggle('hasph',!!wp);pcredEl.textContent=[wp&&`Photo: ${wp.t} · ${wp.a} · ${wp.l}`,hp&&host!==w&&`${hp.t} · ${hp.a} · ${hp.l}`].filter(Boolean).join('   ·   ');
+  spEl.innerHTML=`<div class="bgf">${wp?`<img src="photos/${esc(wp.f)}" alt="">`:flag(w,true)}</div><div class="in sw fin"><div class="lab">${esc(T('offRes'))}</div>${ed?`<div class="cap">${esc(ed)}</div>`:''}<div class="wtag">${esc(T('winL'))}</div><div class="big">${flag(w,true)}</div><div class="snm"><span class="fit">${nm(w)}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}<div class="sbody"><div class="st3"><div><small>${esc(T('spJury'))}</small><b>${jt}</b></div><div><small>${esc(T('tele'))}</small><b>${tv}</b></div><div class="hi"><small>${esc(T('spTotal'))}</small><b>${sc[w]}</b></div></div>
+   <div class="sl one rank">${sorted.slice(1,4).map((p,i)=>`<div><b>${i+2}</b>${flag(p,true)}<span class="n"><span class="fit">${nm(p)}</span></span><em>${sc[p]}</em></div>`).join('')}</div>
+   ${host?`<div class="hostb">${hp?`<img src="photos/${esc(hp.f)}" alt="">`:''}<div class="hi2">${flag(host,true)}<div><small>${esc(T('hostL'))}</small><span>${nm(host)}${s.tagline?` · ${esc(s.tagline)}`:''}</span></div></div></div>`:''}</div></div><div class="ft"><i style="width:100%"></i><span>${esc(T('final'))}</span></div>`}
  function sset(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h;return true}return false}
  function sidePanel(s,c,L,lang,cv,sc,sorted){
   const E=BL.en,T=k=>L[k]||E[k],nm=x=>esc(nameOf(x,lang));
   let code,lab,foot,prog,mode;
   const k=s.revealed.length,nn=s.parts.length;
   if(cv){mode='j';code=cv;lab=T('now');foot=L.juryN(s.cur+1,s.order.length);prog=(s.cur+1)/s.order.length}
-  else if(s.phase==='tele'){mode='t';code=tele?tele.code:revealOrder().find(p=>!s.revealed.includes(p));lab=tele?T('tele'):T('next');foot=L.tvN(k,nn);prog=k/nn}
+  else if(s.phase==='tele'||(s.phase==='final'&&tele)){mode='t';code=tele?tele.code:revealOrder().find(p=>!s.revealed.includes(p));lab=tele?T('tele'):T('next');foot=L.tvN(k,nn);prog=k/nn}
   else{mode='r';code=sorted[0];lab=s.phase==='final'?T('winner'):s.phase==='juryres'?T('juryres'):T('spLead');foot=s.phase==='final'?T('final'):s.phase==='juryres'?T('juryres'):T('jury');prog=1}
-  if(s.intro){const ed=(s.edition||'').trim(),edTxt=ed?(/^\d+$/.test(ed)?'Edition '+ed:ed):'';const id='intro|'+[s.name,edTxt,s.tagline,logoUrl].join('|');
-   if(spCode!==id){spCode=id;spEl.classList.remove('hasph');spEl.innerHTML=`<div class="spi sw"><div class="beams"></div><div class="lg">${logoUrl?`<img src="${logoUrl}" alt="">`:'<div class="emb"><span>12</span></div>'}</div><div class="t1"><span class="fit">${esc(s.name||'Grand Final')}</span></div>${edTxt?`<div class="t2"><i></i><span>${esc(edTxt)}</span><i></i></div>`:''}${s.tagline?`<div class="t3">${esc(s.tagline)}</div>`:''}</div><div class="ft"><i style="width:0"></i><span>${esc(T('spSoon'))}</span></div>`}return}
-  if(!code){spEl.classList.remove('on');return}
+  if(!side0(c))pcredEl.textContent='';
+  if(s.intro){const ed=(s.edition||'').trim(),edTxt=ed?(/^\d+$/.test(ed)?'Edition '+ed:ed):'';const id='intro|'+[s.name,edTxt,s.tagline,logoUrl,s.host].join('|');
+   if(spCode!==id){spCode=id;spEl.classList.remove('hasph');const hp0=phImg(s.host,c,s);pcredEl.textContent=hp0?`Photo: ${hp0.t} · ${hp0.a} · ${hp0.l}`:'';spEl.innerHTML=`<div class="spi sw">${hp0?`<img class="ibg" src="photos/${esc(hp0.f)}" alt="">`:''}<div class="beams"></div><div class="lg">${logoUrl?`<img src="${logoUrl}" alt="">`:'<div class="emb"><span>12</span></div>'}</div><div class="t1"><span class="fit">${esc(s.name||'Grand Final')}</span></div>${edTxt?`<div class="t2"><i></i><span>${esc(edTxt)}</span><i></i></div>`:''}${s.tagline?`<div class="t3">${esc(s.tagline)}</div>`:''}</div><div class="ft"><i style="width:0"></i><span>${esc(T('spSoon'))}</span></div>`}return}
+  if(mode==='r'){resultsCard(s,c,T,nm,sorted,sc);return}
+  if(!code){spEl.classList.remove('on');pcredEl.textContent='';return}
   const id=mode+code;
   if(spCode!==id){spCode=id;spTop=null;spPrev=new Set();const e=s.entries[code];
-   const ph=c.photos!==false?photoFor(code,s.pseed):null;spEl.classList.toggle('hasph',!!ph);
-   spEl.innerHTML=`<div class="bgf">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:flag(code,true)}</div>${ph?`<div class="cred">Photo: ${esc(ph.a)} · ${esc(ph.l)}</div>`:''}<div class="in sw"><div class="lab"></div>${ph?`<div class="cap">${esc(ph.t)}</div>`:''}<div class="big">${flag(code,true)}</div><div class="snm"><span class="fit">${(()=>{const t=nameOf(code,lang),k=Math.max(1,Math.ceil(t.length*.35));return `<i>${esc(t.slice(0,k))}</i>${esc(t.slice(k))}`})()}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}<div class="sbody"></div></div><div class="ft"><i></i><span></span></div>`;
+   const ph=c.photos!==false?photoFor(code,s.pseed):null;spEl.classList.toggle('hasph',!!ph);pcredEl.textContent=ph?`Photo: ${ph.t} · ${ph.a} · ${ph.l}`:'';
+   spEl.innerHTML=`<div class="bgf">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:flag(code,true)}</div><div class="in sw"><div class="lab"></div>${ph?`<div class="cap">${esc(ph.t)}</div>`:''}<div class="big">${flag(code,true)}</div><div class="snm"><span class="fit">${(()=>{const t=nameOf(code,lang),k=Math.max(1,Math.ceil(t.length*.35));return `<i>${esc(t.slice(0,k))}</i>${esc(t.slice(k))}`})()}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}<div class="sbody"></div></div><div class="ft"><i></i><span></span></div>`;
    spEl._lab=spEl.querySelector('.lab');spEl._body=spEl.querySelector('.sbody');spEl._ft=spEl.querySelector('.ft span');spEl._pg=spEl.querySelector('.ft i')}
   spEl._lab.textContent=lab;spEl._ft.textContent=foot;spEl._pg.style.width=(Math.min(1,prog)*100).toFixed(1)+'%';
   let h='';
@@ -905,13 +994,13 @@ function makeBoard(host){
    h+=`<div class="sl">${g.map(x=>`<div class="${spPrev.has(x)?'':'nw'}"><b>${x}</b><span class="n"><span class="fit">${nm(gv[x])}</span></span></div>`).join('')}</div>`;
    g.forEach(x=>spPrev.add(x));
    const left=vals.filter(x=>!sh.includes(x)).sort((a,b)=>a-b);
-   h+=`<div class="spaw">${left.map(x=>`<i class="${x===top?'tp':''}">${x}</i>`).join('')}</div>`}
+   h+=left.length?`<div class="spaw"><small>${esc(T('spLeft'))}</small><div>${left.map(x=>`<i class="${x===top?'tp':''}">${x}</i>`).join('')}</div></div>`:''}
   else if(mode==='t'){const jt=juryTotalsOf(s)[code]||0,rv=tele?tele.stage!=='badge':s.revealed.includes(code),tp=+s.tele[code]||0;
    h+=`<div class="st3"><div><small>${esc(T('spJury'))}</small><b>${jt}</b></div><div class="${rv?'hi':''}"><small>${esc(T('tele'))}</small><b>${rv?'+'+tp:'?'}</b></div><div><small>${esc(T('spTotal'))}</small><b>${rv?jt+tp:'–'}</b></div></div>`;
    const last=s.revealed.filter(p=>p!==code).slice(-5).reverse();
    if(last.length)h+=`<div class="sk">${esc(T('spLast'))}</div><div class="sl one">${last.map(p=>`<div><b>+${+s.tele[p]||0}</b>${flag(p,true)}<span class="n"><span class="fit">${nm(p)}</span></span></div>`).join('')}</div>`}
   else{h+=`<div class="sl one rank">${sorted.slice(0,6).map((p,i)=>`<div class="${i?'':'lead'}"><b>${sc[p]}</b>${flag(p,true)}<span class="n"><span class="fit">${nm(p)}</span></span></div>`).join('')}</div>`}
-  sset(spEl._body,h);
+  if(sset(spEl._body,h)&&mode==='t'&&tele&&tele.stage!=='badge'&&spEl._tvk!==code){spEl._tvk=code;const bx=spEl._body.querySelectorAll('.st3 b');const jt=juryTotalsOf(s)[code]||0,tp=+s.tele[code]||0;countUp(bx[1],0,tp,1300,'+');countUp(bx[2],jt,jt+tp,1300)}
  }
  function fitAll(){stage.querySelectorAll('.fit').forEach(sp=>{const box=sp.parentElement;if(!box)return;sp.style.transform='';if(box.classList.contains('n')&&box.closest('.sl')){sp.style.fontSize='';const w=sp.scrollWidth,av=box.clientWidth;if(w>av&&av>0)sp.style.fontSize=Math.max(55,Math.floor(av/w*100))+'%';return}const w=sp.scrollWidth,avail=box.clientWidth-(box.classList.contains('nm')?parseFloat(getComputedStyle(box).paddingLeft)+parseFloat(getComputedStyle(box).paddingRight):0);if(w>avail&&avail>0){sp.style.transform=`scaleX(${Math.max(.45,avail/w).toFixed(3)})`}})}
  function render(s,quiet){ST=s;if(!s)return;const c=s.cfg,L=BL[c.boardLang]||BL.en,lang=c.boardLang;
@@ -940,7 +1029,7 @@ function makeBoard(host){
   const sorted=s.parts.slice().sort((a,b)=>sc[b]-sc[a]||s.parts.indexOf(a)-s.parts.indexOf(b));
   const topV=cv?(s.scale.slice().sort((a,b)=>b-a).slice(0,s.parts.filter(p=>p!==cv).length)[0]):null;
   const recv={};if(cv){const gv=s.jury[cv]||{};for(const x of (s.shown[cv]||[]))if(gv[x])recv[gv[x]]=x}
-  const showPl=c.place==='always'||(c.place==='results'&&(s.phase==='juryres'||s.phase==='final'));
+  const juryDone=s.phase==='juryres'||(s.phase==='jury'&&s.order.length>0&&s.cur>=s.order.length);const showPl=c.place==='always'||(c.place!=='never'&&(juryDone||(s.phase==='final'&&!tele)));
   const winnerOn=s.phase==='final'&&!tele;
   rowsEl.classList.toggle('slow',s.phase==='tele'||s.phase==='final');
   for(const k in els)if(!s.parts.includes(k)){els[k].remove();delete els[k]}
@@ -954,7 +1043,7 @@ function makeBoard(host){
    el.classList.toggle('got',got!=null&&!isTop);el.classList.toggle('tw',isTop);
    const tv=tele&&tele.code===p;el.classList.toggle('rv',!!tv&&tele.stage!=='count');
    const dn=(s.phase==='tele'||s.phase==='final')&&s.revealed.includes(p)&&!tv;el.classList.toggle('dn',dn);
-   el.classList.toggle('wn',winnerOn&&i===0);
+   el.classList.toggle('wn',winnerOn&&i===0);el.classList.toggle('t6',juryDone&&i<6&&sc[p]>0);
    el.classList.toggle('ld',!!c.lead&&i===0&&sc[p]>0&&!winnerOn&&s.phase!=='tele');
    const pp=el._pp;if(tv){pp.textContent='+'+tele.pts;pp.className='pp tv '+(tele.stage==='badge'?'on':'mg')}else if(got!=null){pp.textContent=got;pp.className='pp on'}else pp.className='pp';
    const dur=(quiet||el._new)?0:(tv&&tele.stage==='count')?1300:500;tween(el,sc[p],dur);el._new=false});
@@ -977,12 +1066,12 @@ function makeBoard(host){
   awEl.className='aw '+awP;if(awSide){awEl.style.top=(hd+hg)*rh+'px';awEl.style.left=(awP==='left'?0:BW-1.1*rh)+'px';awEl.style.width=1.1*rh+'px'}else{awEl.style.top=(hd+hg+per*(1+g)-g+.34)*rh+'px';awEl.style.left='0px';awEl.style.width=BW+'px'}
   if(awP!=='off'&&cv){const vals=voterVals(cv);const sh=s.shown[cv]||[];const left=vals.filter(x=>!sh.includes(x)).sort((a,b)=>awSide?b-a:a-b);const key=cv+':'+left.join(',');if(awEl._k!==key){awEl._k=key;awEl.innerHTML=left.map(x=>`<i class="${x===vals[0]?'tp':''}">${x}</i>`).join('')}awEl.style.opacity=1}
   else{awEl.style.opacity=0;awEl._k=''}
-  if(side)sidePanel(s,c,L,lang,cv,sc,sorted);
+  if(side)sidePanel(s,c,L,lang,cv,sc,sorted);else pcredEl.textContent='';
   renderIntro(s,c);
   /* winner card */
   if(s.phase==='final'){const w=sorted[0];const jt=juryTotalsOf(s)[w]||0,tv=+s.tele[w]||0;const e=s.entries[w];
    const html=`<div class="k">${esc(L.winner)}</div>${flag(w,true)}<div class="n">${esc(nameOf(w,lang))}</div>${e?`<div class="en">${esc(e[0])} – „${esc(e[1])}“</div>`:''}<div class="d">${esc(L.pts(sc[w]))}${esc(L.det(jt,tv))}</div>`;if(wcEl._h!==html){wcEl._h=html;wcEl.innerHTML=html}}
-  winEl.classList.toggle('on',s.phase==='final'&&!tele&&c.winner&&s.showWin);
+  winEl.classList.toggle('on',s.phase==='final'&&!tele&&c.winner&&s.showWin&&c.layout!=='side');
   fitAll();
   if(flights.length){const fl=flights.splice(0);requestAnimationFrame(()=>fl.forEach(f=>fly(f)))}
  }
@@ -1066,13 +1155,13 @@ function teleIssues(){const out=[];const inc=S.order.filter(v=>!complete(v)).len
  if(ti.left>0)out.push(ti.left+' televote points still to give');if(ti.left<0)out.push((-ti.left)+' televote points too many');
  S.parts.forEach(p=>{if((+S.tele[p]||0)>ti.cap(p))out.push(nameOf(p)+': more than the maximum of '+ti.cap(p))});return out}
 let autoT=null,autoLeft=0;
-function autoStart(){autoStop();autoLeft=5;autoT=setInterval(()=>{autoLeft--;if(autoLeft<=0){autoLeft=5;teleNext()}else renderPanel()},1000);renderPanel()}
+function autoStart(){autoStop();autoLeft=S.cfg.tvSec||5;autoT=setInterval(()=>{autoLeft--;if(autoLeft<=0){autoLeft=S.cfg.tvSec||5;teleNext()}else renderPanel()},1000);renderPanel()}
 function autoStop(){if(autoT){clearInterval(autoT);autoT=null;renderPanel()}}
 
 /* computer show */
 let sim=null;
 function simPlan(){const A=[];S.order.forEach((v,i)=>{A.push({t:'jury',i,d:1500});const vals=voterVals(v);const bc2=S.cfg.low==='all'?3:bigCount();const big=vals.slice(0,Math.min(bc2,vals.length));const low=vals.filter(x=>!big.includes(x));if(low.length)A.push({t:'show',v,vals:low,d:1900});big.slice().sort((a,b)=>a-b).forEach(x=>A.push({t:'show',v,vals:[x],d:x===vals[0]?3700:1900}))});
- A.push({t:'juryres',d:3800});if(sim&&sim.split)A.push({t:'wait'});A.push({t:'tele',d:1600});S.parts.forEach(()=>A.push({t:'reveal',d:3400}));return A}
+ A.push({t:'juryres',d:3800});if(sim&&sim.split)A.push({t:'wait'});A.push({t:'tele',d:1600});S.parts.forEach(()=>A.push({t:'reveal',d:Math.max(3200,(S.cfg.tvSec||5)*1000)}));return A}
 function simStart(){if(S.parts.length<2||!S.order.length){toast('Add at least 2 countries first.');return}
  commit(()=>{ensureQ(true);resetPoints(S);S.order.forEach(fillJury);fillTele();fx({type:'next'})});
  sim={i:0,paused:false,manual:!!simOpt.manual,split:!!simOpt.split,speed:simOpt.speed||1,timer:null,waiting:false};sim.plan=simPlan();tab='jury';simSched(400)}
@@ -1087,7 +1176,7 @@ function simStep(){if(!sim)return;const a=sim.plan[sim.i++];if(!a){simStop(true)
  if(sim.i>=sim.plan.length){setTimeout(()=>simStop(true),400);return}
  simSched(a.d)}
 function simStop(done){if(!sim)return;clearTimeout(sim.timer);sim=null;renderPanel();if(done)toast('The show has finished.')}
-const simOpt={manual:false,split:false,speed:1};
+const simOpt={manual:false,split:false,speed:1};const SPD=[.25,.5,.75,1,1.25,1.5,2,3,4];
 
 /* ---- panel rendering ---- */
 const ICON={prev:'<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>',undo:'<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',dice:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',skip:'<svg viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM19 5v14"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',shuffle:'<svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',trophy:'<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'};
@@ -1114,6 +1203,7 @@ function ordList(kind){const arr=kind==='run'?S.parts:S.order;const lock=lockPar
 function pSetup(){const lock=lockParts();
  let h=sec('contest','Contest','',`<label class="lbl" for="cname">Contest name (shown on the scoreboard)</label><input class="inp" id="cname" value="${esc(S.name)}" maxlength="80">
   <div class="row2" style="margin-top:8px"><div style="flex:1"><label class="lbl" for="cedit">Edition</label><input class="inp" id="cedit" value="${esc(S.edition)}" maxlength="40" placeholder="e.g. 7 or 70th"></div><div style="flex:2"><label class="lbl" for="ctag">Line under it</label><input class="inp" id="ctag" value="${esc(S.tagline)}" maxlength="80" placeholder="e.g. Oslo 2026 · Grand Final"></div></div>
+  <label class="lbl" for="chost">Host country</label><select class="inp" id="chost"><option value="">— none —</option>${Object.keys(BY).concat(Object.keys(S.customs)).map(k=>[k,nameOf(k)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${k}" ${S.host===k?'selected':''}>${esc(n)}</option>`).join('')}</select>
   <label class="lbl">Contest logo (opening screen)</label><div class="row2"><button class="btn" data-a="logoPick">${S.cfg.logo?'Change logo':'Upload logo'}</button>${S.cfg.logo?`<span class="note" style="margin:0;align-self:center">${esc(S.cfg.logo.name)}</span><button class="btn gh" data-a="logoDel">Remove</button>`:''}<input type="file" id="logofile" accept="image/*" hidden></div>
   <div class="row2" style="margin-top:8px"><button class="btn ${S.intro?'pri':''}" data-a="intro">${S.intro?'Hide the opening screen':'Show the opening screen'}</button></div>
   <div class="row2" style="margin-top:10px"><button class="btn" data-a="sample">Sample: Eurovision 2025</button><button class="btn gh" data-a="empty">Empty contest</button><button class="btn warn" data-a="clear">Clear all points</button></div>
@@ -1124,7 +1214,8 @@ function pSetup(){const lock=lockParts();
   <label class="lbl">Bloc voting (neighbours and friends)</label><div class="rng"><input type="range" min="10" max="90" step="5" value="${S.cfg.bloc}" data-cfg="bloc"><output>${S.cfg.bloc} %</output></div>
   <div class="opt"><span>Pause before the televote</span><button class="tg2 ${simOpt.split?'on':''}" data-a="simo" data-k="split" aria-label="Pause before the televote"></button></div>
   <div class="opt"><span>Advance manually (Space)</span><button class="tg2 ${simOpt.manual?'on':''}" data-a="simo" data-k="manual" aria-label="Advance manually"></button></div>
-  <div class="opt"><span>Speed</span><div class="seg">${[.5,1,2,4].map(v=>`<button class="${simOpt.speed===v?'on':''}" data-a="speed" data-v="${v}">${v}×</button>`).join('')}</div></div>
+  <div class="opt"><span>Speed</span></div><div class="rng"><input type="range" id="simspd" min="0" max="8" step="1" value="${Math.max(0,SPD.indexOf(simOpt.speed))}"><output>${simOpt.speed}×</output></div>
+  <label class="lbl">Time per televote country</label><div class="rng"><input type="range" id="tvsec" min="3" max="15" step="1" value="${S.cfg.tvSec||5}"><output>${S.cfg.tvSec||5} s</output></div>
   <div class="row2" style="margin-top:10px">${sim?`<button class="btn warn" data-a="simStop">${ICON.stop}Stop the show</button>`:`<button class="btn pri" data-a="simStart">${ICON.play}Generate points & run</button>`}</div>`}`,true);
  h+=sec('parts','Participants',`${S.parts.length} on the scoreboard · ${S.extras.length} voter only`,`${lock?'<p class="note" style="margin:0 0 8px">🔒 Locked during the show. Click <b>Clear all points</b> if you want to change the participants.</p>':''}
   <div class="row2"><input class="inp" id="filter" placeholder="Filter countries…" value="${esc(filter)}"><select class="inp" id="packsel" style="flex:0 0 auto;width:auto" aria-label="Country group">${CONT.map(([v,t])=>`<option value="${v}" ${(S.cfg.packs||'e')===v?'selected':''}>${t}</option>`).join('')}</select></div>
@@ -1172,7 +1263,7 @@ function pTele(){
  if(!rev)h+=`<div class="box"><h3>Control</h3><div class="seg"><button class="${!S.cfg.revealAuto?'on':''}" data-a="rmode" data-v="0">Reveal manually</button><button class="${S.cfg.revealAuto?'on':''}" data-a="rmode" data-v="1">Reveal automatically</button></div><div class="row2" style="margin-top:10px"><button class="btn" data-a="tfill">${ICON.dice}Fill randomly</button><button class="btn gh" data-a="tclear">Clear points</button></div><div class="row2" style="margin-top:8px"><button class="btn pri" data-a="tstart">${ICON.phone}Start televote reveal</button></div><p class="note">Countries are revealed starting from the lowest jury score (you can change this in Settings).</p></div>`;
  else{const nx=revealOrder().find(p=>!S.revealed.includes(p));
   h+=`<div class="box"><h3>${S.phase==='final'?'Final result':'Reveal'}</h3>${S.phase==='final'?(()=>{const fin=S.parts.map(p=>[p,jt[p]+(+S.tele[p]||0)]).sort((a,b)=>b[1]-a[1]);return `<p class="note" style="margin:0 0 10px;font-size:15px;color:inherit">${ICON.trophy.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px;fill:none;stroke:#ffd75e;stroke-width:2"')} Winner: <b>${esc(nameOf(fin[0][0]))}</b> · ${pe(fin[0][1])}</p><div class="row2"><button class="btn" data-a="winTg">${S.showWin?'Hide winner card':'Show winner card'}</button><button class="btn gh" data-a="back">Back to editing</button></div>`})():
-  `<div class="row2"><button class="btn pri" data-a="tnext">${ICON.eye}Reveal ${esc(nameOf(nx))}</button></div><div class="row2" style="margin-top:8px">${autoT?`<button class="btn" data-a="autoStop">${ICON.pause}Pause · next country in ${autoLeft} s</button>`:`<button class="btn" data-a="autoGo">${ICON.play}Reveal automatically</button>`}<button class="btn gh" data-a="tall">Reveal all</button><button class="btn gh" data-a="back">Back to editing</button></div><p class="note">${S.revealed.length} of ${S.parts.length} revealed · Space = next country</p>`}</div>`}
+  `<div class="row2"><button class="btn pri" data-a="tnext">${ICON.eye}Reveal ${esc(nameOf(nx))}</button></div><div class="row2" style="margin-top:8px">${autoT?`<button class="btn" data-a="autoStop">${ICON.pause}Pause · next country in ${autoLeft} s</button>`:`<button class="btn" data-a="autoGo">${ICON.play}Reveal automatically</button>`}<button class="btn gh" data-a="tall">Reveal all</button><button class="btn gh" data-a="back">Back to editing</button></div><label class="lbl">Automatic reveal: next country every</label><div class="rng"><input type="range" id="tvsec" min="3" max="15" step="1" value="${S.cfg.tvSec||5}"><output>${S.cfg.tvSec||5} s</output></div><p class="note">${S.revealed.length} of ${S.parts.length} revealed · Space = next country</p>`}</div>`}
  h+=`<div class="box" style="padding:10px 8px"><h3 style="padding:0 6px">Televote points</h3><table class="tv"><thead><tr><th class="num">#</th><th>Country</th><th class="num">Jury</th><th class="num">Televote</th></tr></thead><tbody>${rows.map((p,i)=>{const t=S.tele[p];const over=(+t||0)>ti.cap(p);return `<tr class="${rev&&S.revealed.includes(p)?'rv':''}"><td class="num">${i+1}</td><td><div class="tvc"><span class="mf">${flag(p,true)}</span>${esc(nameOf(p))}</div></td><td class="num">${jt[p]}</td><td>${rev?`<div class="step"><b>${t==null||t===''?'–':+t}</b></div>`:`<div class="step"><button data-a="tstep" data-c="${p}" data-d="-10">−10</button><button data-a="tstep" data-c="${p}" data-d="-1">−1</button><input id="tv_${p}" inputmode="numeric" class="${over?'over':''}" value="${t==null?'':esc(t)}" data-tv="${p}" aria-label="Televote points for ${esc(nameOf(p))}"><button data-a="tstep" data-c="${p}" data-d="1">+1</button><button data-a="tstep" data-c="${p}" data-d="10">+10</button></div>`}</td></tr>`}).join('')}</tbody></table></div>`;
  return h}
 
@@ -1284,8 +1375,8 @@ $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]'
  case 'autoGo':autoStart();break;case 'autoStop':autoStop();break;
  case 'winTg':commit(()=>{S.showWin=!S.showWin},false);break;
  }});
-$('#app').addEventListener('input',e=>{const t=e.target;if(t.id==='filter'){filter=t.value;$('#clist').innerHTML=countryList()}else if(t.dataset.cfg){S.cfg[t.dataset.cfg]=+t.value;t.nextElementSibling.textContent=t.value+' %';save()}});
-$('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='packsel'){commit(()=>{S.cfg.packs=t.value},false);return}if(t.id==='cname')commit(()=>{S.name=t.value.slice(0,80)||'Grand Final'},false);else if(t.id==='cedit')commit(()=>{S.edition=t.value.slice(0,40)},false);else if(t.id==='ctag')commit(()=>{S.tagline=t.value.slice(0,80)},false);else if(t.id==='logofile'){const f=t.files&&t.files[0];t.value='';if(f)installLogo(f)}else if(t.dataset.tv){const v=t.value.trim();commit(()=>{if(v==='')delete S.tele[t.dataset.tv];else S.tele[t.dataset.tv]=Math.max(0,Math.round(+v)||0)})}});
+$('#app').addEventListener('input',e=>{const t=e.target;if(t.id==='simspd'){simOpt.speed=SPD[+t.value]||1;if(sim)sim.speed=simOpt.speed;t.nextElementSibling.textContent=simOpt.speed+'×';return}if(t.id==='tvsec'){S.cfg.tvSec=+t.value;t.nextElementSibling.textContent=t.value+' s';save();return}if(t.id==='filter'){filter=t.value;$('#clist').innerHTML=countryList()}else if(t.dataset.cfg){S.cfg[t.dataset.cfg]=+t.value;t.nextElementSibling.textContent=t.value+' %';save()}});
+$('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='packsel'){commit(()=>{S.cfg.packs=t.value},false);return}if(t.id==='cname')commit(()=>{S.name=t.value.slice(0,80)||'Grand Final'},false);else if(t.id==='cedit')commit(()=>{S.edition=t.value.slice(0,40)},false);else if(t.id==='ctag')commit(()=>{S.tagline=t.value.slice(0,80)},false);else if(t.id==='chost')commit(()=>{S.host=t.value},false);else if(t.id==='logofile'){const f=t.files&&t.files[0];t.value='';if(f)installLogo(f)}else if(t.dataset.tv){const v=t.value.trim();commit(()=>{if(v==='')delete S.tele[t.dataset.tv];else S.tele[t.dataset.tv]=Math.max(0,Math.round(+v)||0)})}});
 $('#app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='custom')$('[data-a=addCustom]').click()});
 /* drag reorder */
 let dragI=null,dragK=null;
