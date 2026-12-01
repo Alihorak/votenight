@@ -1,5 +1,5 @@
 # Builds app/index.html (desktop, local fonts) and dist-web/index.html (web) from web/src.html + web/flags.js
-import os, re, shutil
+import os, re, shutil, json
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd = lambda p: open(os.path.join(R, p), encoding='utf8').read()
 src = rd('web/src.html')
@@ -14,6 +14,11 @@ d = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>', '<link rel="styles
 d = d.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'self\' data: blob:; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\' data:; img-src \'self\' data: blob:; media-src \'self\' blob:">', 1)
 assert 'fonts.googleapis' not in d
 app = os.path.join(R, 'app'); os.makedirs(os.path.join(app, 'fonts'), exist_ok=True)
+ph_dir = os.path.join(R, 'web', 'photos'); ph_cred = os.path.join(ph_dir, 'credits.json')
+if os.path.exists(ph_cred):
+    d = d.replace('const PHOTOS=/*PHOTOS*/{};', 'const PHOTOS=' + json.dumps(json.load(open(ph_cred, encoding='utf8')), ensure_ascii=False, separators=(',', ':')) + ';', 1)
+    shutil.rmtree(os.path.join(app, 'photos'), ignore_errors=True)
+    shutil.copytree(ph_dir, os.path.join(app, 'photos'), ignore=shutil.ignore_patterns('*.json'))
 open(os.path.join(app, 'index.html'), 'w', encoding='utf8').write(d)
 out = []
 for pkg, ws in {'montserrat': [500, 600, 700, 800], 'outfit': [400, 500, 600, 700, 800], 'syne': [700, 800], 'exo-2': [600, 700]}.items():
