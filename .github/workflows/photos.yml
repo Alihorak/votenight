@@ -2,6 +2,15 @@ name: Fetch country photos
 # Run by hand from the Actions tab. Downloads the photos listed in .github/photos/photos.json and commits them.
 on:
   workflow_dispatch:
+    inputs:
+      drop:
+        description: 'Photos to replace, e.g. AL_1,DZ_1'
+        required: false
+        default: ''
+      recompress:
+        description: 'Shrink the photos already there (1 = yes)'
+        required: false
+        default: '0'
 permissions:
   contents: write
 jobs:
@@ -14,6 +23,9 @@ jobs:
           python-version: '3.12'
       - run: pip install pillow
       - run: python .github/photos/fetch_photos.py
+        env:
+          DROP: ${{ inputs.drop }}
+          RECOMPRESS: ${{ inputs.recompress }}
       - name: Commit the photos
         run: |
           git config user.name "github-actions[bot]"
