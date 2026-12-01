@@ -742,6 +742,10 @@ select.inp{padding-right:30px}
 .clog .ch b{font-size:15px}.clog .ch span{font-size:12px;color:rgb(var(--muted))}
 .clog .cur .ch b{color:rgb(var(--a2))}
 .clog ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85)}
+
+[data-skin=bubble] .fly,[data-skin=bubble] .fly.t12{border-radius:50%;padding:0;min-width:0;width:calc(var(--rh)*.66);height:calc(var(--rh)*.66)}
+[data-skin=bubble] .fly.t12{width:calc(var(--rh)*.86);height:calc(var(--rh)*.86)}
+.stage[data-skin=bubble] .row .pp,.stage[data-skin=bubble] .row .pp.on,.stage[data-skin=pill] .row .pp,.stage[data-skin=pill] .row .pp.on{color:#fff!important;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.45)}
 </style>
 </head>
 <body data-pal="purple">
@@ -1440,6 +1444,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.0.17','1 Dec 2026',['Bubble: flying points are round','Pill and Bubble: points next to the countries are white and easy to read']],
 ['1.0.16','1 Dec 2026',['What’s new: this version history in the main menu']],
 ['1.0.15','1 Dec 2026',['Results after the jury vote: top 6 highlighted on the scoreboard, results card with the host country','Official results card: winner on top, host country below, edition number','Places shown automatically after the jury vote and at the end','Host country setting (Setup → Contest)','Speed slider for the computer show and time per televote country','Televote reveal: big “+points” bubble that counts up from 0, focus on the country, sparkle for the top 3','Points fly out of “Points still to give” in the card and appear only when they land','Bubble: flag and name together in the dark capsule','Starlight: rows use shades of the chosen colour; photo credit in the bottom-right corner']],
 ['1.0.14','1 Dec 2026',['Opening screen before the results: contest name, edition, tagline and logo','Starlight follows the chosen colours','Point discs always above the flag in Starlight']],
