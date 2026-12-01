@@ -29,3 +29,23 @@ for pkg, ws in {'montserrat': [500, 600, 700, 800], 'outfit': [400, 500, 600, 70
 open(os.path.join(app, 'fonts.css'), 'w', encoding='utf8').write('\n'.join(out))
 shutil.copy(os.path.join(R, 'build', 'icon.png'), os.path.join(app, 'icon.png'))
 print('built app/ and dist-web/ –', len(out), 'font faces')
+
+# site/ = the public web version (GitHub Pages): the desktop build + install-to-home-screen bits
+site = os.path.join(R, 'site')
+shutil.rmtree(site, ignore_errors=True)
+shutil.copytree(app, site)
+for f in os.listdir(os.path.join(R, 'web/pwa')):
+    shutil.copy(os.path.join(R, 'web/pwa', f), os.path.join(site, f))
+head = ('<link rel="manifest" href="manifest.webmanifest">\n'
+        '<link rel="apple-touch-icon" href="icon-180.png">\n'
+        '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+        '<meta name="mobile-web-app-capable" content="yes">\n'
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+        '<meta name="apple-mobile-web-app-title" content="Douze Punkte">\n'
+        '<meta name="theme-color" content="#12103a">\n'
+        '<link rel="icon" href="icon-192.png">\n'
+        "<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>\n")
+s = d.replace('</head>', head + '</head>', 1)
+assert s != d
+open(os.path.join(site, 'index.html'), 'w', encoding='utf8').write(s)
+print('built site/')
