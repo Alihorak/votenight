@@ -798,6 +798,35 @@ select.inp{padding-right:30px}
 [data-skin=block] .row.pend .nm{color:#fff}
 [data-skin=block] .row.pend .sc{background:rgb(var(--a1))!important;color:#fff!important}
 [data-skin=block] .row.t6 .sc{background:linear-gradient(135deg,#ffd36b,#ffb340)!important;color:#2b1a00!important}
+
+/* colour only on arrival: Classic score box and Pill bar */
+.stage:not([data-skin=pill]):not([data-skin=bubble]):not([data-skin=block]):not([data-skin=starlight]) .row.pend .sc{background:var(--scb)!important;color:rgb(var(--text))!important}
+[data-skin=pill] .row.pend::after{background:linear-gradient(90deg,rgba(var(--row1),var(--ra)),rgba(var(--row2),var(--ra)) 60%,rgba(var(--row3),var(--ra)))!important}
+
+/* halfway results */
+.sp .rj.mid{gap:calc(var(--rh)*.12)!important}
+.sp .rj.mid>div{height:calc(var(--rh)*.82)!important;font-size:calc(var(--rh)*.4)!important}
+.sp .rj.mid>div em{font-size:calc(var(--rh)*.4)!important}
+.sp .rj.mid>div b{width:calc(var(--rh)*.55)!important;height:calc(var(--rh)*.55)!important}
+.sp .rj.mid .fl{width:calc(var(--rh)*.75)!important;height:calc(var(--rh)*.5)!important}
+.midres{position:absolute;inset:0;z-index:38;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;background:rgba(var(--bg0),.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.midres.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+.midres .mc{--rh:min(9.5cqh,7cqw);width:min(64cqw,calc(var(--rh)*11));padding:calc(var(--rh)*.55) calc(var(--rh)*.6);border-radius:calc(var(--rh)*.35);background:linear-gradient(160deg,rgba(var(--bg1),.96),rgba(var(--bg0),.96));border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.5);color:rgb(var(--text));transform:translateY(18px) scale(.97);transition:transform .7s cubic-bezier(.2,.9,.25,1)}
+.midres.on .mc{transform:none}
+.midres .lab{font-size:calc(var(--rh)*.26);letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:rgb(var(--a2))}
+.midres .rtitle{font-size:calc(var(--rh)*.6);font-weight:800;line-height:1.1;margin:calc(var(--rh)*.08) 0}
+.midres .cap{font-size:calc(var(--rh)*.26);opacity:.75;margin-bottom:calc(var(--rh)*.3)}
+.midres .sl{display:grid;gap:calc(var(--rh)*.14)}
+.midres .sl>div{display:flex;align-items:center;gap:calc(var(--rh)*.2);height:calc(var(--rh)*.78)!important;font-size:calc(var(--rh)*.36)!important;padding:0 calc(var(--rh)*.16);border-radius:calc(var(--rh)*.18);background:rgba(255,255,255,.07);opacity:0;transform:translateX(-14px)}
+.midres.on .sl>div{animation:midIn .55s cubic-bezier(.2,.9,.25,1) forwards}
+.midres.on .sl>div:nth-child(2){animation-delay:.08s}.midres.on .sl>div:nth-child(3){animation-delay:.16s}.midres.on .sl>div:nth-child(4){animation-delay:.24s}.midres.on .sl>div:nth-child(5){animation-delay:.32s}.midres.on .sl>div:nth-child(6){animation-delay:.4s}
+.midres .sl>div:first-child{background:linear-gradient(90deg,rgba(var(--a1),.55),rgba(var(--a2),.3))}
+.midres .sl b{display:grid;place-items:center;width:calc(var(--rh)*.55);height:calc(var(--rh)*.55);border-radius:50%;font-size:calc(var(--rh)*.28);background:linear-gradient(135deg,#ffd36b,#ffb340);color:#2b1a00;flex:none}
+.midres .fl{width:calc(var(--rh)*.75);height:calc(var(--rh)*.5);flex:none;border-radius:calc(var(--rh)*.06);overflow:hidden}
+.midres .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.midres em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+@keyframes midIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.midres .sl>div{opacity:1;transform:none;animation:none!important}}
 </style>
 </head>
 <body data-pal="purple">
@@ -846,8 +875,8 @@ const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the
 const BGS=[['classic','Classic'],['aurora','Aurora'],['silk','Silk Lines'],['stars','Stars'],['grid','Grid']];
 const SCALE_DEF=[12,10,8,7,6,5,4,3,2,1];
 const BL={
- en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',fromC:c=>'from '+c,spGo:v=>v+' points go to',spJury:'Jury',spTotal:'Total',spLast:'Just revealed',spLead:'Leader',spSoon:'The voting starts soon',rjLab:'Results after the jury vote',spLeft:'Points still to give',offRes:'Official results',hostL:'Host country',winL:'Winner',tvp:'televote points',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
- cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',spGo:v=>v+' bodů získává',spJury:'Porota',spTotal:'Celkem',spLast:'Právě odhaleno',spLead:'Vede',spSoon:'Hlasování brzy začne',rjLab:'Výsledky po hlasování poroty',spLeft:'Body, které zbývá rozdat',offRes:'Oficiální výsledky',hostL:'Pořadatelská země',winL:'Vítěz',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',fromC:c=>'od: '+c,tvp:'od diváků',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
+ en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',fromC:c=>'from '+c,spGo:v=>v+' points go to',spJury:'Jury',spTotal:'Total',spLast:'Just revealed',spLead:'Leader',spSoon:'The voting starts soon',rjLab:'Results after the jury vote',midLab:'Halfway results',midN:(k,n)=>`Top 6 after ${k} of ${n} juries`,spLeft:'Points still to give',offRes:'Official results',hostL:'Host country',winL:'Winner',tvp:'televote points',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
+ cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',spGo:v=>v+' bodů získává',spJury:'Porota',spTotal:'Celkem',spLast:'Právě odhaleno',spLead:'Vede',spSoon:'Hlasování brzy začne',rjLab:'Výsledky po hlasování poroty',midLab:'Průběžné výsledky',midN:(k,n)=>`Top 6 po ${k} z ${n} porot`,spLeft:'Body, které zbývá rozdat',offRes:'Oficiální výsledky',hostL:'Pořadatelská země',winL:'Vítěz',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',fromC:c=>'od: '+c,tvp:'od diváků',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
 function czb(p){return p===1?'1 bod':(p>=2&&p<=4)?p+' body':p+' bodů'}
 
 const KEY='votenight.v1',SAVED='votenight.saved';
@@ -858,7 +887,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:false,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'all',revealAuto:false,skin:'classic',flagShape:'rect',showSign:false,douzePos:'top',boardSize:100,boardX:50,cAccent:'#ff6c34',cBg:'#3a1208',cRow:'#c8462a',bgMedia:null,cv:3,customSaved:[],snd:{},awPos:'bottom',layout:'side',photos:true,logo:null,tvSec:5,uiFont:'montserrat',fontFile:null};
+const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:false,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'all',revealAuto:false,skin:'classic',flagShape:'rect',showSign:false,douzePos:'top',boardSize:100,boardX:50,cAccent:'#ff6c34',cBg:'#3a1208',cRow:'#c8462a',bgMedia:null,cv:3,customSaved:[],snd:{},awPos:'bottom',layout:'side',photos:true,logo:null,tvSec:5,pause12:4,midRes:true,uiFont:'montserrat',fontFile:null};
 function defState(){return{v:1,name:'Grand Final',parts:[],extras:[],order:[],customs:{},entries:{},scale:SCALE_DEF.slice(),jury:{},shown:{},cur:0,phase:'jury',tele:{},rotw:true,revealed:[],mode:'live',showWin:true,q:{},fx:{id:'init',type:'load'},cfg:Object.assign({},CFG_DEF)}}
 function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  const known=c=>typeof c==='string'&&(BY[c]||(o.customs&&o.customs[c]));
@@ -873,7 +902,7 @@ function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  s.cur=Number.isInteger(o.cur)?Math.max(0,Math.min(o.cur,s.order.length)):0;
  s.phase=['jury','juryres','tele','final'].includes(o.phase)?o.phase:'jury';
  s.revealed=Array.isArray(o.revealed)?o.revealed.filter(c=>s.parts.includes(c)):[];
- s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;s.pseed=typeof o.pseed==='number'?o.pseed:(Math.random()*1e9|0);s.intro=!!o.intro;s.host=typeof o.host==='string'&&(BY[o.host]||(o.customs&&o.customs[o.host]))?o.host:'';s.edition=typeof o.edition==='string'?o.edition.slice(0,40):'';s.tagline=typeof o.tagline==='string'?o.tagline.slice(0,80):'';
+ s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;s.pseed=typeof o.pseed==='number'?o.pseed:(Math.random()*1e9|0);s.intro=!!o.intro;s.mid=!!o.mid;s.midDone=!!o.midDone;s.host=typeof o.host==='string'&&(BY[o.host]||(o.customs&&o.customs[o.host]))?o.host:'';s.edition=typeof o.edition==='string'?o.edition.slice(0,40):'';s.tagline=typeof o.tagline==='string'?o.tagline.slice(0,80):'';
  s.cfg=Object.assign({},CFG_DEF,o.cfg||{});if(o.cfg&&o.cfg.cv===2){s.cfg.packs='all';s.cfg.uiFont='montserrat';s.cfg.cv=3}
  if(!s.cfg.snd||typeof s.cfg.snd!=='object')s.cfg.snd={};if(!['bottom','left','right','off'].includes(s.cfg.awPos))s.cfg.awPos=s.cfg.toAward===false?'off':'bottom';
  if(!o.cfg||!o.cfg.cv){s.cfg.showName=false;s.cfg.showSign=false;s.cfg.douzePos=(o.cfg&&o.cfg.douze===false)?'off':'top';s.cfg.cv=2}
@@ -974,8 +1003,8 @@ const IDB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(t
 
 /* ============ scoreboard renderer (used in both windows) ============ */
 function makeBoard(host){
- host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div><div class="hc"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div><div class="sp"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div><div class="intro"><div class="beams"></div><div class="ic"></div></div><div class="pcred"></div></div>';
- const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim'),hcEl=stage.querySelector('.hc'),spEl=stage.querySelector('.sp'),introEl=stage.querySelector('.intro'),introIc=introEl.querySelector('.ic'),pcredEl=stage.querySelector('.pcred');let logoId=null,logoUrl=null,introKey='';let spCode='',spTop=null,spPrev=new Set();let mediaId=null,mediaUrl=null,hcKey='';const flights=[];
+ host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div><div class="hc"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div><div class="sp"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div><div class="intro"><div class="beams"></div><div class="ic"></div></div><div class="midres"><div class="mc"></div></div><div class="pcred"></div></div>';
+ const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim'),hcEl=stage.querySelector('.hc'),spEl=stage.querySelector('.sp'),introEl=stage.querySelector('.intro'),introIc=introEl.querySelector('.ic'),midEl=stage.querySelector('.midres'),pcredEl=stage.querySelector('.pcred');let logoId=null,logoUrl=null,introKey='',midKey='';let spCode='',spTop=null,spPrev=new Set();let mediaId=null,mediaUrl=null,hcKey='';const flights=[];
  const els={};let lastFx=null,hold=null,freezeUntil=0,lastOrder=null,tele=null,teleT=[],lowT=null,ST=null,first=true,raf=0;
  function onFx(fx){
   if(fx.type==='pts'&&ST.phase==='jury'){const sr=stage.getBoundingClientRect();const side=ST.cfg.layout==='side';const pills=side?[...spEl.querySelectorAll('.spaw i')]:awEl.style.opacity!=='0'?[...awEl.children]:[];const nb=(side?spEl.querySelector('.big')||spEl:nowEl).getBoundingClientRect();fx.vals.forEach((v,k)=>{const p=pills.find(e=>+e.textContent===v);const r=p?p.getBoundingClientRect():nb;const n=fx.vals.length,off=p?0:(k-(n-1)/2)*Math.min(r.width*.9,40)/Math.max(1,n-1)*2;flights.push({v,voter:fx.voter,x:r.left-sr.left+r.width/2+off,y:r.top-sr.top+r.height/2,k,chip:!!p})})}
@@ -1013,6 +1042,11 @@ function makeBoard(host){
   const k=[s.name,edTxt,s.tagline,logoUrl].join('|');
   if(k!==introKey){introKey=k;introIc.innerHTML=`<div class="lg">${logoUrl?`<img src="${logoUrl}" alt="">`:'<div class="emb"><span>12</span></div>'}</div><div class="t1"><span>${esc(s.name||'Grand Final')}</span></div>${edTxt?`<div class="t2"><i></i><span>${esc(edTxt)}</span><i></i></div>`:''}${s.tagline?`<div class="t3">${esc(s.tagline)}</div>`:''}`;if(on){introEl.classList.remove('on');void introEl.offsetWidth}}
   introEl.classList.toggle('on',on&&c.layout!=='side')}
+ function midRows(top,sc,nm){return top.map((p,i)=>`<div class="t6"><b>${i+1}</b>${flag(p,true)}<span class="n"><span class="fit">${nm(p)}</span></span><em>${sc[p]}</em></div>`).join('')}
+ function renderMid(s,c,L,lang,sc,sorted,side){const T=k=>L[k]||BL.en[k],nm=x=>esc(nameOf(x,lang));const on=!!s.mid&&s.phase==='jury'&&!side&&!s.intro;
+  if(on){const top=sorted.slice(0,6),k=[top.map(p=>p+sc[p]).join(','),s.cur,lang,s.name].join('|');
+   if(k!==midKey){const was=midKey;midKey=k;midEl.querySelector('.mc').innerHTML=`<div class="lab">${esc(T('midLab'))}</div><div class="rtitle">${esc(s.name||'Grand Final')}</div><div class="cap">${esc((L.midN||BL.en.midN)(Math.min(s.cur+1,s.order.length),s.order.length))}</div><div class="sl one rank rj mid">${midRows(top,sc,nm)}</div>`;if(!was){midEl.classList.remove('on');void midEl.offsetWidth}}}
+  else midKey='';midEl.classList.toggle('on',on)}
  const side0=c=>c.layout==='side';
  const edText=s=>{const ed=(s.edition||'').trim();return ed?(/^\d+$/.test(ed)?'Edition '+ed:ed):''};
  function phImg(code,c,s){const ph=code&&c.photos!==false?photoFor(code,s.pseed):null;return ph}
@@ -1037,6 +1071,10 @@ function makeBoard(host){
   if(!side0(c))pcredEl.textContent='';
   if(s.intro){const ed=(s.edition||'').trim(),edTxt=ed?(/^\d+$/.test(ed)?'Edition '+ed:ed):'';const id='intro|'+[s.name,edTxt,s.tagline,logoUrl,s.host].join('|');
    if(spCode!==id){spCode=id;spEl.classList.remove('hasph');const hp0=phImg(s.host,c,s);pcredEl.textContent=hp0?`Photo: ${hp0.t} · ${hp0.a} · ${hp0.l}`:'';spEl.innerHTML=`<div class="spi sw">${hp0?`<img class="ibg" src="photos/${esc(hp0.f)}" alt="">`:''}<div class="beams"></div><div class="lg">${logoUrl?`<img src="${logoUrl}" alt="">`:'<div class="emb"><span>12</span></div>'}</div><div class="t1"><span class="fit">${esc(s.name||'Grand Final')}</span></div>${edTxt?`<div class="t2"><i></i><span>${esc(edTxt)}</span><i></i></div>`:''}${s.tagline?`<div class="t3">${esc(s.tagline)}</div>`:''}</div><div class="ft"><i style="width:0"></i><span>${esc(T('spSoon'))}</span></div>`}return}
+  if(s.mid&&s.phase==='jury'){const hp=phImg(s.host,c,s),top=sorted.slice(0,6),id='mid|'+top.map(p=>p+sc[p]).join(',')+'|'+s.cur+'|'+(hp&&hp.f);spEl.classList.add('on');
+   if(spCode!==id){spCode=id;spEl.classList.toggle('hasph',!!hp);pcredEl.textContent=hp?`Photo: ${hp.t} · ${hp.a} · ${hp.l}`:'';const kk=Math.min(s.cur+1,s.order.length);
+    spEl.innerHTML=`<div class="bgf">${hp?`<img src="photos/${esc(hp.f)}" alt="">`:(s.host?flag(s.host,true):'')}</div><div class="in sw rc"><div class="lab">${esc(T('midLab'))}</div><div class="cap">${esc((L.midN||E.midN)(kk,s.order.length))}</div><div class="rtitle">${esc(s.name||'Grand Final')}</div><div class="sbody"><div class="sl one rank rj mid">${midRows(top,sc,nm)}</div></div></div><div class="ft"><i style="width:${(kk/s.order.length*100).toFixed(1)}%"></i><span>${esc(L.juryN(kk,s.order.length))}</span></div>`}
+   return}
   if(mode==='r'){resultsCard(s,c,T,nm,sorted,sc);return}
   if(!code){spEl.classList.remove('on');pcredEl.textContent='';return}
   const id=mode+code;
@@ -1127,7 +1165,7 @@ function makeBoard(host){
   if(awP!=='off'&&cv){const vals=voterVals(cv);const sh=s.shown[cv]||[];const left=vals.filter(x=>!sh.includes(x)).sort((a,b)=>awSide?b-a:a-b);const key=cv+':'+left.join(',');if(awEl._k!==key){awEl._k=key;awEl.innerHTML=left.map(x=>`<i class="${x===vals[0]?'tp':''}">${x}</i>`).join('')}awEl.style.opacity=1}
   else{awEl.style.opacity=0;awEl._k=''}
   if(side)sidePanel(s,c,L,lang,cv,sc,sorted);else pcredEl.textContent='';
-  renderIntro(s,c);
+  renderIntro(s,c);renderMid(s,c,L,lang,sc,sorted,side);
   /* winner card */
   if(s.phase==='final'){const w=sorted[0];const jt=juryTotalsOf(s)[w]||0,tv=+s.tele[w]||0;const e=s.entries[w];
    const html=`<div class="k">${esc(L.winner)}</div>${flag(w,true)}<div class="n">${esc(nameOf(w,lang))}</div>${e?`<div class="en">${esc(e[0])} – „${esc(e[1])}“</div>`:''}<div class="d">${esc(L.pts(sc[w]))}${esc(L.det(jt,tv))}</div>`;if(wcEl._h!==html){wcEl._h=html;wcEl.innerHTML=html}}
@@ -1171,12 +1209,12 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 function undo(){if(!hist.length){toast('Nothing to undo.');return}S=tidy(JSON.parse(hist.pop()));fx({type:'undo'});save();renderAll()}
 
 /* ---- modal ---- */
-function modal(html,cls){$('#modal').innerHTML=`<div class="ov"><div class="md ${cls||''}">${html}</div></div>`;const ov=$('#modal .ov');ov.addEventListener('mousedown',e=>{if(e.target===ov)closeModal()});return ov}
+function modal(html,cls){const pm=$('#modal .md'),key=m=>m?(m.querySelector('h2')||{}).textContent+'|'+((m.querySelector('.stabs .on')||{}).textContent||''):'',pk=key(pm),pmb=pm&&pm.querySelector('.mb'),pst=pmb?pmb.scrollTop:0,pmst=pm?pm.scrollTop:0;$('#modal').innerHTML=`<div class="ov"><div class="md ${cls||''}">${html}</div></div>`;const ov=$('#modal .ov');const nm=$('#modal .md');if(pk&&key(nm)===pk){const mb=nm.querySelector('.mb');if(mb)mb.scrollTop=pst;nm.scrollTop=pmst}ov.addEventListener('mousedown',e=>{if(e.target===ov)closeModal()});return ov}
 function closeModal(){$('#modal').innerHTML=''}
 function ask(title,text,ok){return new Promise(res=>{const ov=modal(`<div class="mh"><h2>${esc(title)}</h2></div><div class="mb"><p class="note" style="font-size:15px;color:inherit">${esc(text)}</p></div><div class="mf2"><button class="btn gh" data-r="0">Cancel</button><button class="btn pri" data-r="1">${esc(ok||'Confirm')}</button></div>`,'sm');ov.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){closeModal();res(b.dataset.r==='1')}});ov.querySelector('.pri').focus()})}
 
 /* ---- contest actions ---- */
-function resetPoints(s){s.jury={};s.shown={};s.cur=0;s.phase='jury';s.tele={};s.revealed=[];s.showWin=true}
+function resetPoints(s){s.mid=false;s.midDone=false;s.jury={};s.shown={};s.cur=0;s.phase='jury';s.tele={};s.revealed=[];s.showWin=true}
 function loadSample(){commit(()=>{const cfg=S.cfg;S=defState();S.cfg=cfg;S.name=SAMPLE.name;S.parts=SAMPLE.entries.map(e=>e[0]);SAMPLE.entries.forEach(e=>S.entries[e[0]]=[e[1],e[2]]);S.extras=SAMPLE.extras.slice();S.order=shuffle([...S.parts,...S.extras]);fx({type:'load'})});armed=null;toast('Sample loaded: Eurovision 2025 Grand Final.')}
 function setPart(c,role){if(lockParts()){toast('You cannot change the participants during the show. Use “Clear all points” first.');return}commit(()=>{S.parts=S.parts.filter(x=>x!==c);S.extras=S.extras.filter(x=>x!==c);if(role==='p')S.parts.push(c);if(role==='x')S.extras.push(c);if(role)!S.order.includes(c)&&S.order.push(c);else{S.order=S.order.filter(x=>x!==c);delete S.entries[c]}fx({type:'load'})})}
 const lockParts=()=>anyPoints()||sim;
@@ -1196,7 +1234,9 @@ function afterGive(v,val){const vals=voterVals(v),sh=S.shown[v]||(S.shown[v]=[])
 function revealNext(){if(S.phase==='tele'){teleNext();return}const v=curVoter();if(!v)return;const pb=pendingBig(v);if(!pb.length){toast(complete(v)?'All of this jury’s points are already on the scoreboard.':'The scoreboard waits until all scores are given.');return}
  commit(()=>{S.shown[v].push(pb[0]);fx({type:'pts',voter:v,vals:[pb[0]],top:voterVals(v)[0]})});ptsSound(v,pb[0])}
 function showAll(v,silent){const g=given(v);const sh=S.shown[v]||(S.shown[v]=[]);const add=Object.keys(g).map(Number).filter(x=>!sh.includes(x));if(!add.length)return false;sh.push(...add);if(!silent)fx({type:'pts',voter:v,vals:add,top:voterVals(v)[0]});return true}
-function goJury(i){commit(()=>{const v=curVoter();if(v)showAll(v,true);S.cur=Math.max(0,Math.min(i,S.order.length));S.phase=S.cur>=S.order.length?'juryres':'jury';fx({type:'next'})});const v=curVoter();armed=v?nextUnassigned(v)??null:null}
+const midAt=()=>S.cfg.midRes!==false&&S.order.length>=4?Math.floor(S.order.length/2):-1;
+function goJury(i){if(S.mid&&i<=S.cur){commit(()=>{S.mid=false;S.midDone=i>=midAt();fx({type:'next'})});return}else if(S.phase==='jury'&&i===S.cur+1&&i===midAt()&&!S.midDone){commit(()=>{const v=curVoter();if(v)showAll(v,true);S.mid=true;S.midDone=true;fx({type:'next'})});sfx('tele');return}
+ commit(()=>{S.mid=false;const v=curVoter();if(v)showAll(v,true);if(i<midAt())S.midDone=false;S.cur=Math.max(0,Math.min(i,S.order.length));S.phase=S.cur>=S.order.length?'juryres':'jury';fx({type:'next'})});const v=curVoter();armed=v?nextUnassigned(v)??null:null}
 function nextJury(){if(S.phase!=='jury')return;if(!S.order.length){toast('Add countries in Setup first.');return}goJury(S.cur+1)}
 function prevJury(){if(S.phase==='juryres')goJury(S.order.length-1);else if(S.phase==='jury'&&S.cur>0)goJury(S.cur-1)}
 function randomJury(){const v=curVoter();if(!v)return;commit(()=>{fillJury(v);S.shown[v]=[];const vals=voterVals(v);if(S.cfg.low==='all'){S.shown[v]=vals.slice();fx({type:'pts',voter:v,vals,top:vals[0]})}else{const big=vals.slice(0,Math.min(bigCount(),vals.length));const low=vals.filter(x=>!big.includes(x));S.shown[v]=low;fx({type:'pts',voter:v,vals:low,top:null})}});sfx('low');armed=null}
@@ -1220,21 +1260,22 @@ function autoStop(){if(autoT){clearInterval(autoT);autoT=null;renderPanel()}}
 
 /* computer show */
 let sim=null;
-function simPlan(){const A=[];S.order.forEach((v,i)=>{A.push({t:'jury',i,d:1500});const vals=voterVals(v);const bc2=S.cfg.low==='all'?3:bigCount();const big=vals.slice(0,Math.min(bc2,vals.length));const low=vals.filter(x=>!big.includes(x));if(low.length)A.push({t:'show',v,vals:low,d:1900});big.slice().sort((a,b)=>a-b).forEach(x=>A.push({t:'show',v,vals:[x],d:x===vals[0]?3700:1900}))});
+function simPlan(){const A=[];S.order.forEach((v,i)=>{if(S.cfg.midRes!==false&&S.order.length>=4&&i===Math.floor(S.order.length/2))A.push({t:'mid',d:Math.max(4000,(S.cfg.midSec||7)*1000)});A.push({t:'jury',i,d:1500});const vals=voterVals(v);const bc2=S.cfg.low==='all'?3:bigCount();const big=vals.slice(0,Math.min(bc2,vals.length));const low=vals.filter(x=>!big.includes(x));if(low.length)A.push({t:'show',v,vals:low,d:1900});big.slice().sort((a,b)=>a-b).forEach(x=>A.push({t:'show',v,vals:[x],d:x===vals[0]?3700:1900}));const tIdx=A.findIndex(a=>a.t==='show'&&a.v===v&&a.vals.length===1&&a.vals[0]===vals[0]);if(tIdx>0&&A[tIdx-1].t==='show'&&A[tIdx-1].v===v)A[tIdx-1].pre12=true});
  A.push({t:'juryres',d:3800});if(sim&&sim.split)A.push({t:'wait'});A.push({t:'tele',d:1600});S.parts.forEach(()=>A.push({t:'reveal',d:Math.max(3200,(S.cfg.tvSec||5)*1000)}));return A}
 function simStart(){if(S.parts.length<2||!S.order.length){toast('Add at least 2 countries first.');return}
  commit(()=>{ensureQ(true);resetPoints(S);S.order.forEach(fillJury);fillTele();fx({type:'next'})});
  sim={i:0,paused:false,manual:!!simOpt.manual,split:!!simOpt.split,speed:simOpt.speed||1,timer:null,waiting:false};sim.plan=simPlan();tab='jury';simSched(400)}
 function simSched(d){clearTimeout(sim.timer);if(sim.paused||sim.manual||sim.waiting){renderPanel();return}sim.timer=setTimeout(simStep,d/sim.speed);renderPanel()}
 function simStep(){if(!sim)return;const a=sim.plan[sim.i++];if(!a){simStop(true);return}
- if(a.t==='jury')commit(()=>{S.cur=a.i;S.phase='jury';fx({type:'next'})},false);
+ if(a.t==='jury')commit(()=>{S.mid=false;S.cur=a.i;S.phase='jury';fx({type:'next'})},false);
+ else if(a.t==='mid'){commit(()=>{S.mid=true;S.midDone=true;fx({type:'next'})},false);sfx('tele')}
  else if(a.t==='show'){commit(()=>{const sh=S.shown[a.v]||(S.shown[a.v]=[]);sh.push(...a.vals);fx({type:'pts',voter:a.v,vals:a.vals,top:voterVals(a.v)[0]})},false);ptsSound(a.v,Math.max(...a.vals))}
  else if(a.t==='juryres')commit(()=>{S.phase='juryres';S.cur=S.order.length;fx({type:'next'})},false);
  else if(a.t==='wait'){sim.waiting=true;renderPanel();return}
  else if(a.t==='tele')commit(()=>{S.phase='tele';S.revealed=[];fx({type:'next'})},false);
  else if(a.t==='reveal')teleNext();
  if(sim.i>=sim.plan.length){setTimeout(()=>simStop(true),400);return}
- simSched(a.d)}
+ simSched(a.pre12?Math.max(2400,(S.cfg.pause12||4)*1000):a.d)}
 function simStop(done){if(!sim)return;clearTimeout(sim.timer);sim=null;renderPanel();if(done)toast('The show has finished.')}
 const simOpt={manual:false,split:false,speed:1};const SPD=[.25,.5,.75,1,1.25,1.5,2,3,4];
 
@@ -1245,7 +1286,7 @@ const sec=(id,title,small,body,openDef)=>{const o=openSec[id]!==undefined?openSe
 function renderPanel(){
  const ae=document.activeElement,aid=ae&&ae.id,sel=ae&&ae.selectionStart;
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
- const sb=$('#simbar');if(sim){const a=sim.plan[sim.i];sb.hidden=false;sb.innerHTML=`<span>Computer show · ${sim.waiting?'waiting for the televote':S.phase==='tele'?'televote':S.phase==='juryres'?'jury results':'jury '+Math.min(S.cur+1,S.order.length)+' of '+S.order.length}${sim.paused?' · paused':''}</span>${sim.waiting?`<button class="btn pri" data-a="simGo" style="min-height:32px;padding:4px 10px">${ICON.phone}Start televote</button>`:''}${sim.manual&&!sim.waiting?`<button class="btn pri" data-a="simNext" style="min-height:32px;padding:4px 10px">Next (Space)</button>`:''}<button class="ib" data-a="simPause" title="${sim.paused?'Resume':'Pause'}">${sim.paused?ICON.play:ICON.pause}</button><button class="ib" data-a="simSkip" title="Skip ahead">${ICON.skip}</button><button class="ib" data-a="simStop" title="Stop">${ICON.stop}</button>`}else sb.hidden=true;
+ const sb=$('#simbar');if(sim){const a=sim.plan[sim.i];sb.hidden=false;sb.innerHTML=`<span>Computer show · ${sim.waiting?'waiting for the televote':S.phase==='tele'?'televote':S.mid?'halfway results':S.phase==='juryres'?'jury results':'jury '+Math.min(S.cur+1,S.order.length)+' of '+S.order.length}${sim.paused?' · paused':''}</span>${sim.waiting?`<button class="btn pri" data-a="simGo" style="min-height:32px;padding:4px 10px">${ICON.phone}Start televote</button>`:''}${sim.manual&&!sim.waiting?`<button class="btn pri" data-a="simNext" style="min-height:32px;padding:4px 10px">Next (Space)</button>`:''}<button class="ib" data-a="simPause" title="${sim.paused?'Resume':'Pause'}">${sim.paused?ICON.play:ICON.pause}</button><button class="ib" data-a="simSkip" title="Skip ahead">${ICON.skip}</button><button class="ib" data-a="simStop" title="Stop">${ICON.stop}</button>`}else sb.hidden=true;
  const pb=$('#pbody');const keep=pb._tab===tab,pst=pb.scrollTop,lst=[...pb.querySelectorAll('.list')].map(l=>l.scrollTop);pb.innerHTML=tab==='setup'?pSetup():tab==='jury'?pJury():pTele();pb._tab=tab;
  if(keep){pb.querySelectorAll('.list').forEach((l,i)=>{if(lst[i])l.scrollTop=lst[i]});pb.scrollTop=pst}
  if(aid){const el=document.getElementById(aid);if(el){el.focus({preventScroll:true});try{if(sel!=null)el.setSelectionRange(sel,sel)}catch(e){}}}
@@ -1275,6 +1316,7 @@ function pSetup(){const lock=lockParts();
   <div class="opt"><span>Pause before the televote</span><button class="tg2 ${simOpt.split?'on':''}" data-a="simo" data-k="split" aria-label="Pause before the televote"></button></div>
   <div class="opt"><span>Advance manually (Space)</span><button class="tg2 ${simOpt.manual?'on':''}" data-a="simo" data-k="manual" aria-label="Advance manually"></button></div>
   <div class="opt"><span>Speed</span></div><div class="rng"><input type="range" id="simspd" min="0" max="8" step="1" value="${Math.max(0,SPD.indexOf(simOpt.speed))}"><output>${simOpt.speed}×</output></div>
+  <label class="lbl">Pause before the 12 points</label><div class="rng"><input type="range" id="p12" min="2" max="12" step="0.5" value="${S.cfg.pause12||4}"><output>${S.cfg.pause12||4} s</output></div>
   <label class="lbl">Time per televote country</label><div class="rng"><input type="range" id="tvsec" min="3" max="15" step="1" value="${S.cfg.tvSec||5}"><output>${S.cfg.tvSec||5} s</output></div>
   <div class="row2" style="margin-top:10px">${sim?`<button class="btn warn" data-a="simStop">${ICON.stop}Stop the show</button>`:`<button class="btn pri" data-a="simStart">${ICON.play}Generate points & run</button>`}</div>`}`,true);
  h+=sec('parts','Participants',`${S.parts.length} on the scoreboard · ${S.extras.length} voter only`,`${lock?'<p class="note" style="margin:0 0 8px">🔒 Locked during the show. Click <b>Clear all points</b> if you want to change the participants.</p>':''}
@@ -1289,7 +1331,7 @@ function pSetup(){const lock=lockParts();
  return h}
 function savedList(){let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(e){}if(!L.length)return '<p class="note">No saved contests yet.</p>';return L.map((x,i)=>`<div class="li"><span class="t">${esc(x.name)}<small>${esc(x.date)} · ${x.data.parts.length} on the scoreboard</small></span><button class="chip" data-a="openSaved" data-i="${i}">Open</button><button class="mini" data-a="delSaved" data-i="${i}" title="Delete">${'×'}</button></div>`).join('')}
 
-function pJury(){return introBar()+pJury0()}
+function pJury(){return introBar()+(S.mid&&S.phase==='jury'?`<div class="box ibar on"><div><b>Halfway results are on the scoreboard</b><span>The current top 6. Continue when you are ready.</span></div><button class="btn pri" data-a="next">Next jury${ICON.next}</button></div>`:'')+pJury0()}
 function introBar(){if(S.parts.length<2||S.phase==='tele'||S.phase==='final')return '';return S.intro?`<div class="box ibar on"><div><b>Opening screen is on the scoreboard</b><span>Press <kbd>O</kbd> or the button to start the voting.</span></div><button class="btn pri" data-a="intro">${ICON.play}Start the voting</button></div>`:(!Object.keys(S.shown).length?`<div class="box ibar"><div><b>Opening screen</b><span>${esc(S.name)}${S.edition?' · '+esc(S.edition):''} – logo and title before the results.</span></div><button class="btn" data-a="intro">Show</button></div>`:'')}
 function pJury0(){
  if(S.parts.length<2)return `<div class="box"><p class="note" style="margin:0">Add at least 2 countries in <b>Setup</b> first, or load the sample.</p><div class="row2" style="margin-top:10px"><button class="btn pri" data-a="sample">Load the Eurovision 2025 sample</button></div></div>`;
@@ -1359,7 +1401,7 @@ function settings(){const c=S.cfg;const locked=anyPoints()||!!sim;
   sg('douzePos','“12 points from…” card',[['top','Top left'],['bottom','Bottom'],['off','Off']])+`<p class="note" style="margin:0 0 4px">Top left: the card of the highest points stays there while the jury votes; in the televote it shows the country just revealed.</p>`+tg('showName','Show contest name (when there is no card)')+sg('layout','Layout',[['side','Scoreboard + voting panel'],['classic','Classic (header on top)']])+(S.cfg.layout==='side'?tg('photos','Photo of the country in the voting panel'):'')+tg('showSign','Show voting step (JURY VOTE, TELEVOTE…)')+tg('voteTag','Mark the voting country (“VOTING”)')+tg('lead','Highlight the highest score')+(S.cfg.layout==='side'?'':sg('awPos','Points still to give (1–12)',[['bottom','Bottom'],['left','Left'],['right','Right'],['off','Off']]))+tg('winner','Winner card');
  if(sTab==='vote')b=`<label class="lbl">Points scale ${locked?'(locked while the show is running)':''}</label><div class="scl">${[12,11,10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="${S.scale.includes(v)?'on':''}" data-a="scale" data-v="${v}" ${locked?'disabled':''}>${v}</button>`).join('')}</div><p class="note">Pick at least 3 values. Now: ${S.scale.join(', ')}</p>`+
   sg('juryOrder','Order of points',[['down',`${Math.max(...S.scale)} → ${Math.min(...S.scale)}`],['up',`${Math.min(...S.scale)} → ${Math.max(...S.scale)}`]])+sg('low','Reveal individually',[['all','All'],['last3','Last 3'],['last1','Last 1']])+
-  `<p class="note">“Last 1”: the scoreboard waits until the jury has given every score, shows the low points together and the highest on its own. “All”: every point appears as soon as you give it.</p>`+sg('revealBy','Televote reveal order by',[['jury','Jury ranking'],['tele','Televote ranking']]);
+  `<p class="note">“Last 1”: the scoreboard waits until the jury has given every score, shows the low points together and the highest on its own. “All”: every point appears as soon as you give it.</p>`+sg('revealBy','Televote reveal order by',[['jury','Jury ranking'],['tele','Televote ranking']])+tg('midRes','Halfway results (top 6) in the middle of the jury vote');
  const ov=modal(`<div class="mh"><h2>Settings</h2><button class="ib" data-a="mclose" aria-label="Close">${ICON.x}</button></div><div class="stabs">${tabs.map(([k,t])=>`<button class="${sTab===k?'on':''}" data-a="stab" data-v="${k}">${t}</button>`).join('')}</div><div class="mb">${b}</div><div class="mf2"><button class="btn gh" data-a="sdef">Restore default settings</button><button class="btn pri" data-a="mclose">Done</button></div>`);
  ov.addEventListener('click',e=>{const t=e.target.closest('[data-set],[data-a]');if(!t)return;if(t.dataset.a==='updCheck'){updState={state:'checking'};DESK&&DESK.checkUpdates();settings();return}
   if(t.dataset.set){const k=t.dataset.set;commit(()=>{S.cfg[k]=t.dataset.tg?!S.cfg[k]:t.dataset.v},false);settings();return}
@@ -1435,7 +1477,7 @@ $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]'
  case 'autoGo':autoStart();break;case 'autoStop':autoStop();break;
  case 'winTg':commit(()=>{S.showWin=!S.showWin},false);break;
  }});
-$('#app').addEventListener('input',e=>{const t=e.target;if(t.id==='simspd'){simOpt.speed=SPD[+t.value]||1;if(sim)sim.speed=simOpt.speed;t.nextElementSibling.textContent=simOpt.speed+'×';return}if(t.id==='tvsec'){S.cfg.tvSec=+t.value;t.nextElementSibling.textContent=t.value+' s';save();return}if(t.id==='filter'){filter=t.value;$('#clist').innerHTML=countryList()}else if(t.dataset.cfg){S.cfg[t.dataset.cfg]=+t.value;t.nextElementSibling.textContent=t.value+' %';save()}});
+$('#app').addEventListener('input',e=>{const t=e.target;if(t.id==='simspd'){simOpt.speed=SPD[+t.value]||1;if(sim)sim.speed=simOpt.speed;t.nextElementSibling.textContent=simOpt.speed+'×';return}if(t.id==='p12'){S.cfg.pause12=+t.value;t.nextElementSibling.textContent=t.value+' s';save();return}if(t.id==='tvsec'){S.cfg.tvSec=+t.value;t.nextElementSibling.textContent=t.value+' s';save();return}if(t.id==='filter'){filter=t.value;$('#clist').innerHTML=countryList()}else if(t.dataset.cfg){S.cfg[t.dataset.cfg]=+t.value;t.nextElementSibling.textContent=t.value+' %';save()}});
 $('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='packsel'){commit(()=>{S.cfg.packs=t.value},false);return}if(t.id==='cname')commit(()=>{S.name=t.value.slice(0,80)||'Grand Final'},false);else if(t.id==='cedit')commit(()=>{S.edition=t.value.slice(0,40)},false);else if(t.id==='ctag')commit(()=>{S.tagline=t.value.slice(0,80)},false);else if(t.id==='chost')commit(()=>{S.host=t.value},false);else if(t.id==='logofile'){const f=t.files&&t.files[0];t.value='';if(f)installLogo(f)}else if(t.dataset.tv){const v=t.value.trim();commit(()=>{if(v==='')delete S.tele[t.dataset.tv];else S.tele[t.dataset.tv]=Math.max(0,Math.round(+v)||0)})}});
 $('#app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='custom')$('[data-a=addCustom]').click()});
 /* drag reorder */
@@ -1492,6 +1534,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.0.20','1 Dec 2026',['Computer show: longer pause before the 12 points, adjustable (2–12 s, default 4 s)','Every design: a country changes colour only when its points arrive','Halfway results: a pause in the middle of the jury vote with the current top 6 (can be turned off in Settings → Voting)','Settings no longer jump back to the top when you change something']],
 ['1.0.19','1 Dec 2026',['Points land first, then the score goes up, and only then the countries change places – the same again for the 12 points','Televote points count up from +0 right on the country (on the flag in Starlight), then the country moves','Bubble: a country that gets points changes colour','Block design refreshed','Banner design removed']],
 ['1.0.18','1 Dec 2026',['Televote points fly to the country like the jury points and count up from 0 – no dimming, nothing jumps','The country being revealed changes colour instead of getting an outline','Starlight: the country that gets 12 points turns gold','A country changes colour only when its points arrive']],
 ['1.0.17','1 Dec 2026',['Bubble: flying points are round','Pill and Bubble: points next to the countries are white and easy to read']],
