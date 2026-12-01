@@ -525,7 +525,7 @@ select.inp{padding-right:30px}
 [data-skin=starlight] .row.dn,[data-skin=starlight] .row.rv{background:rgba(var(--a1),.45)}
 [data-skin=starlight] .row.wn{background:linear-gradient(90deg,rgba(255,200,90,.9),rgba(var(--a2),.9))}
 [data-skin=starlight] .row .pl{display:none}
-[data-skin=starlight] .row .sc{order:-1;flex:none;width:calc(var(--rh)*1.25);height:auto;margin:0;padding-right:calc(var(--rh)*.12);background:none!important;border:0;border-radius:0;color:#fff!important;justify-items:end;font-weight:700;font-size:calc(var(--rh)*.4)}
+[data-skin=starlight] .row .sc{order:-1;flex:none;width:calc(var(--rh)*1.25);height:auto;margin:0;padding:0;background:none!important;border:0;border-radius:0;color:#fff!important;justify-items:center;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;font-size:calc(var(--rh)*.4)}
 [data-skin=starlight] .row .fl{box-shadow:none!important}
 [data-skin=starlight] .row .nm{flex:1;max-width:none;height:auto;margin-left:calc(var(--rh)*.25);padding:0;background:none;color:#fff;text-transform:none;letter-spacing:.01em;font-weight:600;font-size:calc(var(--rh)*.42);font-family:var(--ff)}
 [data-skin=starlight] .row .pp{position:absolute;left:calc(var(--rh)*1.25 + var(--fml) + (var(--fw) - var(--fh))/2);top:50%;width:var(--fh);min-width:0;height:var(--fh);margin:calc(var(--fh)/-2) 0 0;padding:0;border-radius:50%;background:#fff!important;color:rgb(var(--bg0))!important;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.32);opacity:0;transform:scale(.3);transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1)}
@@ -857,6 +857,25 @@ select.inp{padding-right:30px}
 @keyframes cft{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:.9;transform:translate(var(--dx),110cqh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.split .cft{display:none}.split .duel{opacity:1;animation:none}}
 /* halfway results */
+.sp .midc .lab{display:block;width:max-content;padding:calc(var(--rh)*.08) calc(var(--rh)*.28);border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ffb340);color:#2b1a00!important;font-weight:800;letter-spacing:.14em;font-size:calc(var(--rh)*.22)!important;text-transform:uppercase}
+.sp .midc .rtitle{margin-top:calc(var(--rh)*.25)!important}
+.sp.hasph .midc .lab{margin-top:calc(var(--rh)*2.45)}
+.sp .midc .cap{margin-top:calc(var(--rh)*.06);opacity:.8;font-size:calc(var(--rh)*.26)}
+.sp .midc .hostl{display:flex;align-items:center;gap:calc(var(--rh)*.18);margin-top:calc(var(--rh)*.22);padding:calc(var(--rh)*.12) calc(var(--rh)*.2);border-radius:calc(var(--rh)*.16);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:calc(var(--rh)*.26)}
+.sp .midc .hostl span{opacity:.7;text-transform:uppercase;letter-spacing:.1em;font-size:.85em}
+.sp .midc .hostl b{margin-left:auto;font-weight:800}
+.sp .midc .fl,.sp .midc .hostl .fl{width:calc(var(--rh)*.6)!important;height:calc(var(--rh)*.4)!important;border-radius:calc(var(--rh)*.06)!important;flex:none;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.15)!important}
+.sp .midc .fl i{position:absolute;inset:0;background-image:url(flags/obd.webp)!important;background-repeat:no-repeat!important;background-size:1700% 1600%!important}
+.sp .midc .mlist{display:grid;gap:calc(var(--rh)*.14);margin-top:calc(var(--rh)*.1)}
+.sp .midc .mr{display:flex;align-items:center;gap:calc(var(--rh)*.2);height:calc(var(--rh)*.9);padding:0 calc(var(--rh)*.18) 0 calc(var(--rh)*.12);border-radius:calc(var(--rh)*.16);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:calc(var(--rh)*.32);opacity:0;transform:translateX(-10px);animation:midIn .5s cubic-bezier(.2,.9,.25,1) forwards}
+.sp .midc .mr:nth-child(2){animation-delay:.07s}.sp .midc .mr:nth-child(3){animation-delay:.14s}.sp .midc .mr:nth-child(4){animation-delay:.21s}.sp .midc .mr:nth-child(5){animation-delay:.28s}.sp .midc .mr:nth-child(6){animation-delay:.35s}
+.sp .midc .mr b{display:grid;place-items:center;flex:none;width:calc(var(--rh)*.46);height:calc(var(--rh)*.46);border-radius:50%;background:rgba(255,255,255,.12);font-size:calc(var(--rh)*.24);font-weight:800}
+.sp .midc .mr .mn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.sp .midc .mr em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;min-width:calc(var(--rh)*.7);text-align:right}
+.sp .midc .mr.r1{background:linear-gradient(90deg,rgba(255,211,107,.95),rgba(255,179,64,.9));border-color:transparent;color:#2b1a00;box-shadow:0 calc(var(--rh)*.08) calc(var(--rh)*.4) rgba(255,190,80,.35)}
+.sp .midc .mr.r1 b{background:#2b1a00;color:#ffd36b}
+.sp .midc .mr:not(.r1):nth-child(-n+3) b{background:linear-gradient(135deg,#ffd36b,#ffb340);color:#2b1a00}
+@media (prefers-reduced-motion:reduce){.sp .midc .mr{opacity:1;transform:none;animation:none}}
 .stage.mid6 .row.t6 .sc{background:linear-gradient(135deg,#ffd36b,#ffb340)!important;color:#2b1a00!important}
 .stage.mid6 .row:not(.t6){opacity:.5;transition:opacity .6s}
 .stage.mid6 .row.t6{filter:brightness(1.12)}
@@ -1162,7 +1181,7 @@ function makeBoard(host){
    if(spCode!==id){spCode=id;spEl.classList.remove('hasph');const hp0=phImg(s.host,c,s);pcredEl.textContent=hp0?`Photo: ${hp0.t} · ${hp0.a} · ${hp0.l}`:'';spEl.innerHTML=`<div class="spi sw">${hp0?`<img class="ibg" src="photos/${esc(hp0.f)}" alt="">`:''}<div class="beams"></div><div class="lg">${logoUrl?`<img src="${logoUrl}" alt="">`:'<div class="emb"><span>12</span></div>'}</div><div class="t1"><span class="fit">${esc(s.name||'Grand Final')}</span></div>${edTxt?`<div class="t2"><i></i><span>${esc(edTxt)}</span><i></i></div>`:''}${s.tagline?`<div class="t3">${esc(s.tagline)}</div>`:''}</div><div class="ft"><i style="width:0"></i><span>${esc(T('spSoon'))}</span></div>`}return}
   if(s.mid&&s.phase==='jury'){const hp=phImg(s.host,c,s),top=sorted.slice(0,6),id='mid|'+top.map(p=>p+sc[p]).join(',')+'|'+s.cur+'|'+(hp&&hp.f);spEl.classList.add('on');
    if(spCode!==id){spCode=id;spEl.classList.toggle('hasph',!!hp);pcredEl.textContent=hp?`Photo: ${hp.t} · ${hp.a} · ${hp.l}`:'';const kk=Math.min(s.cur+1,s.order.length);
-    spEl.innerHTML=`<div class="bgf">${hp?`<img src="photos/${esc(hp.f)}" alt="">`:(s.host?flag(s.host,true):'')}</div><div class="in sw rc"><div class="lab">${esc(T('midLab'))}</div><div class="cap">${esc((L.midN||E.midN)(kk,s.order.length))}</div><div class="rtitle">${esc(s.name||'Grand Final')}</div><div class="sbody"><div class="sl one rank rj mid">${midRows(top,sc,nm)}</div></div></div><div class="ft"><i style="width:${(kk/s.order.length*100).toFixed(1)}%"></i><span>${esc(L.juryN(kk,s.order.length))}</span></div>`}
+    spEl.innerHTML=`<div class="bgf">${hp?`<img src="photos/${esc(hp.f)}" alt="">`:(s.host?flag(s.host,true):'')}</div><div class="in sw rc midc"><div class="lab">${esc(T('midLab'))}</div><div class="rtitle">${esc(s.name||'Grand Final')}</div><div class="cap">${esc((L.midN||E.midN)(kk,s.order.length))}</div>${s.host?`<div class="hostl">${flag(s.host,true)}<span>${esc(T('hostL'))}</span><b>${nm(s.host)}</b></div>`:''}<div class="sbody"><div class="mlist">${top.map((p,i)=>`<div class="mr${i===0?' r1':''}"><b>${i+1}</b>${flag(p,true)}<span class="mn">${nm(p)}</span><em>${sc[p]}</em></div>`).join('')}</div></div></div><div class="ft"><i style="width:${(kk/s.order.length*100).toFixed(1)}%"></i><span>${esc(L.juryN(kk,s.order.length))}</span></div>`}
    return}
   if(mode==='r'){resultsCard(s,c,T,nm,sorted,sc);return}
   if(!code){spEl.classList.remove('on');pcredEl.textContent='';return}
@@ -1642,6 +1661,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.0.23','1 Dec 2026',['Starlight: the score number sits in the middle of its space','Halfway results card: new look with the host country, gold leader row and proper flags']],
 ['1.0.22','1 Dec 2026',['Halfway results now stay on the normal scoreboard, with the top 6 highlighted in gold','Split screen: city photos, flags shown whole, lowest score on the left and highest on the right','The last televote country: a points race between the two photos – “Needs X points to win”, the bar climbs and the winner turns gold with confetti']],
 ['1.0.21','1 Dec 2026',['A country moving up the scoreboard now travels above the others instead of sliding underneath','Computer show: the last 8 televote countries are revealed more slowly (25 s each by default, adjustable)','Softer, warmer sound effects – no more piercing high tones','Televote finale: split screen with photos for the last 3 (or 2) countries, then the leader against the last country – back to the main scoreboard after each reveal (Settings → Voting)']],
 ['1.0.20','1 Dec 2026',['Computer show: longer pause before the 12 points, adjustable (2–12 s, default 4 s)','Every design: a country changes colour only when its points arrive','Halfway results: a pause in the middle of the jury vote with the current top 6 (can be turned off in Settings → Voting)','Settings no longer jump back to the top when you change something']],
