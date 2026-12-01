@@ -734,6 +734,14 @@ select.inp{padding-right:30px}
 /* bubble: flag and name together inside the dark capsule */
 [data-skin=bubble] .row .fl{position:relative;z-index:2}
 [data-skin=bubble] .row .nm,[data-skin=bubble]:not([data-fs=circle]) .row .nm{position:relative;z-index:1;height:calc(var(--fh) + var(--rh)*.16)!important;margin-left:calc(-1 * var(--fw) - var(--rh)*.33)!important;padding-left:calc(var(--fw) + var(--rh)*.42)!important;padding-right:calc(var(--rh)*.4)}
+
+.clog{max-height:62vh;overflow:auto;padding-right:6px}
+.clog .cv{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.clog .cv:last-child{border-bottom:0}
+.clog .ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.clog .ch b{font-size:15px}.clog .ch span{font-size:12px;color:rgb(var(--muted))}
+.clog .cur .ch b{color:rgb(var(--a2))}
+.clog ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85)}
 </style>
 </head>
 <body data-pal="purple">
@@ -1431,11 +1439,25 @@ function updText(){const u=updState;if(!u)return 'Updates are checked automatica
 function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&&!updLater){b.hidden=false;b.innerHTML=`<span>Version ${esc(u.version)} is ready.${sim||(S.phase==='tele')?' A show is running – restarting interrupts it.':''}</span><button class="btn pri" data-a="updNow">Restart now</button><button class="btn gh" data-a="updLater">Later</button>`}else b.hidden=true;if($('#modal .stabs'))settings()}
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
+const CHANGELOG=[
+['1.0.16','1 Dec 2026',['What’s new: this version history in the main menu']],
+['1.0.15','1 Dec 2026',['Results after the jury vote: top 6 highlighted on the scoreboard, results card with the host country','Official results card: winner on top, host country below, edition number','Places shown automatically after the jury vote and at the end','Host country setting (Setup → Contest)','Speed slider for the computer show and time per televote country','Televote reveal: big “+points” bubble that counts up from 0, focus on the country, sparkle for the top 3','Points fly out of “Points still to give” in the card and appear only when they land','Bubble: flag and name together in the dark capsule','Starlight: rows use shades of the chosen colour; photo credit in the bottom-right corner']],
+['1.0.14','1 Dec 2026',['Opening screen before the results: contest name, edition, tagline and logo','Starlight follows the chosen colours','Point discs always above the flag in Starlight']],
+['1.0.13','1 Dec 2026',['New design: Starlight','Voting card with a photo of the voting country (two photos per country, chosen at random each show)','Record the scoreboard window (desktop app with two screens)','Flag inside the dark name tag in Bubble']],
+['1.0.12','1 Dec 2026',['A country that gets points changes colour instead of getting an outline','Smoother flying points and a special animation for 12 points','One font for the whole voting card']],
+['1.0.11','1 Dec 2026',['Round and square flags as tall as the row in Pill and Bubble','Long country names fit in the voting card','Web version for Mac, iPhone and iPad (add to home screen)']],
+['1.0.10','30 Nov 2026',['New layout: scoreboard with the voting card on the right']],
+['1.0.9','30 Nov 2026',['Flying points 1–12 for every design','Points still to give at the bottom, left or right','New sounds and your own sound files','Televote reveal tints rows instead of turning them white','The lists no longer jump to the top']],
+['1.0.8','30 Nov 2026',['Drag and drop a font file onto the app','Country names shrink to fit','Bubble flags fit their circle']],
+['1.0.7','30 Nov 2026',['Installer lets you choose where to install']],
+['1.0.6','30 Nov 2026',['Main menu','All countries and regions of the world with rectangle, square and circle flags','New designs: Pill, Block, Bubble, Banner','Saved custom colour palettes']],
+['1.0.5','30 Nov 2026',['Custom colours','Your own (animated) background','Scoreboard size','Contest name card instead of the old header']],
+['1.0.4','30 Nov 2026',['First public versions: jury and televote voting, second screen scoreboard, computer show, automatic updates']]];
 const MI={play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',box:'<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>',imp:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',exit:'<svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h11"/></svg>'};
 function menuOpen(){return !$('#menu').hidden}
 function showMenu(){const m=$('#menu');const has=S.parts.length>=2;const given=Object.values(S.jury).filter(g=>g&&Object.keys(g).length).length;
  const prog=S.phase==='final'?'finished':S.phase==='tele'?'televote running':S.phase==='juryres'?'jury vote complete':given?'jury '+Math.min(S.cur+1,S.order.length)+' of '+S.order.length:'not started';
- const items=[has&&{a:'mContinue',i:MI.play,t:'Continue',d:`${S.name} · ${S.parts.length} countries · ${prog}`,pri:1},{a:'mNew',i:MI.plus,t:'New contest',d:'Start from an empty scoreboard',pri:!has},{a:'mSample',i:MI.star,t:'Sample contest',d:'Eurovision 2025 Grand Final – 26 finalists, 37 juries'},{a:'mSaved',i:MI.box,t:'Saved contests',d:'Open a contest you saved before'},{a:'mImport',i:MI.imp,t:'Import a contest',d:'From an exported file or text'},{a:'mSettings',i:MI.gear,t:'Settings',d:'Designs, colours, backgrounds, voting rules'},DESK&&{a:'mExit',i:MI.exit,t:'Exit',d:'Close the app'}].filter(Boolean);
+ const items=[has&&{a:'mContinue',i:MI.play,t:'Continue',d:`${S.name} · ${S.parts.length} countries · ${prog}`,pri:1},{a:'mNew',i:MI.plus,t:'New contest',d:'Start from an empty scoreboard',pri:!has},{a:'mSample',i:MI.star,t:'Sample contest',d:'Eurovision 2025 Grand Final – 26 finalists, 37 juries'},{a:'mSaved',i:MI.box,t:'Saved contests',d:'Open a contest you saved before'},{a:'mImport',i:MI.imp,t:'Import a contest',d:'From an exported file or text'},{a:'mSettings',i:MI.gear,t:'Settings',d:'Designs, colours, backgrounds, voting rules'},{a:'mLog',i:MI.star,t:'What’s new',d:'Version history – what was added in each version'},DESK&&{a:'mExit',i:MI.exit,t:'Exit',d:'Close the app'}].filter(Boolean);
  m.innerHTML=`<div class="menu"><div class="big12">12</div><div class="mwrap"><div class="mlogo"><div class="ic">12</div><h1>Douze Punkte<span>SIMULATOR</span></h1><p>Run your own song-contest voting show: juries, televote and a scoreboard for the big screen.</p>${deskVer?`<span class="ver">Version ${esc(deskVer)}</span>`:''}</div><nav class="mnav">${items.map((x,k)=>`<button class="mb2 ${x.pri?'pri':''}" data-m="${x.a}">${x.i}<span><b>${x.t}</b><small>${esc(x.d)}</small></span></button>`).join('')}</nav></div><div class="mfoot">Sample contest data: Wikipedia contributors, CC BY-SA 4.0 · ↑ ↓ and Enter to choose</div></div>`;
  m.hidden=false;const f=m.querySelector('.mb2');f&&f.focus()}
 function hideMenu(){$('#menu').hidden=true;renderPanel()}
@@ -1446,6 +1468,7 @@ $('#menu').addEventListener('click',async e=>{const b=e.target.closest('[data-m]
  else if(a==='mSaved'){tab='setup';openSec.io=true;hideMenu();setTimeout(()=>{const x=document.querySelector('[data-sec=io]');x&&x.scrollIntoView({behavior:'smooth'})},60)}
  else if(a==='mImport'){hideMenu();importC()}
  else if(a==='mSettings'){settings()}
+ else if(a==='mLog'){modal(`<div class="mh"><h2>What’s new</h2></div><div class="mb clog">${CHANGELOG.map(([v,d,it],k)=>`<div class="cv ${k?'':'cur'}"><div class="ch"><b>Version ${v}</b><span>${d}${k?'':' · latest'}</span></div><ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div><div class="mf2"><button class="btn pri" data-r="1" onclick="document.getElementById('modal').innerHTML=''">Close</button></div>`,'wide')}
  else if(a==='mExit'){DESK&&DESK.quit&&DESK.quit()}});
 $('#menu').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('#menu .mb2')];const i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}else if(e.key==='Escape'&&S.parts.length>=2&&!$('#modal').innerHTML){hideMenu()}});
 if(!S.parts.length){loadSampleSilently()}
