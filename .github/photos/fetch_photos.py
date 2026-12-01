@@ -19,19 +19,38 @@ def api(host, **p):
 def clean(h): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h or '')).strip()
 want = json.load(open(os.path.join(R, '.github', 'photos', 'photos.json'), encoding='utf8'))
 only = set(sys.argv[1:])
+BAD = re.compile(r'map|karte|carte|mapa|locator|location|satellite|nasa|iss0|iss\d|\bsts|landsat|sentinel|modis|astronaut|collage|montage|topograph|relief|from_space|aerial_view_of_atoll', re.I)
+W, Q = 800, 62
 credits = {}
 cpath = os.path.join(OUT, 'credits.json')
 if os.path.exists(cpath): credits = json.load(open(cpath, encoding='utf8'))
+# DROP="AL_1,DZ_1" removes those photos so they get replaced (and never picked again)
+spath = os.path.join(OUT, 'skip.json'); skip = set(json.load(open(spath)) if os.path.exists(spath) else [])
+for f in [x.strip() for x in os.environ.get('DROP', '').split(',') if x.strip()]:
+    code = f.rsplit('_', 1)[0]
+    skip |= {e['u'] for e in credits.get(code, []) if e['f'] == f + '.webp'}
+    credits[code] = [e for e in credits.get(code, []) if e['f'] != f + '.webp']
+    if os.path.exists(os.path.join(OUT, f + '.webp')): os.remove(os.path.join(OUT, f + '.webp'))
+# RECOMPRESS=1 shrinks the photos already there
+if os.environ.get('RECOMPRESS') == '1':
+    for v in credits.values():
+        for e in v:
+            fp = os.path.join(OUT, e['f']); im = Image.open(fp).convert('RGB')
+            if im.width > W: im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+            im.save(fp, 'WEBP', quality=Q, method=6)
 for code, titles in want.items():
     if only and code not in only: continue
-    if not only and len(credits.get(code, [])) >= 2: continue
-    got = []
+    if len(credits.get(code, [])) >= 2: continue
+    got = list(credits.get(code, []))
+    used = {e['t'] for e in got} | {e['u'] for e in got}
     for t in titles:
         if len(got) >= 2: break
+        if re.sub(r'\s*\([^)]*\)', '', t) in used: continue
         try:
             pg = api('en.wikipedia.org', action='query', prop='pageimages', piprop='name', titles=t, redirects=1)['query']['pages'][0]
             name = pg.get('pageimage')
             if not name: print('  no image', code, t); continue
+            if BAD.search(name): print('  map/satellite', code, t, name); continue
             ii = api('commons.wikimedia.org', action='query', titles='File:' + name, prop='imageinfo', iiprop='url|extmetadata|mime|size', iiurlwidth=1100)['query']['pages'][0]
             if ii.get('missing') or not ii.get('imageinfo'): print('  not on commons', code, t); continue
             info = ii['imageinfo'][0]; md = info.get('extmetadata', {})
@@ -40,15 +59,19 @@ for code, titles in want.items():
                 print('  skipped', code, t, info.get('mime'), lic); continue
             if info.get('width', 0) < 700: print('  too small', code, t); continue
             im = Image.open(io.BytesIO(get(info['thumburl']))).convert('RGB')
-            if im.width > 960: im = im.resize((960, round(im.height * 960 / im.width)), Image.LANCZOS)
-            if im.height > 900: top = (im.height - 900) // 3; im = im.crop((0, top, im.width, top + 900))
-            n = len(got) + 1; f = f'{code}_{n}.webp'
-            im.save(os.path.join(OUT, f), 'WEBP', quality=68, method=6)
+            if im.width > W: im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+            if im.height > 800: top = (im.height - 800) // 3; im = im.crop((0, top, im.width, top + 800))
+            if info.get('descriptionurl', '') in skip or any(e['u'] == info.get('descriptionurl', '') for e in got): print('  skipped (dropped/duplicate)', code, t); continue
+            n = 1
+            while any(e['f'] == f'{code}_{n}.webp' for e in got): n += 1
+            f = f'{code}_{n}.webp'
+            im.save(os.path.join(OUT, f), 'WEBP', quality=Q, method=6)
             got.append({'f': f, 't': re.sub(r'\s*\([^)]*\)', '', pg.get('title', t)), 'a': clean(md.get('Artist', {}).get('value'))[:80] or 'Unknown', 'l': lic, 'u': info.get('descriptionurl', '')})
             print('ok', code, t, '→', name, lic)
             time.sleep(0.2)
         except Exception as e:
             print('  error', code, t, e)
-    if got: credits[code] = got
+    if got: credits[code] = sorted(got, key=lambda e: e['f'])
 json.dump(credits, open(cpath, 'w', encoding='utf8'), ensure_ascii=False, indent=0)
+json.dump(sorted(skip), open(spath, 'w'), indent=0)
 print('countries with photos:', len(credits), 'files:', sum(len(v) for v in credits.values()))
