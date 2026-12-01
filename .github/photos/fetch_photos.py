@@ -40,8 +40,8 @@ if os.environ.get('RECOMPRESS') == '1':
             im.save(fp, 'WEBP', quality=Q, method=6)
 for code, titles in want.items():
     if only and code not in only: continue
-    if len(credits.get(code, [])) >= 2: continue
-    got = list(credits.get(code, []))
+    if len([e for e in credits.get(code, []) if not e.get('c')]) >= 2: continue
+    got = [e for e in credits.get(code, []) if not e.get('c')]; city_e = [e for e in credits.get(code, []) if e.get('c')]
     used = {e['t'] for e in got} | {e['u'] for e in got}
     for t in titles:
         if len(got) >= 2: break
@@ -71,7 +71,34 @@ for code, titles in want.items():
             time.sleep(0.2)
         except Exception as e:
             print('  error', code, t, e)
-    if got: credits[code] = sorted(got, key=lambda e: e['f'])
+    if got: credits[code] = sorted(got + city_e, key=lambda e: e['f'])
+# one city photo per country (marked "c": 1) for the televote split screen
+cities = json.load(open(os.path.join(R, '.github', 'photos', 'cities.json'), encoding='utf8'))
+for code, titles in cities.items():
+    if only and code not in only: continue
+    got = list(credits.get(code, []))
+    if any(e.get('c') for e in got): continue
+    used = {e['u'] for e in got}
+    for t in titles:
+        try:
+            pg = api('en.wikipedia.org', action='query', prop='pageimages', piprop='name', titles=t, redirects=1)['query']['pages'][0]
+            name = pg.get('pageimage')
+            if not name or BAD.search(name): print('  city: no usable image', code, t, name); continue
+            ii = api('commons.wikimedia.org', action='query', titles='File:' + name, prop='imageinfo', iiprop='url|extmetadata|mime|size', iiurlwidth=1100)['query']['pages'][0]
+            if ii.get('missing') or not ii.get('imageinfo'): continue
+            info = ii['imageinfo'][0]; md = info.get('extmetadata', {})
+            lic = clean(md.get('LicenseShortName', {}).get('value'))
+            if info.get('mime') not in ('image/jpeg', 'image/png', 'image/webp') or md.get('NonFree', {}).get('value') or not lic or 'fair use' in lic.lower(): continue
+            # city articles often lead with a tall photo collage - only take real landscape photos
+            if info.get('width', 0) < 700 or info.get('height', 1) > info.get('width', 0) * 1.05: print('  city: collage/portrait', code, t, name); continue
+            if info.get('descriptionurl', '') in skip or info.get('descriptionurl', '') in used: continue
+            im = Image.open(io.BytesIO(get(info['thumburl']))).convert('RGB')
+            if im.width > W: im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+            f = f'{code}_c.webp'; im.save(os.path.join(OUT, f), 'WEBP', quality=Q, method=6)
+            got.append({'f': f, 't': re.sub(r'\s*\([^)]*\)', '', pg.get('title', t)), 'a': clean(md.get('Artist', {}).get('value'))[:80] or 'Unknown', 'l': lic, 'u': info.get('descriptionurl', ''), 'c': 1})
+            credits[code] = sorted(got, key=lambda e: e['f']); print('ok city', code, t, '→', name, lic); time.sleep(0.2); break
+        except Exception as e:
+            print('  city error', code, t, e)
 json.dump(credits, open(cpath, 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 json.dump(sorted(skip), open(spath, 'w'), indent=0)
 print('countries with photos:', len(credits), 'files:', sum(len(v) for v in credits.values()))
