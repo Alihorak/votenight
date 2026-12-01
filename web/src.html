@@ -767,6 +767,37 @@ select.inp{padding-right:30px}
 [data-skin=starlight] .row.pend .nm,[data-skin=starlight] .row.pend .sc{color:#fff!important}
 [data-skin=banner] .row.pend{background:rgba(var(--row1),var(--ra))!important;color:rgb(var(--rt))!important;transition:none}
 .stage .row.pend .sc{transition:none}
+/* televote points shown on the row, counting up */
+.row .pp.tv{visibility:visible!important}
+.row .pp.tv.mg{opacity:0!important;transition:opacity .35s ease!important}
+[data-skin=starlight] .row .pp.tv{position:absolute;left:calc(var(--rh)*1.25 + var(--fml));top:50%;margin:calc(var(--fh)/-2) 0 0;width:auto;min-width:var(--fw);height:var(--fh);padding:0 calc(var(--rh)*.12);border-radius:calc(var(--fh)/2);background:#fff!important;color:rgb(var(--bg0))!important;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.3);font-variant-numeric:tabular-nums;opacity:1;transform:none;z-index:3}
+.row .pp.tv{font-variant-numeric:tabular-nums}
+/* Bubble and Pill: the bar takes the colour when points arrive */
+[data-skin=bubble] .row.got::after,[data-skin=pill] .row.got::after{background:linear-gradient(90deg,rgb(var(--a1)),rgba(var(--a1),.78) 55%,rgba(var(--a1),.42))!important}
+[data-skin=bubble] .row.tw::after,[data-skin=pill] .row.tw::after{background:linear-gradient(90deg,#ffd36b,#ffb340 45%,rgba(var(--a1),.65))!important}
+[data-skin=bubble] .row.rv::after,[data-skin=bubble] .row.dn::after,[data-skin=pill] .row.rv::after,[data-skin=pill] .row.dn::after{background:linear-gradient(90deg,rgba(var(--a1),.9),rgba(var(--a1),.5) 60%,rgba(var(--a1),.3))!important}
+[data-skin=bubble] .row.pend::after{background:linear-gradient(90deg,rgba(var(--row1),var(--ra)),rgba(var(--row2),var(--ra)) 60%,rgba(var(--row3),var(--ra)))!important}
+[data-skin=bubble] .row::after,[data-skin=pill] .row::after{transition:box-shadow .5s,background .45s ease}
+/* ===== Block, refreshed ===== */
+[data-skin=block] .row{border-radius:calc(var(--rh)*.08);overflow:hidden;background:linear-gradient(90deg,rgba(var(--bg1),.92),rgba(var(--bg0),.9))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 calc(var(--rh)*.06) calc(var(--rh)*.18) rgba(0,0,0,.35)!important;color:#fff;transition:transform .8s cubic-bezier(.5,0,.2,1),background .45s ease}
+[data-skin=block] .row::before{display:none}
+[data-skin=block] .row .fl{margin-left:calc(var(--rh)*.18)}
+[data-skin=block] .row .nm{margin-left:calc(var(--rh)*.25);color:#fff;font-weight:700}
+[data-skin=block] .row .sc{order:7!important;margin:0 0 0 auto!important;align-self:stretch;height:auto;width:calc(var(--rh)*1.35);border-radius:0;background:rgb(var(--a1))!important;color:#fff!important;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.44)}
+[data-skin=block] .row .pp{order:6!important;margin-right:calc(var(--rh)*.3);color:rgba(255,255,255,.9)!important}
+[data-skin=block] .row .pl:not([hidden]){order:-1;align-self:stretch;width:calc(var(--rh)*.7);display:grid;place-items:center;margin:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.85);font-weight:700;border-radius:0}
+[data-skin=block] .row.got{background:linear-gradient(90deg,rgba(var(--a1),.75),rgba(var(--a1),.35) 60%,rgba(var(--bg1),.9))!important}
+[data-skin=block] .row.got .sc{background:#fff!important;color:rgb(var(--a1))!important}
+[data-skin=block] .row.tw{background:linear-gradient(90deg,#ffd36b,#ffb340 40%,rgba(var(--a1),.5))!important;color:#2b1a00}
+[data-skin=block] .row.tw .nm{color:#2b1a00}
+[data-skin=block] .row.tw .sc{background:#2b1a00!important;color:#ffd36b!important}
+[data-skin=block] .row.rv,[data-skin=block] .row.dn{background:linear-gradient(90deg,rgba(var(--a2),.6),rgba(var(--a1),.3) 60%,rgba(var(--bg1),.9))!important}
+[data-skin=block] .row.wn{background:linear-gradient(90deg,#ffd36b,#ffb340 50%,rgba(var(--a1),.6))!important;color:#2b1a00}
+[data-skin=block] .row.wn .nm{color:#2b1a00}
+[data-skin=block] .row.pend{background:linear-gradient(90deg,rgba(var(--bg1),.92),rgba(var(--bg0),.9))!important;color:#fff}
+[data-skin=block] .row.pend .nm{color:#fff}
+[data-skin=block] .row.pend .sc{background:rgb(var(--a1))!important;color:#fff!important}
+[data-skin=block] .row.t6 .sc{background:linear-gradient(135deg,#ffd36b,#ffb340)!important;color:#2b1a00!important}
 </style>
 </head>
 <body data-pal="purple">
@@ -811,7 +842,7 @@ const SAMPLE={name:'Grand Final',entries:[['NO','Kyle Alessandro','Lighter'],['L
 const BLOCS=[['SE','NO','DK','FI','IS'],['EE','LV','LT','FI'],['HR','RS','BA','SI','ME','MK','AT'],['RU','UA','BY','AM','GE','MD','AZ','KZ'],['GR','CY'],['RO','MD'],['ES','PT','AD','FR'],['DE','AT','CH','NL'],['NL','BE','LU','FR'],['IT','SM','MT','AL','CH'],['AL','MK','XK','IT','GR'],['TR','AZ'],['GB','IE','AU','MT'],['IL','CY'],['PL','UA','LT','IE','GB'],['CZ','SK','PL','UA']];
 const BL_SET=new Set();BLOCS.forEach(g=>g.forEach(a=>g.forEach(b=>{if(a!==b)BL_SET.add(a+'>'+b)})));
 const THEMES=[['purple','Violet Stage','#7B5CFF','#1D1570'],['midnight','Arena Blue','#408CFF','#081A4A'],['lagoon','Aurora Teal','#1EC8AA','#063A3C'],['red','Ruby Spotlight','#E8243E','#5C0816'],['ocean','Baltic Wave','#14A0DC','#064062'],['emerald','Emerald Isle','#20B46E','#0A482C'],['sunset','Flamingo','#E23896','#640E54'],['blood','Ember','#FF6C34','#972D15'],['navy','Royal Navy (light rows)','#4862FF','#0B0B45']];
-const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the right','purple','rect'],['pill','Pill','Score outside, round flags, lowercase names','midnight','circle'],['block','Block','Square flags, score right next to the flag','lagoon','square'],['bubble','Bubble','Score bubble, dark name tag on a light row','navy','circle'],['banner','Banner','Rows that turn dark when they get points','red','rect'],['starlight','Starlight','Flat navy bars, points pop up in a white disc over the flag','navy','circle']];
+const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the right','purple','rect'],['pill','Pill','Score outside, round flags, lowercase names','midnight','circle'],['block','Block','Square flags, score right next to the flag','lagoon','square'],['bubble','Bubble','Score bubble, dark name tag on a light row','navy','circle'],['starlight','Starlight','Flat navy bars, points pop up in a white disc over the flag','navy','circle']];
 const BGS=[['classic','Classic'],['aurora','Aurora'],['silk','Silk Lines'],['stars','Stars'],['grid','Grid']];
 const SCALE_DEF=[12,10,8,7,6,5,4,3,2,1];
 const BL={
@@ -945,13 +976,14 @@ const IDB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(t
 function makeBoard(host){
  host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div><div class="hc"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div><div class="sp"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div><div class="intro"><div class="beams"></div><div class="ic"></div></div><div class="pcred"></div></div>';
  const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim'),hcEl=stage.querySelector('.hc'),spEl=stage.querySelector('.sp'),introEl=stage.querySelector('.intro'),introIc=introEl.querySelector('.ic'),pcredEl=stage.querySelector('.pcred');let logoId=null,logoUrl=null,introKey='';let spCode='',spTop=null,spPrev=new Set();let mediaId=null,mediaUrl=null,hcKey='';const flights=[];
- const els={};let lastFx=null,hold=null,tele=null,teleT=[],lowT=null,ST=null,first=true,raf=0;
+ const els={};let lastFx=null,hold=null,freezeUntil=0,lastOrder=null,tele=null,teleT=[],lowT=null,ST=null,first=true,raf=0;
  function onFx(fx){
   if(fx.type==='pts'&&ST.phase==='jury'){const sr=stage.getBoundingClientRect();const side=ST.cfg.layout==='side';const pills=side?[...spEl.querySelectorAll('.spaw i')]:awEl.style.opacity!=='0'?[...awEl.children]:[];const nb=(side?spEl.querySelector('.big')||spEl:nowEl).getBoundingClientRect();fx.vals.forEach((v,k)=>{const p=pills.find(e=>+e.textContent===v);const r=p?p.getBoundingClientRect():nb;const n=fx.vals.length,off=p?0:(k-(n-1)/2)*Math.min(r.width*.9,40)/Math.max(1,n-1)*2;flights.push({v,voter:fx.voter,x:r.left-sr.left+r.width/2+off,y:r.top-sr.top+r.height/2,k,chip:!!p})})}
-  if(fx.type==='pts'&&fx.top!=null&&fx.vals.includes(fx.top)){hold={voter:fx.voter,val:fx.top,until:performance.now()+1180};setTimeout(()=>render(ST),1200);
+  if(fx.type==='pts'&&ST.phase==='jury'&&flights.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const land=Math.max(...flights.map(f=>f.k*90+(f.v===fx.top&&f.v>=10?1050:820)))+120;hold={voter:fx.voter,vals:new Set(fx.vals),until:performance.now()+land};setTimeout(()=>{hold=null;freezeUntil=performance.now()+650;render(ST);setTimeout(()=>render(ST),680)},land+20)}
+  if(fx.type==='pts'&&fx.top!=null&&fx.vals.includes(fx.top)){if(!hold){hold={voter:fx.voter,vals:new Set([fx.top]),until:performance.now()+1180};setTimeout(()=>{hold=null;freezeUntil=performance.now()+650;render(ST);setTimeout(()=>render(ST),680)},1200)}
    const rec=ST.jury[fx.voter]&&ST.jury[fx.voter][fx.top];if(ST.cfg.douzePos==='bottom'&&rec){const L=BL[ST.cfg.boardLang]||BL.en;const[a,b]=L.from(fx.top,nameOf(fx.voter,ST.cfg.boardLang));lowerEl.innerHTML=flag(rec,true)+`<div><div class="l1">${esc(nameOf(rec,ST.cfg.boardLang))}</div><div class="l2"><b>${esc(a)}</b>${esc(b)}</div></div>`;clearTimeout(lowT);setTimeout(()=>lowerEl.classList.add('on'),350);lowT=setTimeout(()=>lowerEl.classList.remove('on'),3900)}}
   else if(fx.type==='tele'){teleT.forEach(clearTimeout);tele={code:fx.code,pts:fx.pts,stage:'badge'};requestAnimationFrame(()=>tvShow(fx.code,fx.pts));teleT=[setTimeout(()=>{if(tele){tele.stage='merge';render(ST)}},1150),setTimeout(()=>{if(tele){tele.stage='count';render(ST)}},1500),setTimeout(()=>{tele=null;render(ST);tvLand(fx.code,fx.pts)},2900)]}
-  else{hold=null;tele=null;teleT.forEach(clearTimeout);lowerEl.classList.remove('on');if(fx.type==='load'){rowsEl.classList.add('nt');requestAnimationFrame(()=>requestAnimationFrame(()=>rowsEl.classList.remove('nt')))}}
+  else{if(!(fx.type==='pts'&&hold&&hold.voter===fx.voter))hold=null;tele=null;teleT.forEach(clearTimeout);lowerEl.classList.remove('on');if(fx.type==='load'){rowsEl.classList.add('nt');requestAnimationFrame(()=>requestAnimationFrame(()=>rowsEl.classList.remove('nt')))}}
  }
  function tween(el,to,dur){if(el._v===to&&!el._a)return;cancelAnimationFrame(el._a);if(!dur){el._v=to;el._sc.textContent=to;el._a=0;return}const from=el._v||0,t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);const v=Math.round(from+(to-from)*e);el._sc.textContent=v;if(p<1)el._a=requestAnimationFrame(st);else{el._v=to;el._a=0}};el._a=requestAnimationFrame(st);el._v=to}
  function syncMedia(c){const want=c.bg==='custom'&&c.bgMedia?c.bgMedia.id:null;if(want===mediaId)return;mediaId=want;bgEl.querySelectorAll('img,video').forEach(x=>x.remove());if(mediaUrl){URL.revokeObjectURL(mediaUrl);mediaUrl=null}if(!want)return;
@@ -965,16 +997,7 @@ function makeBoard(host){
   const an=d.animate([{transform:`translate(${f.x-w}px,${f.y-h}px) scale(${f.chip?.85:top?.6:.8})`,opacity:f.chip?1:0},{transform:`translate(${f.x-w}px,${f.y-h-rh*.25}px) scale(${top?1.45:1.25})`,opacity:1,offset:.14},{transform:`translate(${mx-w}px,${my-h}px) scale(${top?1.6:1.12})`,opacity:1,offset:.5},{transform:`translate(${tx-w}px,${ty-h}px) scale(.75)`,opacity:.85}],{duration:dur,delay:dl,easing:'cubic-bezier(.33,0,.2,1)',fill:'both'});
   an.onfinish=()=>{d.remove();pp.style.transitionDelay='0s';pp.classList.remove('wait');el.classList.remove('pend');if(top)douze(el,tx,ty,rh);else{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}}}
  function countUp(el,from,to,dur,pre){if(!el)return;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=(pre||'')+Math.round(from+(to-from)*e);if(p<1&&el.isConnected)requestAnimationFrame(f)};el.textContent=(pre||'')+from;requestAnimationFrame(f)}
- function tvShow(code,pts){const el=els[code];if(!el||!ST||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;
-  stage.querySelectorAll('.fly.tvc').forEach(x=>x.remove());
-  const sr=stage.getBoundingClientRect(),sc=el._sc.getBoundingClientRect(),r=el.getBoundingClientRect();
-  const box=ST.cfg.layout==='side'?spEl.querySelector('.st3>div:nth-child(2)'):null,o=box?box.getBoundingClientRect():null;
-  const fx0=o?o.left-sr.left+o.width/2:r.left-sr.left+r.width*.6,fy0=o?o.top-sr.top+o.height/2:r.top-sr.top-rh*.9;
-  const tx=sc.left-sr.left+sc.width/2,ty=sc.top-sr.top+sc.height/2;
-  el.classList.add('pend');const d=document.createElement('div');d.className='fly tvc';d._row=el;d.textContent='+0';stage.appendChild(d);d.textContent='+'+pts;const w=d.offsetWidth/2,h=d.offsetHeight/2;d.textContent='+0';
-  const mx=(fx0+tx)/2,my=Math.min(fy0,ty)-rh*1.4,dur=1100;
-  countUp(d,0,pts,dur-150,'+');
-  d.animate([{transform:`translate(${fx0-w}px,${fy0-h}px) scale(.85)`,opacity:o?1:0},{transform:`translate(${fx0-w}px,${fy0-h-rh*.25}px) scale(1.2)`,opacity:1,offset:.14},{transform:`translate(${mx-w}px,${my-h}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${tx-w}px,${ty-h}px) scale(.8)`,opacity:.9}],{duration:dur,delay:80,easing:'cubic-bezier(.33,0,.2,1)',fill:'both'}).onfinish=()=>{d.remove();el.classList.remove('pend');el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}}
+ function tvShow(code,pts){const el=els[code];if(!el||!ST)return;stage.querySelectorAll('.fly.tvc').forEach(x=>x.remove());el.classList.add('pend');const pp=el._pp;countUp(pp,0,pts,Math.min(1000,350+pts*8),'+');setTimeout(()=>{el.classList.remove('pend');el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)},1150)}
  function tvLand(code,pts){rowsEl.classList.remove('focus');const el=els[code];if(!el)return;el.classList.remove('cnt','tvx','pend')}
  function douze(el,tx,ty,rh){el.classList.remove('douze');void el.offsetWidth;el.classList.add('douze');setTimeout(()=>el.classList.remove('douze'),1500);
   const sh=document.createElement('span');sh.className='shine';el.appendChild(sh);setTimeout(()=>sh.remove(),1400);
@@ -1060,7 +1083,7 @@ function makeBoard(host){
   const now=performance.now();if(hold&&now>hold.until)hold=null;
   const cv=s.phase==='jury'&&s.cur<s.order.length?s.order[s.cur]:null;
   const sc={};s.parts.forEach(p=>sc[p]=0);
-  for(const v of s.order){const gv=s.jury[v]||{};for(const x of (s.shown[v]||[])){if(hold&&hold.voter===v&&hold.val===x)continue;const r=gv[x];if(r in sc&&r!==v)sc[r]+=x}}
+  for(const v of s.order){const gv=s.jury[v]||{};for(const x of (s.shown[v]||[])){if(hold&&hold.voter===v&&hold.vals.has(x))continue;const r=gv[x];if(r in sc&&r!==v)sc[r]+=x}}
   if(s.phase==='tele'||s.phase==='final')for(const p of s.revealed){if(tele&&tele.code===p&&tele.stage!=='count')continue;sc[p]+=(+s.tele[p]||0)}
   const sorted=s.parts.slice().sort((a,b)=>sc[b]-sc[a]||s.parts.indexOf(a)-s.parts.indexOf(b));
   const topV=cv?(s.scale.slice().sort((a,b)=>b-a).slice(0,s.parts.filter(p=>p!==cv).length)[0]):null;
@@ -1069,7 +1092,8 @@ function makeBoard(host){
   const winnerOn=s.phase==='final'&&!tele;
   rowsEl.classList.toggle('slow',s.phase==='tele'||s.phase==='final');
   for(const k in els)if(!s.parts.includes(k)){els[k].remove();delete els[k]}
-  sorted.forEach((p,i)=>{let el=els[p];if(!el){el=document.createElement('div');el.className='row';el.dataset.code=p;el.innerHTML='<div class="pl"></div><span class="fx"></span><div class="nm"></div><span class="tag"></span><div class="pp"></div><div class="sc">0</div>';el._pl=el.children[0];el._nm=el.children[2];el._tag=el.children[3];el._pp=el.children[4];el._sc=el.children[5];el._v=0;rowsEl.appendChild(el);els[p]=el;el._new=true}
+  const keep=(now<freezeUntil||hold||tele)&&lastOrder&&lastOrder.length===sorted.length&&sorted.every(p=>lastOrder.includes(p));const order=keep?lastOrder:sorted;lastOrder=order;
+  order.forEach((p,i)=>{let el=els[p];if(!el){el=document.createElement('div');el.className='row';el.dataset.code=p;el.innerHTML='<div class="pl"></div><span class="fx"></span><div class="nm"></div><span class="tag"></span><div class="pp"></div><div class="sc">0</div>';el._pl=el.children[0];el._nm=el.children[2];el._tag=el.children[3];el._pp=el.children[4];el._sc=el.children[5];el._v=0;rowsEl.appendChild(el);els[p]=el;el._new=true}
    const key=nameOf(p,lang)+'|'+c.customFlags;if(el._k!==key){el._k=key;el.children[1].outerHTML=flag(p)||'<span class="fx"></span>';el._nm.innerHTML=`<span class="fit">${esc(nameOf(p,lang))}</span>`;el._fit=0;const e=s.entries[p];el.title=e?`${e[0]} – ${e[1]}`:''}
    el._tag.textContent=L.voting;el._pl.hidden=!showPl;el._pl.textContent=i+1;
    const col=Math.floor(i/per),r=i%per;const x=(awP==='left'?1.45*rh:0)+col*(colW+gap),y=(hd+hg+rOff)*rh+r*(1+g)*rh;el._tx=x;el._ty=y;
@@ -1468,6 +1492,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.0.19','1 Dec 2026',['Points land first, then the score goes up, and only then the countries change places – the same again for the 12 points','Televote points count up from +0 right on the country (on the flag in Starlight), then the country moves','Bubble: a country that gets points changes colour','Block design refreshed','Banner design removed']],
 ['1.0.18','1 Dec 2026',['Televote points fly to the country like the jury points and count up from 0 – no dimming, nothing jumps','The country being revealed changes colour instead of getting an outline','Starlight: the country that gets 12 points turns gold','A country changes colour only when its points arrive']],
 ['1.0.17','1 Dec 2026',['Bubble: flying points are round','Pill and Bubble: points next to the countries are white and easy to read']],
 ['1.0.16','1 Dec 2026',['What’s new: this version history in the main menu']],
