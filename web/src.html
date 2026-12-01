@@ -746,6 +746,27 @@ select.inp{padding-right:30px}
 [data-skin=bubble] .fly,[data-skin=bubble] .fly.t12{border-radius:50%;padding:0;min-width:0;width:calc(var(--rh)*.66);height:calc(var(--rh)*.66)}
 [data-skin=bubble] .fly.t12{width:calc(var(--rh)*.86);height:calc(var(--rh)*.86)}
 .stage[data-skin=bubble] .row .pp,.stage[data-skin=bubble] .row .pp.on,.stage[data-skin=pill] .row .pp,.stage[data-skin=pill] .row .pp.on{color:#fff!important;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+
+.fly.tvc{width:auto!important;min-width:calc(var(--rh)*.9)!important;padding:0 calc(var(--rh)*.2)!important;border-radius:calc(var(--rh)*.33)!important;font-variant-numeric:tabular-nums}
+[data-skin=starlight] .fly.tvc,[data-skin=block] .fly.tvc,[data-skin=banner] .fly.tvc{border-radius:calc(var(--rh)*.06)!important}
+
+/* revealed country: colour, no outline */
+.stage .row.rv{animation:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38)}
+.stage[data-skin] .row.rv{--ring:0 0 0 0 transparent}
+.row.rv::before{opacity:1}
+
+/* Starlight: the country that gets 12 points turns gold */
+[data-skin=starlight] .row.tw{background:linear-gradient(90deg,#ffd36b 0%,#ffb340 32%,rgba(var(--a1),.85) 72%,rgba(var(--bg1),.9) 100%)!important}
+[data-skin=starlight] .row.tw .nm,[data-skin=starlight] .row.tw .sc{color:#2b1a00!important;text-shadow:none}
+
+/* the row changes colour only when its points arrive */
+.row.got::before,.row.tw::before,.row.rv::before,.row.dn::before{transition:opacity .45s ease}
+.row.pend::before{opacity:0!important;transition:none!important}
+[data-skin=starlight] .row.got,[data-skin=starlight] .row.tw{transition:transform .8s cubic-bezier(.5,0,.2,1),background .45s ease}
+[data-skin=starlight] .row.pend{background:linear-gradient(90deg,rgba(var(--a1),.38) 0%,rgba(var(--a1),.16) 22%,rgba(var(--bg1),.92) 55%,rgba(var(--bg0),.92) 100%)!important;transition:none!important}
+[data-skin=starlight] .row.pend .nm,[data-skin=starlight] .row.pend .sc{color:#fff!important}
+[data-skin=banner] .row.pend{background:rgba(var(--row1),var(--ra))!important;color:rgb(var(--rt))!important;transition:none}
+.stage .row.pend .sc{transition:none}
 </style>
 </head>
 <body data-pal="purple">
@@ -938,20 +959,23 @@ function makeBoard(host){
  function fly(f){const rec=(ST.jury[f.voter]||{})[f.v];const el=els[rec];if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;
   const top=f.v===voterVals(f.voter)[0]&&f.v>=10;
   const bx=parseFloat(bw.style.left)||0,by=parseFloat(bw.style.top)||0,pp=el._pp;const tx=bx+el._tx+pp.offsetLeft+pp.offsetWidth/2,ty=by+el._ty+rh/2;
-  pp.classList.add('wait');
-  const d=document.createElement('div');d.className='fly'+(top?' t12':'');d.textContent=f.v;stage.appendChild(d);const w=d.offsetWidth/2,h=d.offsetHeight/2;const mx=(f.x+tx)/2,my=Math.min(f.y,ty)-rh*(top?2.6:1.4);
+  pp.classList.add('wait');el.classList.add('pend');
+  const d=document.createElement('div');d.className='fly'+(top?' t12':'');d._row=el;d.textContent=f.v;stage.appendChild(d);const w=d.offsetWidth/2,h=d.offsetHeight/2;const mx=(f.x+tx)/2,my=Math.min(f.y,ty)-rh*(top?2.6:1.4);
   const dur=top?1050:820,dl=f.k*90;
   const an=d.animate([{transform:`translate(${f.x-w}px,${f.y-h}px) scale(${f.chip?.85:top?.6:.8})`,opacity:f.chip?1:0},{transform:`translate(${f.x-w}px,${f.y-h-rh*.25}px) scale(${top?1.45:1.25})`,opacity:1,offset:.14},{transform:`translate(${mx-w}px,${my-h}px) scale(${top?1.6:1.12})`,opacity:1,offset:.5},{transform:`translate(${tx-w}px,${ty-h}px) scale(.75)`,opacity:.85}],{duration:dur,delay:dl,easing:'cubic-bezier(.33,0,.2,1)',fill:'both'});
-  an.onfinish=()=>{d.remove();pp.style.transitionDelay='0s';pp.classList.remove('wait');if(top)douze(el,tx,ty,rh);else{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}}}
+  an.onfinish=()=>{d.remove();pp.style.transitionDelay='0s';pp.classList.remove('wait');el.classList.remove('pend');if(top)douze(el,tx,ty,rh);else{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}}}
  function countUp(el,from,to,dur,pre){if(!el)return;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=(pre||'')+Math.round(from+(to-from)*e);if(p<1&&el.isConnected)requestAnimationFrame(f)};el.textContent=(pre||'')+from;requestAnimationFrame(f)}
  function tvShow(code,pts){const el=els[code];if(!el||!ST||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;
-  stage.querySelectorAll('.tvpop').forEach(x=>x.remove());rowsEl.classList.add('focus');Object.values(els).forEach(e=>e.classList.remove('tvx','cnt'));el.classList.add('tvx');
-  const sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=el._sc.getBoundingClientRect();
-  const d=document.createElement('div');d.className='tvpop';d.innerHTML=`<small>${esc(ST.cfg&&BL[ST.cfg.boardLang]?BL[ST.cfg.boardLang].tele:'Televote')}</small><b>+${pts}</b>`;stage.appendChild(d);setTimeout(()=>countUp(d.querySelector('b'),0,pts,Math.min(900,300+pts*12),'+'),180);
-  const w=d.offsetWidth/2,h=d.offsetHeight/2,cx=Math.min(sr.width-w-rh*.3,Math.max(w+rh*.3,r.left-sr.left+r.width*.55)),cy=r.top-sr.top+r.height/2,tx=sc.left-sr.left+sc.width/2,ty=sc.top-sr.top+sc.height/2;
-  d.animate([{transform:`translate(${cx-w}px,${cy-h}px) scale(.2)`,opacity:0},{transform:`translate(${cx-w}px,${cy-h-rh*.9}px) scale(1.18)`,opacity:1,offset:.2},{transform:`translate(${cx-w}px,${cy-h-rh*.8}px) scale(1)`,opacity:1,offset:.32},{transform:`translate(${cx-w}px,${cy-h-rh*.8}px) scale(1)`,opacity:1,offset:.72},{transform:`translate(${tx-w}px,${ty-h}px) scale(.3)`,opacity:.3}],{duration:1550,easing:'cubic-bezier(.3,0,.2,1)',fill:'both'}).onfinish=()=>{d.remove();el.classList.add('cnt');const R=rh*.5,ring=document.createElement('div');ring.className='burst sm';stage.appendChild(ring);ring.animate([{transform:`translate(${tx-R}px,${ty-R}px) scale(.3)`,opacity:1},{transform:`translate(${tx-R}px,${ty-R}px) scale(3)`,opacity:0}],{duration:700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>ring.remove()}}
- function tvLand(code,pts){rowsEl.classList.remove('focus');const el=els[code];if(!el)return;el.classList.remove('cnt');setTimeout(()=>{el.classList.remove('tvx');if(!ST)return;const all=ST.parts.map(p=>+ST.tele[p]||0).sort((a,b)=>b-a);const big=pts>0&&pts>=(all[2]||0);const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;const sr=stage.getBoundingClientRect(),sc=el._sc.getBoundingClientRect();
-   if(big)douze(el,sc.left-sr.left+sc.width/2,sc.top-sr.top+sc.height/2,rh);else{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}},900)}
+  stage.querySelectorAll('.fly.tvc').forEach(x=>x.remove());
+  const sr=stage.getBoundingClientRect(),sc=el._sc.getBoundingClientRect(),r=el.getBoundingClientRect();
+  const box=ST.cfg.layout==='side'?spEl.querySelector('.st3>div:nth-child(2)'):null,o=box?box.getBoundingClientRect():null;
+  const fx0=o?o.left-sr.left+o.width/2:r.left-sr.left+r.width*.6,fy0=o?o.top-sr.top+o.height/2:r.top-sr.top-rh*.9;
+  const tx=sc.left-sr.left+sc.width/2,ty=sc.top-sr.top+sc.height/2;
+  el.classList.add('pend');const d=document.createElement('div');d.className='fly tvc';d._row=el;d.textContent='+0';stage.appendChild(d);d.textContent='+'+pts;const w=d.offsetWidth/2,h=d.offsetHeight/2;d.textContent='+0';
+  const mx=(fx0+tx)/2,my=Math.min(fy0,ty)-rh*1.4,dur=1100;
+  countUp(d,0,pts,dur-150,'+');
+  d.animate([{transform:`translate(${fx0-w}px,${fy0-h}px) scale(.85)`,opacity:o?1:0},{transform:`translate(${fx0-w}px,${fy0-h-rh*.25}px) scale(1.2)`,opacity:1,offset:.14},{transform:`translate(${mx-w}px,${my-h}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${tx-w}px,${ty-h}px) scale(.8)`,opacity:.9}],{duration:dur,delay:80,easing:'cubic-bezier(.33,0,.2,1)',fill:'both'}).onfinish=()=>{d.remove();el.classList.remove('pend');el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}}
+ function tvLand(code,pts){rowsEl.classList.remove('focus');const el=els[code];if(!el)return;el.classList.remove('cnt','tvx','pend')}
  function douze(el,tx,ty,rh){el.classList.remove('douze');void el.offsetWidth;el.classList.add('douze');setTimeout(()=>el.classList.remove('douze'),1500);
   const sh=document.createElement('span');sh.className='shine';el.appendChild(sh);setTimeout(()=>sh.remove(),1400);
   const ring=document.createElement('div');ring.className='burst';stage.appendChild(ring);const R=rh*.5;
@@ -1444,6 +1468,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.0.18','1 Dec 2026',['Televote points fly to the country like the jury points and count up from 0 – no dimming, nothing jumps','The country being revealed changes colour instead of getting an outline','Starlight: the country that gets 12 points turns gold','A country changes colour only when its points arrive']],
 ['1.0.17','1 Dec 2026',['Bubble: flying points are round','Pill and Bubble: points next to the countries are white and easy to read']],
 ['1.0.16','1 Dec 2026',['What’s new: this version history in the main menu']],
 ['1.0.15','1 Dec 2026',['Results after the jury vote: top 6 highlighted on the scoreboard, results card with the host country','Official results card: winner on top, host country below, edition number','Places shown automatically after the jury vote and at the end','Host country setting (Setup → Contest)','Speed slider for the computer show and time per televote country','Televote reveal: big “+points” bubble that counts up from 0, focus on the country, sparkle for the top 3','Points fly out of “Points still to give” in the card and appear only when they land','Bubble: flag and name together in the dark capsule','Starlight: rows use shades of the chosen colour; photo credit in the bottom-right corner']],
