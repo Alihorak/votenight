@@ -805,7 +805,7 @@ select.inp{padding-right:30px}
 
 /* moving rows travel above the others */
 .row.mvdn{z-index:12!important}
-.row.mvup{z-index:30!important;filter:drop-shadow(0 calc(var(--rh)*.12) calc(var(--rh)*.3) rgba(0,0,0,.45))}
+.row.mvup{z-index:30!important}
 /* split screen for the last televote countries */
 .split{position:absolute;inset:0;z-index:39;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;background:radial-gradient(ellipse at 50% 40%,rgba(var(--a1),.28),transparent 65%),rgb(var(--bg0))}
 .split.on{opacity:1;visibility:visible;transition:opacity .7s ease}
@@ -820,8 +820,8 @@ select.inp{padding-right:30px}
 .split .pf{position:absolute;inset:0;display:grid;place-items:center;filter:saturate(1.1)}
 .split .pf .fl{width:70%;height:auto;aspect-ratio:3/2;font-size:0;border-radius:1cqh;overflow:hidden;box-shadow:0 1cqh 4cqh rgba(0,0,0,.5)}
 .split .bar{display:flex;align-items:stretch;gap:0;height:6.8cqh;margin:2.4cqh auto 0;width:100%;border-radius:.5cqh;overflow:hidden;box-shadow:0 1cqh 3cqh rgba(0,0,0,.4)}
-.split .fl,.split .bar .fl,[data-fs] .split .fl{border-radius:0!important;box-shadow:none!important}.split .fl i{background-image:url(flags/obd.webp)!important}
-.split .bar .fl{height:100%!important;width:9.5cqh!important;flex:none}
+.split .fl,.split .bar .fl,[data-fs] .split .fl{border-radius:0!important;box-shadow:none!important}.split .fl i{position:absolute;inset:0;background-image:url(flags/obd.webp)!important;background-repeat:no-repeat!important;background-size:1700% 1600%!important}
+.split .bar .fl{height:100%!important;width:auto!important;aspect-ratio:3/2;flex:none}
 .split .bar .sn{flex:1;min-width:0;height:100%;display:flex;align-items:center;padding:0 1.4cqh;border-radius:0!important;background:linear-gradient(90deg,rgb(var(--a1)),rgba(var(--a1),.82));color:#fff;font-weight:700;font-size:3cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .split .bar .v{flex:none;height:100%;min-width:8.5cqh;padding:0 1.2cqh;border-radius:0!important;display:grid;place-items:center;background:#fff;color:#111;font-size:3.3cqh;font-weight:700;font-variant-numeric:tabular-nums;transition:background .4s,color .4s}
 .split .badge{position:absolute;left:50%;bottom:calc(7.5cqh + 6cqh);transform:translate(-50%,2cqh) scale(.6);opacity:0;padding:1cqh 2.4cqh;border-radius:999px;background:#fff;color:rgb(var(--ink));font-weight:800;font-size:5cqh;box-shadow:0 1cqh 4cqh rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
@@ -831,7 +831,35 @@ select.inp{padding-right:30px}
 .split .sx.hit .ph{box-shadow:0 0 0 .5cqh rgb(var(--a2)),0 2cqh 6cqh rgba(var(--a1),.55)}
 @container (max-aspect-ratio:4/3){.split .bar .sn{font-size:2.4cqh}.split .bar .v{font-size:2.6cqh}}
 @media (prefers-reduced-motion:reduce){.split .sx{opacity:1;transform:none;animation:none!important}.split .ph img{animation:none}}
+/* labels under the split-screen names */
+.split .stag{height:4.4cqh;margin:1.2cqh auto 0;width:100%;display:flex;justify-content:center}
+.split .stag:not(:empty){width:max-content;max-width:100%;padding:0 2.4cqh;line-height:4.4cqh;border-radius:999px;background:rgba(var(--bg1),.92);border:1px solid rgba(var(--a2),.7);color:#fff;font-size:clamp(1.3cqh,2.1cqh,2.1cqh);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 0 2cqh rgba(var(--a1),.45);animation:tagIn .5s ease both}
+@keyframes tagIn{from{opacity:0;transform:translateY(1cqh)}}
+.split .sx.lead .ph{box-shadow:0 0 0 .4cqh rgba(var(--a2),.9),0 2cqh 6cqh rgba(var(--a1),.5)}
+/* final duel */
+.split .sg.fin{grid-template-columns:1fr 7cqh 1fr;gap:0;width:min(94cqw,140cqh)}
+.split .sg.fin .stag:not(:empty){font-size:1.75cqh;letter-spacing:.05em;padding:0 1.8cqh}
+.split .sg.fin .sx:first-child{margin-right:1.2cqh}.split .sg.fin .sx:last-child{margin-left:1.2cqh}
+.split .duel{position:relative;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:.4cqh;height:calc(100% - 7cqh - 2.4cqh - 5.6cqh);align-self:start;opacity:0;animation:spIn .8s .3s cubic-bezier(.2,.9,.25,1) forwards}
+.split .duel .col{position:relative;height:100%}
+.split .duel .fill{position:absolute;left:0;right:0;bottom:0;height:4%;border-radius:.6cqh .6cqh 0 0;background:linear-gradient(0deg,rgba(var(--a1),.35),rgba(var(--a2),.95));box-shadow:0 0 2.5cqh rgba(var(--a2),.6)}
+.split .duel .col:last-child .fill{background:linear-gradient(0deg,rgba(255,255,255,.25),rgba(255,255,255,.9))}
+.split .duel .mk{position:absolute;left:50%;transform:translate(-50%,50%);display:flex;align-items:center;z-index:2}
+.split .duel .mk .fl{width:5.4cqh!important;height:5.4cqh!important;border-radius:50%!important;border:.45cqh solid #fff!important;box-shadow:0 .6cqh 2cqh rgba(0,0,0,.5)!important;flex:none}
+.split .duel .mk .fl i{background-image:url(flags/kruh.webp)!important}
+.split .duel .ms{position:absolute;top:50%;transform:translateY(-50%);padding:.4cqh 1.2cqh;border-radius:999px;background:rgba(var(--bg0),.9);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:2.2cqh;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.split .duel .col:first-child .ms{right:calc(100% + .8cqh)}.split .duel .col:last-child .ms{left:calc(100% + .8cqh)}
+.split .sx.won .bar .sn{background:linear-gradient(90deg,#ffd36b,#ffb340);color:#2b1a00}
+.split .sx.won .bar .v{background:#2b1a00;color:#ffd36b}
+.split .sx.won .ph{box-shadow:0 0 0 .5cqh #ffd36b,0 0 8cqh rgba(255,200,80,.6)}
+.split .cft{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.split .cft i{position:absolute;top:-4%;width:1.1cqh;height:1.8cqh;border-radius:.2cqh;opacity:0;animation:cft linear forwards}
+@keyframes cft{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:.9;transform:translate(var(--dx),110cqh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.split .cft{display:none}.split .duel{opacity:1;animation:none}}
 /* halfway results */
+.stage.mid6 .row.t6 .sc{background:linear-gradient(135deg,#ffd36b,#ffb340)!important;color:#2b1a00!important}
+.stage.mid6 .row:not(.t6){opacity:.5;transition:opacity .6s}
+.stage.mid6 .row.t6{filter:brightness(1.12)}
 .sp .rj.mid{gap:calc(var(--rh)*.12)!important}
 .sp .rj.mid>div{height:calc(var(--rh)*.82)!important;font-size:calc(var(--rh)*.4)!important}
 .sp .rj.mid>div em{font-size:calc(var(--rh)*.4)!important}
@@ -903,8 +931,8 @@ const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the
 const BGS=[['classic','Classic'],['aurora','Aurora'],['silk','Silk Lines'],['stars','Stars'],['grid','Grid']];
 const SCALE_DEF=[12,10,8,7,6,5,4,3,2,1];
 const BL={
- en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',fromC:c=>'from '+c,spGo:v=>v+' points go to',spJury:'Jury',spTotal:'Total',spLast:'Just revealed',spLead:'Leader',spSoon:'The voting starts soon',rjLab:'Results after the jury vote',midLab:'Halfway results',midN:(k,n)=>`Top 6 after ${k} of ${n} juries`,spLeft:'Points still to give',offRes:'Official results',hostL:'Host country',winL:'Winner',tvp:'televote points',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
- cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',spGo:v=>v+' bodů získává',spJury:'Porota',spTotal:'Celkem',spLast:'Právě odhaleno',spLead:'Vede',spSoon:'Hlasování brzy začne',rjLab:'Výsledky po hlasování poroty',midLab:'Průběžné výsledky',midN:(k,n)=>`Top 6 po ${k} z ${n} porot`,spLeft:'Body, které zbývá rozdat',offRes:'Oficiální výsledky',hostL:'Pořadatelská země',winL:'Vítěz',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',fromC:c=>'od: '+c,tvp:'od diváků',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
+ en:{voting:'VOTING',jury:'Jury vote',juryres:'Jury results',tele:'Televote',final:'Final result',now:'Now voting',next:'Up next',juryN:(i,n)=>`Jury ${i} of ${n}`,tvN:(k,n)=>`${k} of ${n} revealed`,from:(p,c)=>[`${p} points`,` from ${c}`],winner:'Winner',fromC:c=>'from '+c,spGo:v=>v+' points go to',spJury:'Jury',spTotal:'Total',spLast:'Just revealed',spLead:'Leader',spSoon:'The voting starts soon',rjLab:'Results after the jury vote',midLab:'Halfway results',ldTag:'Leader',curLead:'Current leader',needs:n=>`Needs ${n} points to win`,inLead:'In the lead',recv:n=>`Received ${n} points from the audience vote`,midN:(k,n)=>`Top 6 after ${k} of ${n} juries`,spLeft:'Points still to give',offRes:'Official results',hostL:'Host country',winL:'Winner',tvp:'televote points',pts:p=>p===1?'1 point':p+' points',det:(j,t)=>` · ${j} jury + ${t} televote`,wait:'Waiting for countries',waitT:'Add at least 2 countries in Setup to build the scoreboard.',waitC:'Waiting for the control centre…',waitCT:'Open the app in another window and run the show from there.'},
+ cs:{voting:'HLASUJE',jury:'Hlasování poroty',juryres:'Výsledky poroty',tele:'Televoting',final:'Konečné výsledky',now:'Právě hlasuje',next:'Na řadě',spGo:v=>v+' bodů získává',spJury:'Porota',spTotal:'Celkem',spLast:'Právě odhaleno',spLead:'Vede',spSoon:'Hlasování brzy začne',rjLab:'Výsledky po hlasování poroty',midLab:'Průběžné výsledky',ldTag:'Lídr',curLead:'Aktuální lídr',needs:n=>`Potřebuje ${n} bodů k vítězství`,inLead:'Vede',recv:n=>`Získává ${n} bodů od diváků`,midN:(k,n)=>`Top 6 po ${k} z ${n} porot`,spLeft:'Body, které zbývá rozdat',offRes:'Oficiální výsledky',hostL:'Pořadatelská země',winL:'Vítěz',juryN:(i,n)=>`Porota ${i} z ${n}`,tvN:(k,n)=>`Odhaleno ${k} z ${n}`,from:(p,c)=>[czb(p),` od: ${c}`],winner:'Vítěz',fromC:c=>'od: '+c,tvp:'od diváků',pts:p=>czb(p),det:(j,t)=>` · porota ${j} + diváci ${t}`,wait:'Čekáme na země',waitT:'V Přípravě přidej alespoň 2 země.',waitC:'Čekám na ovládací centrum…',waitCT:'Otevři aplikaci v jiném okně a show řiď odtamtud.'}};
 function czb(p){return p===1?'1 bod':(p>=2&&p<=4)?p+' body':p+' bodů'}
 
 const KEY='votenight.v1',SAVED='votenight.saved';
@@ -948,7 +976,8 @@ const nameOf=(c,lang)=>{if(S.customs[c])return S.customs[c].name;const r=BY[c];r
 const pe=p=>p===1?'1 point':p+' points';
 const flag=(c,force)=>{const i=FIDX[c];if(i!=null){const x=(i%FC)/(FC-1)*100,y=Math.floor(i/FC)/(FR-1)*100;return `<span class="fl"><i style="background-position:${x.toFixed(3)}% ${y.toFixed(3)}%"></i></span>`}if(!force&&S&&S.cfg&&!S.cfg.customFlags)return '';const n=nameOf(c,'en').replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase();return `<span class="fl"><span class="lb">${esc(n)}</span></span>`};
 const PHOTOS=/*PHOTOS*/{};
-const photoFor=(c,seed)=>{const a=PHOTOS[c];if(!a||!a.length)return null;let h=seed|0;for(const ch of c)h=(h*31+ch.charCodeAt(0))|0;return a[Math.abs(h)%a.length]};
+const cityFor=(c,seed)=>{const a=PHOTOS[c]||[];return a.find(e=>e.c)||photoFor(c,seed)};
+const photoFor=(c,seed)=>{const a=(PHOTOS[c]||[]).filter(e=>!e.c);if(!a.length)return null;let h=seed|0;for(const ch of c)h=(h*31+ch.charCodeAt(0))|0;return a[Math.abs(h)%a.length]};
 const voterVals=v=>{const r=S.parts.filter(p=>p!==v).length;return S.scale.slice().sort((a,b)=>b-a).slice(0,Math.min(S.scale.length,r))};
 const giveOrder=v=>{const a=voterVals(v);return S.cfg.juryOrder==='up'?a.slice().reverse():a};
 const bigCount=()=>S.cfg.low==='all'?99:S.cfg.low==='last3'?3:1;
@@ -1071,21 +1100,42 @@ function makeBoard(host){
   if(k!==introKey){introKey=k;introIc.innerHTML=`<div class="lg">${logoUrl?`<img src="${logoUrl}" alt="">`:'<div class="emb"><span>12</span></div>'}</div><div class="t1"><span>${esc(s.name||'Grand Final')}</span></div>${edTxt?`<div class="t2"><i></i><span>${esc(edTxt)}</span><i></i></div>`:''}${s.tagline?`<div class="t3">${esc(s.tagline)}</div>`:''}`;if(on){introEl.classList.remove('on');void introEl.offsetWidth}}
   introEl.classList.toggle('on',on&&c.layout!=='side')}
  function midRows(top,sc,nm){return top.map((p,i)=>`<div class="t6"><b>${i+1}</b>${flag(p,true)}<span class="n"><span class="fit">${nm(p)}</span></span><em>${sc[p]}</em></div>`).join('')}
- function renderMid(s,c,L,lang,sc,sorted,side){const T=k=>L[k]||BL.en[k],nm=x=>esc(nameOf(x,lang));const on=!!s.mid&&s.phase==='jury'&&!side&&!s.intro;
+ function renderMid(s,c,L,lang,sc,sorted,side){const T=k=>L[k]||BL.en[k],nm=x=>esc(nameOf(x,lang));const on=false;
   if(on){const top=sorted.slice(0,6),k=[top.map(p=>p+sc[p]).join(','),s.cur,lang,s.name].join('|');
    if(k!==midKey){const was=midKey;midKey=k;midEl.querySelector('.mc').innerHTML=`<div class="lab">${esc(T('midLab'))}</div><div class="rtitle">${esc(s.name||'Grand Final')}</div><div class="cap">${esc((L.midN||BL.en.midN)(Math.min(s.cur+1,s.order.length),s.order.length))}</div><div class="sl one rank rj mid">${midRows(top,sc,nm)}</div>`;if(!was){midEl.classList.remove('on');void midEl.offsetWidth}}}
   else midKey='';midEl.classList.toggle('on',on)}
- function renderSplit(s,c,lang,sc){const on=!!s.split&&!s.intro;
+ function renderSplit(s,c,lang,sc){const on=!!s.split&&!s.intro;const L=BL[lang]||BL.en,T=k=>L[k]||BL.en[k];
   if(!on){splKey='';splEl.classList.remove('on');if(splWas){splWas=false;freezeUntil=performance.now()+700;setTimeout(()=>ST&&render(ST),720)}return}
-  splWas=true;const codes=s.split.codes.filter(p=>s.parts.includes(p));const full={};codes.forEach(p=>full[p]=sc[p]+((tele&&tele.code===p&&tele.stage!=='count')?(+s.tele[p]||0):0));
-  const k=codes.join(',')+'|'+lang+'|'+c.photos;const grid=splEl.querySelector('.sg');
-  if(k!==splKey){splKey=k;grid.style.setProperty('--n',codes.length);const cred=[];
-   grid.innerHTML=codes.map(p=>{const ph=phImg(p,c,s);if(ph)cred.push(`${ph.t} · ${ph.a} · ${ph.l}`);return `<div class="sx" data-c="${p}"><div class="ph">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:`<div class="pf">${flag(p,true)}</div>`}</div><div class="badge"></div><div class="bar">${flag(p,true)}<span class="sn">${esc(nameOf(p,lang))}</span><b class="v">${full[p]}</b></div></div>`}).join('');
-   grid.querySelectorAll('.sx').forEach(x=>x._v=full[x.dataset.c]);splEl._cred=cred.length?'Photos: '+cred.join('   ·   '):'';
-   splEl.classList.remove('on');void splEl.offsetWidth}
+  splWas=true;const codes=s.split.codes.filter(p=>s.parts.includes(p));const fin=!!s.split.fin&&codes.length===2;
+  const fullOf=p=>sc[p]+((tele&&tele.code===p&&tele.stage!=='count')?(+s.tele[p]||0):0);const full={};codes.forEach(p=>full[p]=fullOf(p));
+  const k=codes.join(',')+'|'+lang+'|'+c.photos+'|'+fin;const grid=splEl.querySelector('.sg');
+  const panel=p=>{const ph=c.photos!==false?cityFor(p,s.pseed):null;return [ph,`<div class="sx" data-c="${p}"><div class="ph">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:`<div class="pf">${flag(p,true)}</div>`}</div><div class="badge"></div><div class="bar">${flag(p,true)}<span class="sn">${esc(nameOf(p,lang))}</span><b class="v">${full[p]}</b></div><div class="stag"></div></div>`]};
+  if(k!==splKey){splKey=k;grid.style.setProperty('--n',codes.length);grid.classList.toggle('fin',fin);const cred=[];const ps=codes.map(p=>{const r=panel(p);if(r[0])cred.push(`${r[0].t} · ${r[0].a} · ${r[0].l}`);return r[1]});
+   grid.innerHTML=fin?ps[0]+`<div class="duel">${codes.map(p=>`<div class="col" data-c="${p}"><div class="fill"></div><div class="mk">${flag(p,true)}<span class="ms">${full[p]}</span></div></div>`).join('')}</div>`+ps[1]:ps.join('');
+   grid.querySelectorAll('.sx').forEach(x=>x._v=full[x.dataset.c]);splEl._cred=cred.length?'Photos: '+cred.join('   ·   '):'';splEl._duel=null;
+   splEl.classList.remove('on');void splEl.offsetWidth;if(fin)duelDraw(full,s)}
   pcredEl.textContent=splEl._cred||'';splEl.classList.add('on');
+  if(fin){const last=s.split.last,lead=s.split.lead,x=grid.querySelector(`.sx[data-c="${last}"]`);
+   if(x&&x._v!==full[last]&&!splEl._duel){const from=x._v,to=full[last];x._v=to;duelRun(s,from,to,last,lead,T)}
+   else if(!splEl._duel)duelTags(s,full,T);return}
+  const all={};s.parts.forEach(p=>all[p]=fullOf(p));const top=s.parts.slice().sort((a,b)=>all[b]-all[a])[0];
+  grid.querySelectorAll('.sx').forEach(x=>{const tg=x.querySelector('.stag');const isTop=x.dataset.c===top;if(tg.textContent!==(isTop?T('ldTag'):'')){tg.textContent=isTop?T('ldTag'):''}x.classList.toggle('lead',isTop)});
   grid.querySelectorAll('.sx').forEach(x=>{const p=x.dataset.c,to=full[p];if(x._v===to)return;const from=x._v;x._v=to;const bd=x.querySelector('.badge');bd.textContent='+'+(to-from);x.classList.remove('hit');void x.offsetWidth;x.classList.add('hit');
    setTimeout(()=>countUp(x.querySelector('.v'),from,to,Math.min(1600,500+(to-from)*6),''),900)})}
+ /* the last televote country: two columns race between the photos */
+ function duelDraw(v,s){const cols=splEl.querySelectorAll('.duel .col');const mx=Math.max(1,...Object.values(v))*1.12;cols.forEach(col=>{const p=col.dataset.c,h=Math.max(4,v[p]/mx*100);col.querySelector('.fill').style.height=h+'%';col.querySelector('.mk').style.bottom=h+'%';col.querySelector('.ms').textContent=v[p]})}
+ function duelTags(s,full,T){const last=s.split.last,lead=s.split.lead;splEl.querySelectorAll('.sx').forEach(x=>{const p=x.dataset.c,tg=x.querySelector('.stag');let t='';
+   if(!s.split.done){if(p===lead)t=T('curLead');else{const need=full[lead]-full[last]+1;t=need>0?(L2(T,'needs'))(need):T('inLead')}}
+   else{const won=full[last]>full[lead]?last:lead;if(p===last)t=(L2(T,'recv'))(+s.tele[last]||0);else if(p===won)t=T('winner')}
+   if(tg.textContent!==t)tg.textContent=t;x.classList.toggle('lead',!s.split.done&&p===lead)})}
+ const L2=(T,k)=>{const f=T(k);return typeof f==='function'?f:(n=>String(n))};
+ function duelRun(s,from,to,last,lead,T){const t0=performance.now(),dur=4200,lv=+(splEl.querySelector(`.sx[data-c="${lead}"]`)||{})._v||0;splEl._duel=1;
+  const x=splEl.querySelector(`.sx[data-c="${last}"]`),vEl=x&&x.querySelector('.v');splEl.querySelectorAll('.stag').forEach(t=>t.textContent='');splEl.querySelectorAll('.sx').forEach(e=>e.classList.remove('lead'));
+  const st=n=>{const p=Math.min(1,(n-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,v=Math.round(from+(to-from)*e);if(vEl)vEl.textContent=v;duelDraw({[last]:v,[lead]:lv},s);
+   if(v>lv)splEl.querySelector('.grid,.sg').classList.add('over');
+   if(p<1&&splEl.classList.contains('on'))requestAnimationFrame(st);else{splEl._duel=2;const won=to>lv?last:lead;const w=splEl.querySelector(`.sx[data-c="${won}"]`);if(w){w.classList.add('won');confetti(w)}duelTags(ST||s,{[last]:to,[lead]:lv},T)}};
+  requestAnimationFrame(st)}
+ function confetti(el){const box=document.createElement('div');box.className='cft';const cols=['#ffd36b','#ffffff','#ff8fb1','#8fd3ff','#b69bff'];for(let i=0;i<60;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.9).toFixed(2)+'s';d.style.animationDuration=(2.2+Math.random()*1.6).toFixed(2)+'s';d.style.setProperty('--r',(Math.random()*720-360|0)+'deg');d.style.setProperty('--dx',(Math.random()*60-30|0)+'px');box.appendChild(d)}el.querySelector('.ph').appendChild(box)}
  const side0=c=>c.layout==='side';
  const edText=s=>{const ed=(s.edition||'').trim();return ed?(/^\d+$/.test(ed)?'Edition '+ed:ed):''};
  function phImg(code,c,s){const ph=code&&c.photos!==false?photoFor(code,s.pseed):null;return ph}
@@ -1164,8 +1214,8 @@ function makeBoard(host){
   if(s.phase==='tele'||s.phase==='final')for(const p of s.revealed){if(tele&&tele.code===p&&tele.stage!=='count')continue;sc[p]+=(+s.tele[p]||0)}
   const sorted=s.parts.slice().sort((a,b)=>sc[b]-sc[a]||s.parts.indexOf(a)-s.parts.indexOf(b));
   const topV=cv?(s.scale.slice().sort((a,b)=>b-a).slice(0,s.parts.filter(p=>p!==cv).length)[0]):null;
-  const recv={};if(cv){const gv=s.jury[cv]||{};for(const x of (s.shown[cv]||[]))if(gv[x])recv[gv[x]]=x}
-  const juryDone=s.phase==='juryres'||(s.phase==='jury'&&s.order.length>0&&s.cur>=s.order.length);const showPl=c.place==='always'||(c.place!=='never'&&(juryDone||(s.phase==='final'&&!tele)));
+  const midOn=!!s.mid&&s.phase==='jury'&&!s.intro;if(midOn&&!stage.classList.contains('mid6')){hold=null;setTimeout(()=>{freezeUntil=0;ST&&render(ST)},900)}stage.classList.toggle('mid6',midOn);const recv={};if(cv&&!midOn){const gv=s.jury[cv]||{};for(const x of (s.shown[cv]||[]))if(gv[x])recv[gv[x]]=x}
+  const juryDone=s.phase==='juryres'||(s.phase==='jury'&&s.order.length>0&&s.cur>=s.order.length);const showPl=c.place==='always'||(c.place!=='never'&&(juryDone||(s.mid&&s.phase==='jury')||(s.phase==='final'&&!tele)));
   const winnerOn=s.phase==='final'&&!tele;
   rowsEl.classList.toggle('slow',s.phase==='tele'||s.phase==='final');
   for(const k in els)if(!s.parts.includes(k)){els[k].remove();delete els[k]}
@@ -1176,32 +1226,33 @@ function makeBoard(host){
    const col=Math.floor(i/per),r=i%per;const x=(awP==='left'?1.45*rh:0)+col*(colW+gap),y=(hd+hg+rOff)*rh+r*(1+g)*rh;if(!el._new&&!quiet&&el._ty!=null&&(Math.abs(el._tx-x)>1||Math.abs(el._ty-y)>1)){const up=(x<el._tx-1)||(Math.abs(el._tx-x)<=1&&y<el._ty);el.classList.toggle('mvup',up);el.classList.toggle('mvdn',!up);clearTimeout(el._mvT);el._mvT=setTimeout(()=>el.classList.remove('mvup','mvdn'),1500)}el._tx=x;el._ty=y;
    el.style.width=colW+'px';el.style.transform=`translate(${x}px,${y}px)`;
    const got=recv[p];const isTop=got!=null&&got===topV;
-   el.classList.toggle('vt',!!c.voteTag&&p===cv);
+   el.classList.toggle('vt',!!c.voteTag&&p===cv&&!midOn);
    el.classList.toggle('got',got!=null&&!isTop);el.classList.toggle('tw',isTop);
    const tv=tele&&tele.code===p;el.classList.toggle('rv',!!tv&&tele.stage!=='count');
    const dn=(s.phase==='tele'||s.phase==='final')&&s.revealed.includes(p)&&!tv;el.classList.toggle('dn',dn);
-   el.classList.toggle('wn',winnerOn&&i===0);el.classList.toggle('t6',juryDone&&i<6&&sc[p]>0);
+   el.classList.toggle('wn',winnerOn&&i===0);el.classList.toggle('t6',(juryDone?i<6:midOn&&sorted.indexOf(p)<6)&&sc[p]>0);
    el.classList.toggle('ld',!!c.lead&&i===0&&sc[p]>0&&!winnerOn&&s.phase!=='tele');
    const pp=el._pp;if(tv){pp.textContent='+'+tele.pts;pp.className='pp tv '+(tele.stage==='badge'?'on':'mg')}else if(got!=null){pp.textContent=got;pp.className='pp on'}else pp.className='pp';
    const dur=(quiet||el._new)?0:(tv&&tele.stage==='count')?1300:500;tween(el,sc[p],dur);el._new=false});
   /* header */
   /* top-left: the card of the highest points of this jury, or of the televote country just revealed */
   let card=null;
-  if(c.douzePos==='top'&&!side){
+  if(c.douzePos==='top'&&!side&&!midOn){
    if(cv&&topV!=null&&(s.shown[cv]||[]).includes(topV)){const rec=(s.jury[cv]||{})[topV];if(rec)card={code:rec,pill:L.pts(topV),txt:L.fromC(nameOf(cv,lang))}}
    else if(s.phase==='tele'){const who=tele?tele.code:s.revealed[s.revealed.length-1];if(who)card={code:who,pill:'+'+(+s.tele[who]||0),txt:L.tvp}}}
   if(card){const k=card.code+'|'+card.pill+'|'+card.txt+'|'+lang;if(k!==hcKey){const fresh=hcKey.split('|')[0]!==card.code;hcKey=k;hcEl.innerHTML=flag(card.code,true)+`<div><div class="l1"><span class="fit">${esc(nameOf(card.code,lang))}</span></div><div class="l2"><b>${esc(card.pill)}</b>${esc(card.txt)}</div></div>`;if(fresh){hcEl.classList.remove('on');void hcEl.offsetWidth}}hcEl.classList.add('on');hcEl.hidden=false}
   else{hcKey='';hcEl.classList.remove('on');hcEl.hidden=true}
   cnEl.textContent=s.name;cnEl.hidden=!!card||!c.showName;stEl.hidden=!!card||!c.showSign;
   stEl.textContent=s.phase==='jury'?L.jury:s.phase==='juryres'?L.juryres:s.phase==='tele'?L.tele:L.final;
-  if(cv){const i=s.cur,nn=s.order.length;const dots=c.nowBar==='bar'||nn>60?`<div class="bar"><i style="width:${(i/nn*100).toFixed(1)}%"></i></div>`:`<div class="dots">${s.order.map((v,j)=>`<i class="${j<i?'y':j===i?'c':''}"></i>`).join('')}</div>`;
+  if(midOn){const k=Math.min(s.cur+1,s.order.length),nn=s.order.length;nowEl.innerHTML=`<div class="nt"><div class="nl">${esc(L.midLab||BL.en.midLab)}</div><div class="nn"><span class="fit">Top 6</span></div></div><div class="nc"><div class="ct">${esc(L.juryN(k,nn))}</div><div class="bar"><i style="width:${(k/nn*100).toFixed(1)}%"></i></div></div>`;nowEl.classList.remove('off')}
+  else if(cv){const i=s.cur,nn=s.order.length;const dots=c.nowBar==='bar'||nn>60?`<div class="bar"><i style="width:${(i/nn*100).toFixed(1)}%"></i></div>`:`<div class="dots">${s.order.map((v,j)=>`<i class="${j<i?'y':j===i?'c':''}"></i>`).join('')}</div>`;
    nowEl.innerHTML=flag(cv,true)+`<div class="nt"><div class="nl">${esc(L.now)}</div><div class="nn"><span class="fit">${esc(nameOf(cv,lang))}</span></div></div><div class="nc"><div class="ct">${esc(L.juryN(i+1,nn))}</div>${dots}</div>`;nowEl.classList.remove('off')}
   else if(s.phase==='tele'){const k=s.revealed.length,nn=s.parts.length;const who=tele?tele.code:revealOrder().find(p=>!s.revealed.includes(p));
    nowEl.innerHTML=(who?flag(who,true):'')+`<div class="nt"><div class="nl">${esc(tele?L.tele:L.next)}</div><div class="nn"><span class="fit">${esc(who?nameOf(who,lang):'')}</span></div></div><div class="nc"><div class="ct">${esc(L.tvN(k,nn))}</div><div class="bar"><i style="width:${(k/nn*100).toFixed(1)}%"></i></div></div>`;nowEl.classList.remove('off')}
   else nowEl.classList.add('off');
   /* points still to award */
   awEl.className='aw '+awP;if(awSide){awEl.style.top=(hd+hg)*rh+'px';awEl.style.left=(awP==='left'?0:BW-1.1*rh)+'px';awEl.style.width=1.1*rh+'px'}else{awEl.style.top=(hd+hg+per*(1+g)-g+.34)*rh+'px';awEl.style.left='0px';awEl.style.width=BW+'px'}
-  if(awP!=='off'&&cv){const vals=voterVals(cv);const sh=s.shown[cv]||[];const left=vals.filter(x=>!sh.includes(x)).sort((a,b)=>awSide?b-a:a-b);const key=cv+':'+left.join(',');if(awEl._k!==key){awEl._k=key;awEl.innerHTML=left.map(x=>`<i class="${x===vals[0]?'tp':''}">${x}</i>`).join('')}awEl.style.opacity=1}
+  if(awP!=='off'&&cv&&!midOn){const vals=voterVals(cv);const sh=s.shown[cv]||[];const left=vals.filter(x=>!sh.includes(x)).sort((a,b)=>awSide?b-a:a-b);const key=cv+':'+left.join(',');if(awEl._k!==key){awEl._k=key;awEl.innerHTML=left.map(x=>`<i class="${x===vals[0]?'tp':''}">${x}</i>`).join('')}awEl.style.opacity=1}
   else{awEl.style.opacity=0;awEl._k=''}
   if(side)sidePanel(s,c,L,lang,cv,sc,sorted);else pcredEl.textContent='';
   renderIntro(s,c);renderMid(s,c,L,lang,sc,sorted,side);renderSplit(s,c,lang,sc);
@@ -1287,15 +1338,15 @@ function teleStart(force){const issues=teleIssues();if(issues.length&&!force){as
 function totalsNow(){const t=juryTotals(false);const o={};S.parts.forEach(p=>o[p]=(t[p]||0)+(S.revealed.includes(p)?(+S.tele[p]||0):0));return o}
 function teleNext(){
  if(S.split){
-  if(S.split.done){const fin=S.phase==='final';commit(()=>{S.split=null;fx({type:'next'})});if(fin){autoStop();setTimeout(()=>sfx('win'),1600)}return 'close'}
+  if(S.split.done){const fin=S.phase==='final',duel=!!S.split.fin;commit(()=>{S.split=null;fx({type:'next'})});if(fin){autoStop();if(!duel)setTimeout(()=>sfx('win'),1600)}return 'close'}
   const nx=revealOrder().find(p=>!S.revealed.includes(p));if(!nx)return;const pts=+S.tele[nx]||0;
-  commit(()=>{S.revealed.push(nx);S.split.done=true;S.split.hit=nx;fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
-  sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele');return 'reveal'}
+  const fin=!!S.split.fin;commit(()=>{S.revealed.push(nx);S.split.done=true;S.split.hit=nx;fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
+  if(fin){sfx('tele');setTimeout(()=>sfx('win'),4300)}else sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele');return 'reveal'}
  if(S.phase!=='tele')return;const left=revealOrder().filter(p=>!S.revealed.includes(p));if(!left.length)return;
  const N=+S.cfg.splitN||0;
  if(N&&S.parts.length>=2){const tot=totalsNow();
-  if(!S.sp1&&left.length===Math.min(N,S.parts.length)&&left.length>1){const codes=left.slice().sort((a,b)=>tot[b]-tot[a]);commit(()=>{S.sp1=true;S.split={codes,done:false};fx({type:'split'})});sfx('low',3);return 'open'}
-  if(!S.sp2&&left.length===1){const last=left[0];const lead=S.parts.filter(p=>p!==last).sort((a,b)=>tot[b]-tot[a])[0];commit(()=>{S.sp2=true;S.sp1=true;S.split={codes:[lead,last],done:false,fin:true};fx({type:'split'})});sfx('low',3);return 'open'}}
+  if(!S.sp1&&left.length===Math.min(N,S.parts.length)&&left.length>1){const codes=left.slice().sort((a,b)=>tot[a]-tot[b]);commit(()=>{S.sp1=true;S.split={codes,done:false};fx({type:'split'})});sfx('low',3);return 'open'}
+  if(!S.sp2&&left.length===1){const last=left[0];const lead=S.parts.filter(p=>p!==last).sort((a,b)=>tot[b]-tot[a])[0];commit(()=>{S.sp2=true;S.sp1=true;S.split={codes:tot[last]<=tot[lead]?[last,lead]:[lead,last],done:false,fin:true,last,lead};fx({type:'split'})});sfx('low',3);return 'open'}}
  const nx=left[0];const pts=+S.tele[nx]||0;
  commit(()=>{S.revealed.push(nx);fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
  sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele');if(S.phase==='final'){autoStop();setTimeout(()=>sfx('win'),3000)}return 'reveal'}
@@ -1326,7 +1377,7 @@ function simStep(){if(!sim)return;const a=sim.plan[sim.i++];if(!a){simStop(true)
  else if(a.t==='tele')commit(()=>{S.phase='tele';S.revealed=[];S.split=null;S.sp1=false;S.sp2=false;fx({type:'next'})},false);
  else if(a.t==='reveal'){const k=teleNext();if(S.phase==='final'&&!S.split){setTimeout(()=>simStop(true),400);return}
   const left=S.parts.filter(p=>!S.revealed.includes(p)).length,slow=left<=8;sim.i--;
-  simSched(k==='open'?4500:S.split&&S.split.done?6500:Math.max(3200,(slow?(S.cfg.tvEnd||25):(S.cfg.tvSec||5))*1000));return}
+  simSched(k==='open'?(S.split&&S.split.fin?9000:4500):S.split&&S.split.done?(S.split.fin?9500:6500):Math.max(3200,(slow?(S.cfg.tvEnd||25):(S.cfg.tvSec||5))*1000));return}
  if(sim.i>=sim.plan.length){setTimeout(()=>simStop(true),400);return}
  simSched(a.pre12?Math.max(2400,(S.cfg.pause12||4)*1000):a.d)}
 function simStop(done){if(!sim)return;clearTimeout(sim.timer);sim=null;renderPanel();if(done)toast('The show has finished.')}
@@ -1591,6 +1642,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.0.22','1 Dec 2026',['Halfway results now stay on the normal scoreboard, with the top 6 highlighted in gold','Split screen: city photos, flags shown whole, lowest score on the left and highest on the right','The last televote country: a points race between the two photos – “Needs X points to win”, the bar climbs and the winner turns gold with confetti']],
 ['1.0.21','1 Dec 2026',['A country moving up the scoreboard now travels above the others instead of sliding underneath','Computer show: the last 8 televote countries are revealed more slowly (25 s each by default, adjustable)','Softer, warmer sound effects – no more piercing high tones','Televote finale: split screen with photos for the last 3 (or 2) countries, then the leader against the last country – back to the main scoreboard after each reveal (Settings → Voting)']],
 ['1.0.20','1 Dec 2026',['Computer show: longer pause before the 12 points, adjustable (2–12 s, default 4 s)','Every design: a country changes colour only when its points arrive','Halfway results: a pause in the middle of the jury vote with the current top 6 (can be turned off in Settings → Voting)','Settings no longer jump back to the top when you change something']],
 ['1.0.19','1 Dec 2026',['Points land first, then the score goes up, and only then the countries change places – the same again for the 12 points','Televote points count up from +0 right on the country (on the flag in Starlight), then the country moves','Bubble: a country that gets points changes colour','Block design refreshed','Banner design removed']],
