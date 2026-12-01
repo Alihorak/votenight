@@ -105,10 +105,10 @@
 },
 {
 "f": "AD_2.webp",
-"t": "Casa de la Vall",
-"a": "Frederic Bordas Altarriba",
-"l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Casa_de_la_Vall_d%27Andorra_la_vella_(AFCEC_BORDAS_X_595).jpeg"
+"t": "Sant Joan de Caselles",
+"a": "fer55.",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Joan_de_Caselles_-_10.jpg"
 }
 ],
 "AO": [
@@ -1051,13 +1051,6 @@
 ],
 "DJ": [
 {
-"f": "DJ_1.webp",
-"t": "Djibouti City",
-"a": "Middayexpress (derivative work)",
-"l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Djibcapital.jpg"
-},
-{
 "f": "DJ_2.webp",
 "t": "Ardoukoba",
 "a": "Rolfcosar",
@@ -1155,10 +1148,10 @@
 },
 {
 "f": "SV_2.webp",
-"t": "Joya de Cerén",
-"a": "Mariordo (Mario Roberto Duran Ortiz)",
+"t": "San Salvador",
+"a": "Frankjh",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG"
+"u": "https://commons.wikimedia.org/wiki/File:Monumento_al_Salvador_del_Mundo_1.jpg"
 }
 ],
 "XEN": [
@@ -2265,13 +2258,6 @@
 "a": "Cliff Hansen",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Eneko_Islet_02.JPG"
-},
-{
-"f": "MH_2.webp",
-"t": "Arno Atoll",
-"a": "NASA/GSFC/MITI/ERSDAC/JAROS, and U.S./Japan ASTER Science Team",
-"l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:ArnoAtoll_ASTER_2002jul25.jpg"
 }
 ],
 "MQ": [
@@ -3718,15 +3704,7 @@
 "u": "https://commons.wikimedia.org/wiki/File:C%E2%80%99est_Lom%C3%A9.jpg"
 }
 ],
-"TK": [
-{
-"f": "TK_1.webp",
-"t": "Nukunonu",
-"a": "NASA Johnson Space Center",
-"l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Nukunonu.jpg"
-}
-],
+"TK": [],
 "TO": [
 {
 "f": "TO_1.webp",
