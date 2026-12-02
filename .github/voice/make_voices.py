@@ -59,12 +59,14 @@ HOST = ["Let's go to {place}! Here is {name} with the points from {jury}.",
         "And now, the points from {jury}. Over to you, {name}, in {place}!",
         "It's time for {country}! Hello, {name}!",
         "Let's hear from {country}. {name}, the stage is yours!"]
-SPK = ["Good evening Europe, and greetings from {place}! What a wonderful show tonight. Here are the results of {jury}.",
-       "Hello from {place}! Congratulations on an amazing evening. Here come our points.",
-       "Good evening! {country} is so proud to be part of this night. Here are our points.",
-       "Hello Europe! Greetings from beautiful {place}. These are the points of {jury}.",
-       "Hi everyone, and thank you for a fantastic show! Here are the results from {country}.",
-       "Good evening from {place}! It has been a night to remember. Here are our votes."]
+SPK = ["Hello Europe, and good evening from {place}! Here are the results of {jury}.",
+       "Good evening Europe! Greetings from {place}. What a wonderful show tonight! Here are our points.",
+       "Hello from {place}! Congratulations on an amazing night. Here come the points from {country}.",
+       "Hi Europe! {country} is so proud to be part of tonight. Here are our votes.",
+       "Good evening, and greetings from beautiful {place}! These are the points of {jury}.",
+       "Hello everyone, and thank you for a fantastic show! Here are the results from {country}.",
+       "Hello Europe! It has been a night to remember here in {place}. Here are our points.",
+       "Good evening from {place}! Here are the votes of {jury}."]
 
 def h(s): return int(hashlib.md5(s.encode('utf8')).hexdigest(), 16)
 def get(url, path=None, tries=4):
@@ -87,7 +89,9 @@ for k, v in VJ.items():
 print('voices available:', len(AVAIL), 'of', len(G))
 def voices(locs, g): return [AVAIL[b] for b in sorted(AVAIL) if G[b] == g and any(b.startswith(l + '-') for l in locs)]
 EN = {g: voices(['en_GB', 'en_US'], g) for g in 'fm'}
-SPKV = {g: (EN[g][:2] if len(EN[g]) >= 2 else EN[g]) for g in 'fm'}    # spokesperson English voices (2 per gender)
+PICK = {'f': ['en_GB-alba', 'en_GB-cori', 'en_GB-jenny_dioco', 'en_GB-southern_english_female', 'en_US-amy', 'en_US-kristin', 'en_US-lessac', 'en_US-hfc_female'],
+        'm': ['en_GB-alan', 'en_GB-northern_english_male', 'en_US-ryan', 'en_US-joe', 'en_US-john', 'en_US-norman', 'en_US-hfc_male', 'en_US-bryce']}
+SPKV = {g: [AVAIL[b] for b in PICK[g] if b in AVAIL] or EN[g][:2] for g in 'fm'}    # spokesperson voices (8 per gender)
 HOSTV = [v for v in (AVAIL.get('en_GB-cori'), AVAIL.get('en_GB-alan')) if v] or EN['f'][:1]
 print('host', HOSTV, 'spokes', SPKV)
 
@@ -129,32 +133,15 @@ for code, d in people.items():
     jury = ('the %s jury' % DEM[code]) if code in DEM else ('the jury of %s' % country)
     plist = []
     for i, (name, g) in enumerate(d['p']):
-        f = dict(place=place, country=country, name=name, jury=jury)
-        host = HOSTV[h(code + str(i)) % len(HOSTV)]
-        hv = HOST[h(name + 'h') % len(HOST)]; sv = SPK[h(name + 's') % len(SPK)]
-        en = SPKV[g][h(name) % len(SPKV[g])]
-        locs = LOC.get(lang, [])
-        if code == 'BR': locs = ['pt_BR'] + locs
-        if code in LATAM: locs = ['es_MX'] + locs
-        if code in ('BE',) and lang == 'nl': locs = ['nl_BE'] + locs
-        nat = voices(locs, g) if lang in TWELVE else []
-        nk = nat[h(name) % len(nat)] if nat else en
-        nl = lang if nat else 'en'
-        jobs.setdefault(host, []).append((hv.format(**f), 'h_%s_%d' % (code, i)))
-        jobs.setdefault(en, []).append((sv.format(**f), 's_%s_%d' % (code, i)))
-        jobs.setdefault(nk, []).append((TWELVE[nl], 't_' + vid(nk)))
-        plist.append({'n': name, 'g': g, 'h': 'h_%s_%d' % (code, i), 's': 's_%s_%d' % (code, i), 't': 't_' + vid(nk), 'nv': vid(nk), 'ne': vid(en), 'nl': nl})
-        # country names spoken by this voice: native voices know the Eurovision countries, English voices know all of them
-        targets = list(NAME) if nl == 'en' else EV
-        man['n'].setdefault(vid(nk), {})
-        for rc in targets:
-            nm = NAME[rc] if nl == 'en' else native_name(lang, rc)
-            jobs.setdefault(nk, []).append((nm + '!', 'n_%s_%s' % (vid(nk), rc)))
-            man['n'][vid(nk)][rc] = 1
-        if nk != en:
-            man['n'].setdefault(vid(en), {})
-            for rc in NAME:
-                jobs.setdefault(en, []).append((NAME[rc] + '!', 'n_%s_%s' % (vid(en), rc))); man['n'][vid(en)][rc] = 1
+        f = dict(place=place, country=country, jury=jury)
+        sv = SPK[h(name + 'g') % len(SPK)]
+        en = SPKV[g][h(name) % len(SPKV[g])]; ev = vid(en)
+        jobs.setdefault(en, []).append((sv.format(**f), 'g_%s_%d' % (code, i)))
+        jobs.setdefault(en, []).append((TWELVE['en'], 't_' + ev))
+        plist.append({'n': name, 'g': g, 's': 'g_%s_%d' % (code, i), 't': 't_' + ev, 'ne': ev})
+        man['n'].setdefault(ev, {})
+        for rc in NAME:
+            jobs.setdefault(en, []).append((NAME[rc] + '!', 'n_%s_%s' % (ev, rc))); man['n'][ev][rc] = 1
     man['p'][code] = plist
 total = sum(len(set(v)) for v in jobs.values()); done = 0; t0 = time.time()
 for key, items in jobs.items():
@@ -170,6 +157,11 @@ if ONLY and os.path.exists(old):
     for k, v in man['n'].items(): o['n'][k] = sorted(set(o['n'].get(k, [])) | set(v))
     man = o
 json.dump(man, open(old, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+if not ONLY and not DRY:
+    keep = {x for v in jobs.values() for _, x in v}
+    gone = [f for f in os.listdir(OUT) if f.endswith('.ogg') and f[:-4] not in keep]
+    for f in gone: os.remove(os.path.join(OUT, f))
+    print('removed', len(gone), 'unused clips')
 json.dump({k: v for k, v in ID.items()}, open(os.path.join(OUT, 'voices-used.json'), 'w'), indent=0)
 size = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
 print('done: %d clips, %.1f MB, %.0f s' % (done, size / 1e6, time.time() - t0))
