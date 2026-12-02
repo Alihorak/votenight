@@ -239,7 +239,8 @@ textarea.inp{min-height:160px;font:12.5px/1.4 ui-monospace,Consolas,monospace;re
 [data-skin=pill] .row,[data-skin=bubble] .row{background:none;box-shadow:none!important;isolation:isolate;overflow:visible;--off:calc(var(--rh)*1.7);--ring:0 0 0 0 transparent}
 [data-skin=pill] .row::after,[data-skin=bubble] .row::after{content:'';position:absolute;top:0;bottom:0;left:var(--off);right:0;border-radius:999px;z-index:-2;transition:box-shadow .5s,background .4s;box-shadow:var(--ring)}
 [data-skin=pill] .row::before,[data-skin=bubble] .row::before{left:var(--off);border-radius:999px;z-index:-1}
-[data-skin=pill] .row.got,[data-skin=bubble] .row.got{--ring:0 0 0 2px rgb(var(--a2))}
+[data-skin=pill] .row.got,[data-skin=bubble] .row.got,
+[data-skin=pill] .row.nowin,[data-skin=bubble] .row.nowin{--ring:0 0 0 2px rgb(var(--a2))}
 [data-skin=pill] .row.tw,[data-skin=bubble] .row.tw{--ring:0 0 0 3px rgb(var(--a2)),0 0 calc(var(--rh)*.9) rgba(var(--a1),.9);animation:none}
 [data-skin=pill] .row.rv,[data-skin=bubble] .row.rv{--ring:0 0 0 3px rgb(var(--a2)),0 0 calc(var(--rh)*.8) rgba(var(--a2),.9);animation:none}
 [data-skin=pill] .row.wn,[data-skin=bubble] .row.wn{--ring:0 0 0 3px #ffe08a,0 0 calc(var(--rh)*1.1) rgba(255,205,80,.85)}
@@ -326,7 +327,8 @@ textarea.inp{min-height:160px;font:12.5px/1.4 ui-monospace,Consolas,monospace;re
 .stage[data-skin=bubble] .row .pp,.stage[data-skin=bubble] .row .pp.tv{color:rgb(var(--ink))}
 [data-skin=banner] .row{border-radius:0;background:rgba(var(--row1),var(--ra));color:rgb(var(--rt));font-family:var(--ff)}
 [data-skin=banner] .row .nm{font-family:var(--ff);font-weight:700;letter-spacing:.04em}
-[data-skin=banner] .row.got,[data-skin=banner] .row.tw,[data-skin=banner] .row.rv{background:rgba(var(--row3),.96);color:rgb(var(--text))}
+[data-skin=banner] .row.got,[data-skin=banner] .row.tw,[data-skin=banner] .row.rv,
+[data-skin=banner] .row.nowin{background:rgba(var(--row3),.96);color:rgb(var(--text))}
 [data-skin=banner] .row .fl{border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 [data-skin=banner] .row .sc{width:calc(var(--rh)*1.3)}
 [data-skin=banner] .row .pp{margin-right:calc(var(--rh)*.35)}
@@ -386,8 +388,10 @@ textarea.inp{min-height:160px;font:12.5px/1.4 ui-monospace,Consolas,monospace;re
 .row.ld .sc{background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));color:#fff}
 .row.dn .sc{background:linear-gradient(135deg,rgb(var(--a1)),rgba(var(--a2),.85));color:#fff}
 [data-pal=navy] .row.dn .sc{background:#fff;color:rgb(var(--ink))}
-.row.got{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38),0 0 0 2px rgb(var(--a2))}
-[data-pal=navy] .row.got{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38),0 0 0 2px rgb(var(--a1))}
+.row.got,
+.row.nowin{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38),0 0 0 2px rgb(var(--a2))}
+[data-pal=navy] .row.got,
+[data-pal=navy] .row.nowin{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38),0 0 0 2px rgb(var(--a1))}
 .row.tw{z-index:6;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 calc(var(--rh)*.9) rgba(var(--a1),.9),0 0 0 3px rgb(var(--a2));transition:transform .8s cubic-bezier(.5,0,.2,1),box-shadow .8s cubic-bezier(.2,.7,.3,1),color .35s}
 .row.rv{z-index:6;animation:rvp .8s ease-in-out infinite alternate}
 @keyframes rvp{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 calc(var(--rh)*.4) rgba(var(--a2),.6),0 0 0 2px rgba(var(--a2),1)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 calc(var(--rh)*1.1) rgba(var(--a1),.9),0 0 0 3px rgb(var(--a2))}}
@@ -485,12 +489,19 @@ select.inp{padding-right:30px}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(var(--a1),.45);border-radius:99px;border:3px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}
 
 /* got points: colour change instead of an outline */
-.stage .row.got,.stage .row.tw{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38)}
-.stage[data-skin] .row.got,.stage[data-skin] .row.tw{--ring:0 0 0 0 transparent}
-.row.got::before{opacity:.8;transition:opacity .7s ease .55s}
+.stage .row.got,.stage .row.tw,
+
+/* got points: colour change instead of an outline */
+.stage .row.nowin{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(var(--rh)*.07) calc(var(--rh)*.22) rgba(0,0,0,.38)}
+.stage[data-skin] .row.got,.stage[data-skin] .row.tw,
+.stage[data-skin] .row.nowin{--ring:0 0 0 0 transparent}
+.row.got::before,
+.row.nowin::before{opacity:.8;transition:opacity .7s ease .55s}
 .row.tw::before{opacity:1;background:linear-gradient(90deg,rgba(255,200,90,.85),rgba(var(--a2),.6) 55%,rgba(var(--a1),.3));transition:opacity .8s ease .9s}
-.row.got .sc,.row.tw .sc{transition:background .6s ease .55s,color .6s ease .55s}
-.stage:not([data-skin=pill]):not([data-skin=bubble]) .row.got .sc{background:linear-gradient(135deg,rgb(var(--a1)),rgba(var(--a2),.85));color:#fff}
+.row.got .sc,.row.tw .sc,
+.row.nowin .sc{transition:background .6s ease .55s,color .6s ease .55s}
+.stage:not([data-skin=pill]):not([data-skin=bubble]) .row.got .sc,
+.stage:not([data-skin=pill]):not([data-skin=bubble]) .row.nowin .sc{background:linear-gradient(135deg,rgb(var(--a1)),rgba(var(--a2),.85));color:#fff}
 .stage:not([data-skin=pill]):not([data-skin=bubble]) .row.tw .sc{background:linear-gradient(135deg,#ffd36b,#ff9f43);color:#2b1a00}
 .row .pp.on:not(.tv){transition-delay:.75s}
 .row.tw .pp.on:not(.tv){transition-delay:1s}
@@ -520,7 +531,8 @@ select.inp{padding-right:30px}
 .sp .snm i{font-style:normal}
 [data-skin=starlight] .row{border-radius:0;background:linear-gradient(rgba(var(--a1),.14),rgba(var(--a1),.14)),rgba(var(--bg1),calc(var(--ra) * .95));box-shadow:none!important;color:#fff;transition:transform .8s cubic-bezier(.5,0,.2,1),background .6s ease}
 [data-skin=starlight] .row::before,[data-skin=starlight] .row::after{display:none}
-[data-skin=starlight] .row.got{background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),rgba(var(--a1),.9);transition:transform .8s cubic-bezier(.5,0,.2,1),background .6s ease .6s}
+[data-skin=starlight] .row.got,
+[data-skin=starlight] .row.nowin{background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),rgba(var(--a1),.9);transition:transform .8s cubic-bezier(.5,0,.2,1),background .6s ease .6s}
 [data-skin=starlight] .row.tw{background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)),rgba(var(--a2),.95);transition:transform .8s cubic-bezier(.5,0,.2,1),background .6s ease 1s}
 [data-skin=starlight] .row.dn,[data-skin=starlight] .row.rv{background:rgba(var(--a1),.45)}
 [data-skin=starlight] .row.wn{background:linear-gradient(90deg,rgba(255,200,90,.9),rgba(var(--a2),.9))}
@@ -656,7 +668,8 @@ select.inp{padding-right:30px}
 [data-skin=starlight] .sp .st3>div{border-radius:0}
 /* ===== Starlight rows: gradient of the theme colour ===== */
 [data-skin=starlight] .row{background:linear-gradient(90deg,rgba(var(--a1),.38) 0%,rgba(var(--a1),.16) 22%,rgba(var(--bg1),.92) 55%,rgba(var(--bg0),.92) 100%)!important}
-[data-skin=starlight] .row.got{background:linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.82) 40%,rgba(var(--a2),.5) 100%)!important}
+[data-skin=starlight] .row.got,
+[data-skin=starlight] .row.nowin{background:linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.82) 40%,rgba(var(--a2),.5) 100%)!important}
 [data-skin=starlight] .row.tw{background:linear-gradient(90deg,rgb(var(--a2)) 0%,rgb(var(--a1)) 55%,rgba(var(--a1),.75) 100%)!important}
 [data-skin=starlight] .row.dn{background:linear-gradient(90deg,rgba(var(--a2),.7) 0%,rgba(var(--a1),.55) 35%,rgba(var(--bg1),.9) 100%)!important}
 [data-skin=starlight] .row.tvx{background:linear-gradient(90deg,rgb(var(--a2)) 0%,rgb(var(--a1)) 60%,rgba(var(--a1),.8) 100%)!important}
@@ -673,7 +686,9 @@ select.inp{padding-right:30px}
 .sp .bgf{height:calc(var(--rh)*6.8);background:var(--spbg)}
 .sp .bgf::after{background:linear-gradient(180deg,rgba(6,8,30,.45) 0%,rgba(6,8,30,0) 26%,transparent 48%,rgba(0,0,0,0) 50%,var(--spbg) 92%)!important}
 /* Starlight rows: shades of the main colour going dark (no second colour) */
-[data-skin=starlight] .row.got{background:linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.8) 42%,rgba(var(--bg1),.92) 100%)!important}
+[data-skin=starlight] .row.got,
+/* Starlight rows: shades of the main colour going dark (no second colour) */
+[data-skin=starlight] .row.nowin{background:linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.8) 42%,rgba(var(--bg1),.92) 100%)!important}
 [data-skin=starlight] .row.tw,[data-skin=starlight] .row.tvx{background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(90deg,rgb(var(--a1)) 0%,rgba(var(--a1),.9) 50%,rgba(var(--bg1),.9) 100%)!important}
 [data-skin=starlight] .row.dn{background:linear-gradient(90deg,rgba(var(--a1),.72) 0%,rgba(var(--a1),.42) 38%,rgba(var(--bg1),.92) 100%)!important}
 [data-skin=starlight] .row.tvx{box-shadow:0 0 calc(var(--rh)*.9) rgba(var(--a1),.75)!important}
@@ -760,9 +775,13 @@ select.inp{padding-right:30px}
 [data-skin=starlight] .row.tw .nm,[data-skin=starlight] .row.tw .sc{color:#2b1a00!important;text-shadow:none}
 
 /* the row changes colour only when its points arrive */
-.row.got::before,.row.tw::before,.row.rv::before,.row.dn::before{transition:opacity .45s ease}
+.row.got::before,.row.tw::before,.row.rv::before,.row.dn::before,
+
+/* the row changes colour only when its points arrive */
+.row.nowin::before{transition:opacity .45s ease}
 .row.pend::before{opacity:0!important;transition:none!important}
-[data-skin=starlight] .row.got,[data-skin=starlight] .row.tw{transition:transform .8s cubic-bezier(.5,0,.2,1),background .45s ease}
+[data-skin=starlight] .row.got,[data-skin=starlight] .row.tw,
+[data-skin=starlight] .row.nowin{transition:transform .8s cubic-bezier(.5,0,.2,1),background .45s ease}
 [data-skin=starlight] .row.pend{background:linear-gradient(90deg,rgba(var(--a1),.38) 0%,rgba(var(--a1),.16) 22%,rgba(var(--bg1),.92) 55%,rgba(var(--bg0),.92) 100%)!important;transition:none!important}
 [data-skin=starlight] .row.pend .nm,[data-skin=starlight] .row.pend .sc{color:#fff!important}
 [data-skin=banner] .row.pend{background:rgba(var(--row1),var(--ra))!important;color:rgb(var(--rt))!important;transition:none}
@@ -773,7 +792,9 @@ select.inp{padding-right:30px}
 [data-skin=starlight] .row .pp.tv{position:absolute;left:calc(var(--rh)*1.25 + var(--fml));top:50%;margin:calc(var(--fh)/-2) 0 0;width:auto;min-width:var(--fw);height:var(--fh);padding:0 calc(var(--rh)*.12);border-radius:calc(var(--fh)/2);background:#fff!important;color:rgb(var(--bg0))!important;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.3);font-variant-numeric:tabular-nums;opacity:1;transform:none;z-index:3}
 .row .pp.tv{font-variant-numeric:tabular-nums}
 /* Bubble and Pill: the bar takes the colour when points arrive */
-[data-skin=bubble] .row.got::after,[data-skin=pill] .row.got::after{background:linear-gradient(90deg,rgb(var(--a1)),rgba(var(--a1),.78) 55%,rgba(var(--a1),.42))!important}
+[data-skin=bubble] .row.got::after,[data-skin=pill] .row.got::after,
+/* Bubble and Pill: the bar takes the colour when points arrive */
+[data-skin=bubble] .row.nowin::after,[data-skin=pill] .row.nowin::after{background:linear-gradient(90deg,rgb(var(--a1)),rgba(var(--a1),.78) 55%,rgba(var(--a1),.42))!important}
 [data-skin=bubble] .row.tw::after,[data-skin=pill] .row.tw::after{background:linear-gradient(90deg,#ffd36b,#ffb340 45%,rgba(var(--a1),.65))!important}
 [data-skin=bubble] .row.rv::after,[data-skin=bubble] .row.dn::after,[data-skin=pill] .row.rv::after,[data-skin=pill] .row.dn::after{background:linear-gradient(90deg,rgba(var(--a1),.9),rgba(var(--a1),.5) 60%,rgba(var(--a1),.3))!important}
 [data-skin=bubble] .row.pend::after{background:linear-gradient(90deg,rgba(var(--row1),var(--ra)),rgba(var(--row2),var(--ra)) 60%,rgba(var(--row3),var(--ra)))!important}
@@ -786,8 +807,10 @@ select.inp{padding-right:30px}
 [data-skin=block] .row .sc{order:7!important;margin:0 0 0 auto!important;align-self:stretch;height:auto;width:calc(var(--rh)*1.35);border-radius:0;background:rgb(var(--a1))!important;color:#fff!important;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.44)}
 [data-skin=block] .row .pp{order:6!important;margin-right:calc(var(--rh)*.3);color:rgba(255,255,255,.9)!important}
 [data-skin=block] .row .pl:not([hidden]){order:-1;align-self:stretch;width:calc(var(--rh)*.7);display:grid;place-items:center;margin:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.85);font-weight:700;border-radius:0}
-[data-skin=block] .row.got{background:linear-gradient(90deg,rgba(var(--a1),.75),rgba(var(--a1),.35) 60%,rgba(var(--bg1),.9))!important}
-[data-skin=block] .row.got .sc{background:#fff!important;color:rgb(var(--a1))!important}
+[data-skin=block] .row.got,
+[data-skin=block] .row.nowin{background:linear-gradient(90deg,rgba(var(--a1),.75),rgba(var(--a1),.35) 60%,rgba(var(--bg1),.9))!important}
+[data-skin=block] .row.got .sc,
+[data-skin=block] .row.nowin .sc{background:#fff!important;color:rgb(var(--a1))!important}
 [data-skin=block] .row.tw{background:linear-gradient(90deg,#ffd36b,#ffb340 40%,rgba(var(--a1),.5))!important;color:#2b1a00}
 [data-skin=block] .row.tw .nm{color:#2b1a00}
 [data-skin=block] .row.tw .sc{background:#2b1a00!important;color:#ffd36b!important}
@@ -859,14 +882,7 @@ select.inp{padding-right:30px}
 
 /* ===== can X still win: countries without a chance fade out ===== */
 .row.nowin{transition:transform 1.25s cubic-bezier(.2,.9,.25,1)}
-/* countries that can no longer win: a light orange tint instead of fading out */
-.stage .row.nowin{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)),linear-gradient(90deg,rgb(var(--a1)),rgba(var(--a2),.92))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important;opacity:1!important;filter:none!important}
-.stage .row.nowin::before{opacity:0!important}
-.stage[data-skin=pill] .row.nowin,.stage[data-skin=bubble] .row.nowin{background:none!important;box-shadow:none!important}
-.stage[data-skin=pill] .row.nowin::after,.stage[data-skin=bubble] .row.nowin::after{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)),linear-gradient(90deg,rgb(var(--a1)),rgba(var(--a2),.92))!important;opacity:1!important}
-.stage .row.nowin *{opacity:1!important;filter:none!important}
-.stage .row.nowin .nm{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.stage .row.nowin .sc{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+/* countries that can no longer win look exactly like a country that just got jury points (per skin and theme) */
 /* ===== spokesperson greeting ===== */
 .greet{position:absolute;inset:0;z-index:41;display:grid;place-items:end center;padding-bottom:7cqh;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;background:linear-gradient(0deg,rgba(var(--bg0),.82),rgba(var(--bg0),.35) 55%,transparent)}
 .greet.on{opacity:1;visibility:visible;transition:opacity .5s ease}
@@ -2049,7 +2065,8 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
-['1.2.2','2 Dec 2026',['The televote is read out by a host voice – “Sweden… got 64 points!” – with many different phrases. One voice reads the whole televote, the next televote may get another one','The opening screen is on by default before the voting starts and disappears by itself when the first jury comes in','The opening screen is on by default – it disappears when the jury vote starts and then the first voting country comes in','Countries that can no longer win are shown in a lighter shade of the theme colour instead of fixed orange','Countries that can no longer win turn light orange instead of fading out','The 1–10 points appear as soon as the spokesperson finishes the greeting – also at slow speeds','Computer show can use the jury votes you set yourself – turn on “Use the jury votes I set”']],
+['1.2.3','2 Dec 2026',['Countries that can no longer win now look exactly like a country receiving jury points, in every theme']],
+['1.2.2','2 Dec 2026',['The televote is read out by a host voice – “Sweden… got 64 points!” – with many different phrases. One voice reads the whole televote, the next televote may get another one','The opening screen is on by default before the voting starts and disappears by itself when the first jury comes in','Countries that can no longer win are shown in a lighter shade of the theme colour instead of fixed orange','The 1–10 points appear as soon as the spokesperson finishes the greeting – also at slow speeds','Computer show can use the jury votes you set yourself – turn on “Use the jury votes I set”']],
 ['1.2.1','2 Dec 2026',['Spokespersons greet Europe straight away and introduce themselves – no host introduction','16 different English voices that take turns – the same voice never speaks twice in a row','The country that gets the 12 points is called out with more excitement','The 12 points are always announced in English','The country name is spoken exactly when the 12 points appear on the scoreboard']],
 ['1.2.0','2 Dec 2026',['Spokespersons speak with natural neural voices (Piper) – the host introduces them, they greet Europe in English and announce their 12 points in their own language','Two famous music names for every one of the 269 countries – one is picked for each show','More phrases for the host and the spokespersons','Semi-final removed for now']],
 ['1.1.1','1 Dec 2026',['Every country has a preset spokesperson – a well-known Eurovision singer (type your own in the Jury tab)','Spokesperson: the host now announces the jury out loud (“Let’s go to Prague! Here is Mikolas Josef with the points from the Czech jury.”) instead of a card on the scoreboard – the card can still be switched on in Settings','Semi-final: fixed the style and qualifier buttons, animated flag cards with artist and song instead of photos, closer to the TV look','Statistics: fixed a layout clash']],
