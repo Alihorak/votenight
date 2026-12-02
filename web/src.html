@@ -1712,8 +1712,8 @@ function teleSay(code,pts,reveal){let done=false;const go=()=>{if(done)return;do
  ttsSay(nameOf(code,'en')+'…','f',()=>{go();ttsSay(pts===1?'got one point!':`got ${pts} points!`,'f')})}
 function twelveTo(v){const top=voterVals(v)[0];return (S.jury[v]||{})[top]||null}
 function sayTwelvePhrase(v,then){if(!v||!voiceOn()){then&&then();return}const p=voiceOf(v);
- if(p){vPlay(['t_'+p.ne,then||null]);return}
- const pp=spkPerson(S,v);ttsSay('And our twelve points go to…',pp&&pp[1]);if(then)setTimeout(then,1700)}
+ if(p){vPlay(['t_'+p.ne,then?()=>setTimeout(then,1600):null]);return}
+ const pp=spkPerson(S,v);ttsSay('And our twelve points go to…',pp&&pp[1]);if(then)setTimeout(then,3300)}
 function sayTwelveName(v){if(!v||!voiceOn()||twelveSaid===v)return;twelveSaid=v;const rc=twelveTo(v);if(!rc)return;const p=voiceOf(v);
  if(p&&VOICE.n&&VOICE.n[p.ne]&&VOICE.n[p.ne].includes(rc)){vPlay([`x_${p.ne}_${rc}`]);return}
  const pp=spkPerson(S,v);ttsSay(nameOf(rc,'en')+'!',pp&&pp[1])}
@@ -2065,6 +2065,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.2.4','2 Dec 2026',['A short dramatic pause between “And our twelve points go to…” and the country']],
 ['1.2.3','2 Dec 2026',['Countries that can no longer win now look exactly like a country receiving jury points, in every theme']],
 ['1.2.2','2 Dec 2026',['The televote is read out by a host voice – “Sweden… got 64 points!” – with many different phrases. One voice reads the whole televote, the next televote may get another one','The opening screen is on by default before the voting starts and disappears by itself when the first jury comes in','Countries that can no longer win are shown in a lighter shade of the theme colour instead of fixed orange','The 1–10 points appear as soon as the spokesperson finishes the greeting – also at slow speeds','Computer show can use the jury votes you set yourself – turn on “Use the jury votes I set”']],
 ['1.2.1','2 Dec 2026',['Spokespersons greet Europe straight away and introduce themselves – no host introduction','16 different English voices that take turns – the same voice never speaks twice in a row','The country that gets the 12 points is called out with more excitement','The 12 points are always announced in English','The country name is spoken exactly when the 12 points appear on the scoreboard']],
