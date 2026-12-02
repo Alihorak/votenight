@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add web/voice
+          git add -A web/voice
           git commit -m "Spokesperson voices [skip ci]" || echo "nothing new"
           git pull --rebase
           git push
