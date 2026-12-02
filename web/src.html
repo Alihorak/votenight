@@ -1709,6 +1709,10 @@ function teleSay(code,pts,reveal){let done=false;const go=()=>{if(done)return;do
  if(!tvVoice||!S.revealed.length)tvVoice=tvPickVoice();const T=VOICE&&VOICE.tv,v=tvVoice,R=n=>Math.floor(Math.random()*n);
  const top=pts>0&&pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0));tvPend=true;setTimeout(go,11000);
  const big=pts>0&&pts>=Math.max(60,.7*Math.max(...S.parts.map(p=>+S.tele[p]||0)));
+ const last=S.revealed.length===S.parts.length-1;
+ if(last&&T&&v&&T.f&&/^[A-Z]{2}$/.test(code)){const jt=juryTotalsOf(S),tot=p=>(jt[p]||0)+(+S.tele[p]||0);const win=S.parts.slice().sort((a,b)=>tot(b)-tot(a))[0];const cnt=S.split&&S.split.fin?4500:3000;
+  vPlay([`tf_${v}_${R(T.f)}`,{wait:500},`c_${v}_${code}`,{wait:400},`tg_${v}_${R(T.g)}`,{wait:350},go,{wait:cnt},pts<=T.max?`tp_${v}_${pts}`:()=>ttsSay(`${pts} points!`,'f'),{wait:450},
+   ...(win===code?[`tw_${v}_${R(T.w)}`]:[`tl_${v}_${R(T.l)}`,{wait:500},`twn_${v}_${R(T.wn)}`,{wait:300},/^[A-Z]{2}$/.test(win)?`c_${v}_${win}`:null,{wait:300},`tc_${v}_${R(T.c)}`])]);return}
  if(T&&v&&/^[A-Z]{2}$/.test(code)){const num=pts===0&&T.z?{f:`tz_${v}_${R(T.z)}`,mid:go}:pts<=T.max?{f:`tn_${v}_${pts}`,mid:go}:()=>{go();ttsSay(`got ${pts} points!`,'f')};
   vPlay([Math.random()<.55?`ti_${v}_${R(T.i)}`:null,`c_${v}_${code}`,{wait:700},big&&T.b?`tb_${v}_${R(T.b)}`:null,big&&T.b?{wait:600}:null,num,top?`tr_${v}_${R(T.r)}`:null]);return}
  ttsSay(nameOf(code,'en')+'…','f',()=>setTimeout(()=>{ttsSay(pts===0?'I am so sorry… zero points.':pts===1?'got one point!':`got ${pts} points!`,'f');setTimeout(go,700)},700))}
@@ -2067,6 +2071,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.2.6','2 Dec 2026',['The last televote country gets a big finale: “And finally… Sweden… you are getting…”, the points count up, then the score is read out and the winner is announced']],
 ['1.2.5','2 Dec 2026',['Televote: a short pause after the country, then the points are read out and the score starts counting on the scoreboard halfway through','Big televote scores get a “Get ready for this…” build-up, zero points get an “I’m so sorry…”']],
 ['1.2.4','2 Dec 2026',['A short dramatic pause between “And our twelve points go to…” and the country']],
 ['1.2.3','2 Dec 2026',['Countries that can no longer win now look exactly like a country receiving jury points, in every theme']],
