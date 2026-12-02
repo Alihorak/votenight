@@ -1686,8 +1686,8 @@ function semiRounds(){const m=S.semi,inc=semiInc(),q=m.ord.filter(p=>inc.include
 let VOICES=[];function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}}try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
 function pickVoice(lang){const v=VOICES.length?VOICES:(loadVoices(),VOICES);const by=p=>v.filter(x=>(x.lang||'').toLowerCase().startsWith(p));const l=by(lang==='cs'?'cs':'en-gb').concat(by(lang==='cs'?'cs':'en'));return l.find(x=>/natural|online|neural/i.test(x.name))||l.find(x=>/female|zira|hazel|libby|sonia|susan|serena|kate/i.test(x.name))||l[0]||null}
 let vq=[],vAud=null,twelveSaid=null;
-function vStop(){vq=[];if(vAud){try{vAud.pause()}catch(e){}vAud=null}try{speechSynthesis.cancel()}catch(e){}}
-function vNext(){const f=vq.shift();if(!f){vAud=null;return}if(typeof f==='function'){f();vNext();return}const a=new Audio('voice/'+f+'.ogg');a.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));vAud=a;a.onended=vNext;a.onerror=vNext;a.play().catch(vNext)}
+let vGen=0;function vStop(){vGen++;vq=[];if(vAud){try{vAud.pause()}catch(e){}vAud=null}try{speechSynthesis.cancel()}catch(e){}}
+function vNext(){const f=vq.shift();if(!f){vAud=null;return}if(typeof f==='function'){f();vNext();return}if(f.wait){vAud=null;const g=vGen;setTimeout(()=>{if(g===vGen)vNext()},f.wait);return}if(f.f){const a=new Audio('voice/'+f.f+'.ogg');a.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));vAud=a;let mid=false;const M=()=>{if(!mid){mid=true;f.mid&&f.mid()}};a.onplaying=()=>setTimeout(M,isFinite(a.duration)&&a.duration>0?a.duration*500:600);a.onended=()=>{M();vNext()};a.onerror=()=>{M();vNext()};a.play().catch(()=>{M();vNext()});return}const a=new Audio('voice/'+f+'.ogg');a.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));vAud=a;a.onended=vNext;a.onerror=vNext;a.play().catch(vNext)}
 function vPlay(files){vStop();vq=files.filter(Boolean);vNext()}
 const voiceOn=()=>S.cfg.greet!==false&&S.cfg.sfx!==false;
 function ttsSay(txt,g,then){if(!('speechSynthesis' in window)){then&&then();return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);const vo=pickVoice('en');if(vo){u.voice=vo;u.lang=vo.lang}else u.lang='en-GB';u.pitch=g==='m'?.9:1.1;u.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));if(then){let f=false;const go=()=>{if(!f){f=true;then()}};u.onend=go;u.onerror=go;setTimeout(go,12000)}speechSynthesis.speak(u)}catch(e){then&&then()}}
@@ -1707,9 +1707,11 @@ function tvPickVoice(){const L=(VOICE&&VOICE.tv&&VOICE.tv.v)||[];if(!L.length)re
 function teleSay(code,pts,reveal){let done=false;const go=()=>{if(done)return;done=true;tvPend=false;reveal()};
  if(!voiceOn()||S.cfg.teleVoice===false){go();return}
  if(!tvVoice||!S.revealed.length)tvVoice=tvPickVoice();const T=VOICE&&VOICE.tv,v=tvVoice,R=n=>Math.floor(Math.random()*n);
- const top=pts>0&&pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0));tvPend=true;setTimeout(go,7000);
- if(T&&v&&/^[A-Z]{2}$/.test(code)){vPlay([Math.random()<.55?`ti_${v}_${R(T.i)}`:null,`c_${v}_${code}`,go,pts<=T.max?`tn_${v}_${pts}`:()=>ttsSay(`got ${pts} points!`,'f'),top?`tr_${v}_${R(T.r)}`:null]);return}
- ttsSay(nameOf(code,'en')+'…','f',()=>{go();ttsSay(pts===1?'got one point!':`got ${pts} points!`,'f')})}
+ const top=pts>0&&pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0));tvPend=true;setTimeout(go,11000);
+ const big=pts>0&&pts>=Math.max(60,.7*Math.max(...S.parts.map(p=>+S.tele[p]||0)));
+ if(T&&v&&/^[A-Z]{2}$/.test(code)){const num=pts===0&&T.z?{f:`tz_${v}_${R(T.z)}`,mid:go}:pts<=T.max?{f:`tn_${v}_${pts}`,mid:go}:()=>{go();ttsSay(`got ${pts} points!`,'f')};
+  vPlay([Math.random()<.55?`ti_${v}_${R(T.i)}`:null,`c_${v}_${code}`,{wait:700},big&&T.b?`tb_${v}_${R(T.b)}`:null,big&&T.b?{wait:600}:null,num,top?`tr_${v}_${R(T.r)}`:null]);return}
+ ttsSay(nameOf(code,'en')+'…','f',()=>setTimeout(()=>{ttsSay(pts===0?'I am so sorry… zero points.':pts===1?'got one point!':`got ${pts} points!`,'f');setTimeout(go,700)},700))}
 function twelveTo(v){const top=voterVals(v)[0];return (S.jury[v]||{})[top]||null}
 function sayTwelvePhrase(v,then){if(!v||!voiceOn()){then&&then();return}const p=voiceOf(v);
  if(p){vPlay(['t_'+p.ne,then?()=>setTimeout(then,1600):null]);return}
@@ -2065,6 +2067,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.2.5','2 Dec 2026',['Televote: a short pause after the country, then the points are read out and the score starts counting on the scoreboard halfway through','Big televote scores get a “Get ready for this…” build-up, zero points get an “I’m so sorry…”']],
 ['1.2.4','2 Dec 2026',['A short dramatic pause between “And our twelve points go to…” and the country']],
 ['1.2.3','2 Dec 2026',['Countries that can no longer win now look exactly like a country receiving jury points, in every theme']],
 ['1.2.2','2 Dec 2026',['The televote is read out by a host voice – “Sweden… got 64 points!” – with many different phrases. One voice reads the whole televote, the next televote may get another one','The opening screen is on by default before the voting starts and disappears by itself when the first jury comes in','Countries that can no longer win are shown in a lighter shade of the theme colour instead of fixed orange','The 1–10 points appear as soon as the spokesperson finishes the greeting – also at slow speeds','Computer show can use the jury votes you set yourself – turn on “Use the jury votes I set”']],
