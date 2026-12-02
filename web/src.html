@@ -1266,7 +1266,7 @@ function sfx(k,x){if(IS_BOARD||!S.cfg.sfx||!ac()||!BUS)return;try{if(playOwn(k))
  else if(k==='teleTop'){whoosh(0,1.05,.05,250,1700);thump(1.05,.36);pad([262,330,392,523],1.05,2.2,.5);[784,1047,1319].forEach((f,i)=>pluck(f,1.08+i*.08,1.2,.11))}
  else if(k==='win'){[262,330,392,523,659,784,1047].forEach((f,i)=>pluck(f,i*.1,1.4,.15));thump(.7,.36);pad([131,165,196,262,330],.7,3.4,.55);noise(.7,3,.025,'bandpass',900,700,1.3,1)}
 }catch(e){}}
-const ptsSound=(v,x)=>{const vals=voterVals(v);const i=vals.indexOf(x);if(i===0&&S.phase==='jury'&&typeof sayTwelve==='function')sayTwelve(v);sfx(i===0?'p12':i===1?'p10':i===2?'p8':'low',x)};
+const ptsSound=(v,x)=>{const vals=voterVals(v);const i=vals.indexOf(x);if(window.__onPts)window.__onPts(v,i,vals);sfx(i===0?'p12':i===1?'p10':i===2?'p8':'low',x)};
 
 /* ============ custom colours ============ */
 const VARS=['--bg0','--bg1','--bg2','--panel','--a1','--a2','--row1','--row2','--row3','--ink','--text','--muted','--rt','--scb','--dbg','--dink'];
@@ -1659,17 +1659,27 @@ let VOICES=[];function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}c
 function pickVoice(lang){const v=VOICES.length?VOICES:(loadVoices(),VOICES);const by=p=>v.filter(x=>(x.lang||'').toLowerCase().startsWith(p));const l=by(lang==='cs'?'cs':'en-gb').concat(by(lang==='cs'?'cs':'en'));return l.find(x=>/natural|online|neural/i.test(x.name))||l.find(x=>/female|zira|hazel|libby|sonia|susan|serena|kate/i.test(x.name))||l[0]||null}
 let vq=[],vAud=null,twelveSaid=null;
 function vStop(){vq=[];if(vAud){try{vAud.pause()}catch(e){}vAud=null}try{speechSynthesis.cancel()}catch(e){}}
-function vNext(){const f=vq.shift();if(!f){vAud=null;return}const a=new Audio('voice/'+f+'.ogg');a.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));vAud=a;a.onended=vNext;a.onerror=vNext;a.play().catch(vNext)}
+function vNext(){const f=vq.shift();if(!f){vAud=null;return}if(typeof f==='function'){f();vNext();return}const a=new Audio('voice/'+f+'.ogg');a.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));vAud=a;a.onended=vNext;a.onerror=vNext;a.play().catch(vNext)}
 function vPlay(files){vStop();vq=files.filter(Boolean);vNext()}
 const voiceOn=()=>S.cfg.greet!==false&&S.cfg.sfx!==false;
 function ttsSay(txt,g){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);const vo=pickVoice('en');if(vo){u.voice=vo;u.lang=vo.lang}else u.lang='en-GB';u.pitch=g==='m'?.9:1.1;u.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));speechSynthesis.speak(u)}catch(e){}}
-function voiceOf(v){const P=VOICE&&VOICE.p&&VOICE.p[v];return P?P[spkIdx(S,v)]||P[0]:null}
-function speakGreet(v){twelveSaid=null;if(!v||!voiceOn())return;const p=voiceOf(v);if(p){vPlay([p.h,p.s]);return}
+/* each spokesperson has two voices – the one that did not speak just before is used, so voices never repeat back to back */
+let vRecent=[],vPick={};
+function voiceOf(v,fresh){const P=VOICE&&VOICE.p&&VOICE.p[v];const p=P?P[spkIdx(S,v)]||P[0]:null;if(!p||!p.a)return null;
+ if(!fresh&&vPick[v])return vPick[v];const ok=p.a.filter(x=>!vRecent.includes(x.ne));const a=(ok.length?ok:p.a.filter(x=>x.ne!==vRecent[0]))[0]||p.a[0];
+ vPick[v]=a;if(vRecent[0]!==a.ne)vRecent=[a.ne,...vRecent.filter(x=>x!==a.ne)].slice(0,2);return a}
+function speakGreet(v){twelveSaid=null;if(!v||!voiceOn())return;const p=voiceOf(v,true);if(p){vPlay([p.s]);return}
  const pp=spkPerson(S,v),nm=pp?pp[0]:'',city=CITY[v]||nameOf(v,'en'),jury=DEM[v]?'the '+DEM[v]+' jury':'the jury of '+nameOf(v,'en');
- ttsSay(`Let’s go to ${city}! ${nm?`Here is ${nm} with the points from ${jury}.`:`Here are the points from ${jury}.`}`,pp&&pp[1])}
-function sayTwelve(v){if(!v||!voiceOn()||twelveSaid===v)return;twelveSaid=v;const top=voterVals(v)[0],rc=(S.jury[v]||{})[top];if(!rc)return;const p=voiceOf(v);
- if(p){const has=k=>VOICE.n&&VOICE.n[k]&&VOICE.n[k].includes(rc);vPlay([p.t,has(p.nv)?`n_${p.nv}_${rc}`:has(p.ne)?`n_${p.ne}_${rc}`:null]);return}
- const pp=spkPerson(S,v);ttsSay(`And our twelve points go to… ${nameOf(rc,'en')}!`,pp&&pp[1])}
+ ttsSay(`Hello Europe${nm?`, this is ${nm},`:`,`} and good evening from ${city}! Here are the results of ${jury}.`,pp&&pp[1])}
+/* 12 points: the phrase comes first (always in English), the country name exactly when the 12 lands on the board */
+window.__onPts=(v,i,vals)=>{if(S.phase!=='jury')return;clearTimeout(window.__twTm);if(i===0)sayTwelveName(v);else if(i===1&&!sim&&vals.length>1)window.__twTm=setTimeout(()=>{const sh=S.shown[v]||[];if(S.phase==='jury'&&curVoter()===v&&!sh.includes(vals[0]))sayTwelvePhrase(v)},1700)};
+function twelveTo(v){const top=voterVals(v)[0];return (S.jury[v]||{})[top]||null}
+function sayTwelvePhrase(v,then){if(!v||!voiceOn()){then&&then();return}const p=voiceOf(v);
+ if(p){vPlay(['t_'+p.ne,then||null]);return}
+ const pp=spkPerson(S,v);ttsSay('And our twelve points go to…',pp&&pp[1]);if(then)setTimeout(then,1700)}
+function sayTwelveName(v){if(!v||!voiceOn()||twelveSaid===v)return;twelveSaid=v;const rc=twelveTo(v);if(!rc)return;const p=voiceOf(v);
+ if(p&&VOICE.n&&VOICE.n[p.ne]&&VOICE.n[p.ne].includes(rc)){vPlay([`x_${p.ne}_${rc}`]);return}
+ const pp=spkPerson(S,v);ttsSay(nameOf(rc,'en')+'!',pp&&pp[1])}
 
 function semiDefault(force){const jt=juryTotals(false);const tot=p=>(jt[p]||0)+(+S.tele[p]||0);
  if(!S.semi)S.semi={on:false,sys:'y25',inc:S.parts.slice(0,SEMI_MAX),q:[],ord:[],k:0,ph:0,rounds:[]};const m=S.semi;if(!m.sys)m.sys='y25';if(!m.inc||!m.inc.length)m.inc=S.parts.slice(0,SEMI_MAX);m.inc=m.inc.filter(p=>S.parts.includes(p));
@@ -1727,8 +1737,10 @@ function simStep(){if(!sim)return;const a=sim.plan[sim.i++];if(!a){simStop(true)
   const left=S.parts.filter(p=>!S.revealed.includes(p)).length,slow=left<=8;sim.i--;
   simSched(k==='open'?(S.split&&S.split.fin?9000:4500):S.split&&S.split.done?(S.split.fin?9500:6500):Math.max(3200,(slow?(S.cfg.tvEnd||25):(S.cfg.tvSec||5))*1000));return}
  if(sim.i>=sim.plan.length){setTimeout(()=>simStop(true),400);return}
- if(a.pre12&&voiceOn()){const vv=a.v;setTimeout(()=>{if(sim&&S.phase==='jury')sayTwelve(vv)},700)}
- simSched(a.pre12?Math.max(voiceOn()?4600:2400,(S.cfg.pause12||4)*1000):a.d)}
+ if(a.pre12&&voiceOn()&&!sim.manual&&!sim.paused){const vv=a.v,me=sim;clearTimeout(sim.timer);renderPanel();
+  sim.timer=setTimeout(()=>{if(sim!==me||sim.paused)return;let fired=false;const go=()=>{if(fired||sim!==me||sim.paused||sim.manual)return;fired=true;clearTimeout(sim.timer);simStep()};
+   sayTwelvePhrase(vv,go);sim.timer=setTimeout(go,6000)},Math.max(1200,(S.cfg.pause12||4)*1000-1600)/sim.speed);return}
+ simSched(a.pre12?Math.max(2400,(S.cfg.pause12||4)*1000):a.d)}
 function simStop(done){if(!sim)return;clearTimeout(sim.timer);sim=null;renderPanel();if(done)toast('The show has finished.')}
 const simOpt={manual:false,split:false,speed:1};const SPD=[.25,.5,.75,1,1.25,1.5,2,3,4];
 
@@ -1997,6 +2009,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.2.1','2 Dec 2026',['Spokespersons greet Europe straight away and introduce themselves – no host introduction','16 different English voices that take turns – the same voice never speaks twice in a row','The country that gets the 12 points is called out with more excitement','The 12 points are always announced in English','The country name is spoken exactly when the 12 points appear on the scoreboard']],
 ['1.2.0','2 Dec 2026',['Spokespersons speak with natural neural voices (Piper) – the host introduces them, they greet Europe in English and announce their 12 points in their own language','Two famous music names for every one of the 269 countries – one is picked for each show','More phrases for the host and the spokespersons','Semi-final removed for now']],
 ['1.1.1','1 Dec 2026',['Every country has a preset spokesperson – a well-known Eurovision singer (type your own in the Jury tab)','Spokesperson: the host now announces the jury out loud (“Let’s go to Prague! Here is Mikolas Josef with the points from the Czech jury.”) instead of a card on the scoreboard – the card can still be switched on in Settings','Semi-final: fixed the style and qualifier buttons, animated flag cards with artist and song instead of photos, closer to the TV look','Statistics: fixed a layout clash']],
 ['1.1.0','1 Dec 2026',['Spokesperson card with “Here are the points from the … jury”','Semi-final: three styles – List (like 2024), Groups (like 2025, up to 25 countries) and Envelopes; 10–12 qualifiers; choose which countries take part','Spokespersons: “Good evening from …” with a city photo before each jury (name and city can be typed in the Jury tab)','Televote: countries that can no longer win fade out','Statistics after the final: who gave 12 points to whom, most 12 points, juries vs public','Semi-final in the main menu: qualifiers revealed in a random order with envelopes and flags']],
