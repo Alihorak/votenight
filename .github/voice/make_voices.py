@@ -59,14 +59,14 @@ HOST = ["Let's go to {place}! Here is {name} with the points from {jury}.",
         "And now, the points from {jury}. Over to you, {name}, in {place}!",
         "It's time for {country}! Hello, {name}!",
         "Let's hear from {country}. {name}, the stage is yours!"]
-SPK = ["Hello Europe, and good evening from {place}! Here are the results of {jury}.",
-       "Good evening Europe! Greetings from {place}. What a wonderful show tonight! Here are our points.",
-       "Hello from {place}! Congratulations on an amazing night. Here come the points from {country}.",
-       "Hi Europe! {country} is so proud to be part of tonight. Here are our votes.",
-       "Good evening, and greetings from beautiful {place}! These are the points of {jury}.",
-       "Hello everyone, and thank you for a fantastic show! Here are the results from {country}.",
-       "Hello Europe! It has been a night to remember here in {place}. Here are our points.",
-       "Good evening from {place}! Here are the votes of {jury}."]
+SPK = ["Hello Europe, this is {name}, and good evening from {place}! Here are the results of {jury}.",
+       "Good evening Europe! This is {name}, greeting you from {place}. What a wonderful show tonight! Here are our points.",
+       "Hello from {place}! This is {name}. Congratulations on an amazing night. Here come the points from {country}.",
+       "Hi Europe, it's {name}! {country} is so proud to be part of tonight. Here are our votes.",
+       "Good evening, this is {name}, with greetings from beautiful {place}! These are the points of {jury}.",
+       "Hello everyone, this is {name}, and thank you for a fantastic show! Here are the results from {country}.",
+       "Hello Europe! {name} here, in {place}. It has been a night to remember. Here are our points.",
+       "Good evening from {place}, this is {name}! Here are the votes of {jury}."]
 
 def h(s): return int(hashlib.md5(s.encode('utf8')).hexdigest(), 16)
 def get(url, path=None, tries=4):
@@ -109,14 +109,22 @@ def vid(key):  # short stable id for a voice
     ID[key] = 'v' + hashlib.md5(key.encode('utf8')).hexdigest()[:6]
     return ID[key]
 DRY = os.environ.get('DRY', '0') == '1'
-def synth(key, text, name):
+def synth(key, text, name, hype=False):
     out = os.path.join(OUT, name + '.ogg')
     if DRY or (os.path.exists(out) and not REDO): return name
     v = voice(key); wav = out[:-4] + '.wav'
     with wave.open(wav, 'wb') as wf:
-        if hasattr(v, 'synthesize_wav'): v.synthesize_wav(text, wf)
+        if hype:
+            try:
+                from piper import SynthesisConfig
+                v.synthesize_wav(text, wf, syn_config=SynthesisConfig(length_scale=0.88, noise_scale=0.85, noise_w_scale=1.0))
+            except Exception:
+                try: v.synthesize(text, wf, length_scale=0.88, noise_scale=0.85, noise_w=1.0)
+                except Exception: v.synthesize_wav(text, wf) if hasattr(v, 'synthesize_wav') else v.synthesize(text, wf)
+        elif hasattr(v, 'synthesize_wav'): v.synthesize_wav(text, wf)
         else: v.synthesize(text, wf)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-17:TP=-2:LRA=9', '-ac', '1', '-ar', '24000', '-c:a', 'libopus', '-b:a', '20k', out], check=True)
+    pre = 'asetrate=22050*1.07,aresample=22050,atempo=0.97,' if hype else ''
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af', pre + 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-17:TP=-2:LRA=9' + (',volume=1.5dB' if hype else ''), '-ac', '1', '-ar', '24000', '-c:a', 'libopus', '-b:a', '20k', out], check=True)
     os.remove(wav); return name
 
 from babel import Locale
@@ -133,22 +141,28 @@ for code, d in people.items():
     jury = ('the %s jury' % DEM[code]) if code in DEM else ('the jury of %s' % country)
     plist = []
     for i, (name, g) in enumerate(d['p']):
-        f = dict(place=place, country=country, jury=jury)
-        sv = SPK[h(name + 'g') % len(SPK)]
-        en = SPKV[g][h(name) % len(SPKV[g])]; ev = vid(en)
-        jobs.setdefault(en, []).append((sv.format(**f), 'g_%s_%d' % (code, i)))
-        jobs.setdefault(en, []).append((TWELVE['en'], 't_' + ev))
-        plist.append({'n': name, 'g': g, 's': 'g_%s_%d' % (code, i), 't': 't_' + ev, 'ne': ev})
-        man['n'].setdefault(ev, {})
-        for rc in NAME:
-            jobs.setdefault(en, []).append((NAME[rc] + '!', 'n_%s_%s' % (ev, rc))); man['n'][ev][rc] = 1
+        f = dict(place=place, country=country, jury=jury, name=name)
+        L = SPKV[g]; a0 = h(name) % len(L); a1 = (a0 + 1 + h(name + 'b') % (len(L) - 1)) % len(L)
+        alts = []
+        for k, ai in enumerate((a0, a1)):
+            en = L[ai]; ev = vid(en)
+            sv = SPK[h(name + 'g' + str(k)) % len(SPK)]
+            jobs.setdefault(en, []).append((sv.format(**f), 'p_%s_%d_%d' % (code, i, k)))
+            jobs.setdefault(en, []).append((TWELVE['en'], 't_' + ev))
+            alts.append({'s': 'p_%s_%d_%d' % (code, i, k), 'ne': ev})
+            if ev not in man['n']:
+                man['n'][ev] = {}
+                for rc in NAME:
+                    jobs.setdefault(en, []).append((NAME[rc] + '!', 'x_%s_%s' % (ev, rc), True)); man['n'][ev][rc] = 1
+        plist.append({'n': name, 'g': g, 'a': alts})
     man['p'][code] = plist
-total = sum(len(set(v)) for v in jobs.values()); done = 0; t0 = time.time()
+total = sum(len({it[1] for it in v}) for v in jobs.values()); done = 0; t0 = time.time()
 for key, items in jobs.items():
     seen = set()
-    for text, name in items:
+    for it in items:
+        text, name = it[0], it[1]
         if name in seen: continue
-        seen.add(name); synth(key, text, name); done += 1
+        seen.add(name); synth(key, text, name, len(it) > 2); done += 1
         if done % 200 == 0: print('%d/%d clips, %.0fs' % (done, total, time.time() - t0)); sys.stdout.flush()
 man['n'] = {k: sorted(v) for k, v in man['n'].items()}
 old = os.path.join(OUT, 'voice.json')
@@ -158,7 +172,7 @@ if ONLY and os.path.exists(old):
     man = o
 json.dump(man, open(old, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 if not ONLY and not DRY:
-    keep = {x for v in jobs.values() for _, x in v}
+    keep = {it[1] for v in jobs.values() for it in v}
     gone = [f for f in os.listdir(OUT) if f.endswith('.ogg') and f[:-4] not in keep]
     for f in gone: os.remove(os.path.join(OUT, f))
     print('removed', len(gone), 'unused clips')
