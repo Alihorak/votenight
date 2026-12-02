@@ -161,12 +161,16 @@ TVV = [AVAIL[b] for b in ('en_GB-cori', 'en_GB-alba', 'en_US-amy', 'en_US-lessac
 TV_INTRO = ["Here we go!", "Next up!", "The viewers have spoken!", "Let's see!", "And now!", "Europe has voted!",
             "Moving on!", "Here comes the televote!", "Okay, next!", "Let's find out!", "The public has decided!", "Who's next?"]
 TV_REACT = ["Wow!", "What a result!", "Incredible!", "That's huge!", "Amazing!", "Unbelievable!"]
+TV_BIG = ["Get ready for this…", "Brace yourselves…", "This is a big one…", "Hold on to your seats…", "Are you ready?"]
+TV_ZERO = ["I'm so sorry… zero points.", "Unfortunately… zero points.", "Oh no… zero points from the public."]
 TV_MAX = 720
-man['tv'] = {'v': [], 'i': len(TV_INTRO), 'r': len(TV_REACT), 'max': TV_MAX}
+man['tv'] = {'v': [], 'i': len(TV_INTRO), 'r': len(TV_REACT), 'b': len(TV_BIG), 'z': len(TV_ZERO), 'max': TV_MAX}
 for key in TVV:
     k = vid(key); man['tv']['v'].append(k); J = jobs.setdefault(key, [])
     for i, t in enumerate(TV_INTRO): J.append((t, 'ti_%s_%d' % (k, i)))
     for i, t in enumerate(TV_REACT): J.append((t, 'tr_%s_%d' % (k, i), True))
+    for i, t in enumerate(TV_BIG): J.append((t, 'tb_%s_%d' % (k, i)))
+    for i, t in enumerate(TV_ZERO): J.append((t, 'tz_%s_%d' % (k, i)))
     for rc in NAME: J.append((NAME[rc] + '…', 'c_%s_%s' % (k, rc)))
     for n in range(TV_MAX + 1):
         J.append(('got zero points.' if n == 0 else 'got one point!' if n == 1 else 'got %d points!' % n, 'tn_%s_%d' % (k, n)))
