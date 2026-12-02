@@ -858,7 +858,15 @@ select.inp{padding-right:30px}
 @media (prefers-reduced-motion:reduce){.split .cft{display:none}.split .duel{opacity:1;animation:none}}
 
 /* ===== can X still win: countries without a chance fade out ===== */
-.row.nowin{opacity:.38;filter:saturate(.25);transition:opacity .8s ease,filter .8s ease,transform 1.25s cubic-bezier(.2,.9,.25,1)}
+.row.nowin{transition:transform 1.25s cubic-bezier(.2,.9,.25,1)}
+/* countries that can no longer win: a lighter shade of the theme colour instead of fading out */
+.stage .row.nowin{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)),linear-gradient(90deg,rgb(var(--a1)),rgba(var(--a2),.92))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important;opacity:1!important;filter:none!important}
+.stage .row.nowin::before{opacity:0!important}
+.stage[data-skin=pill] .row.nowin,.stage[data-skin=bubble] .row.nowin{background:none!important;box-shadow:none!important}
+.stage[data-skin=pill] .row.nowin::after,.stage[data-skin=bubble] .row.nowin::after{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)),linear-gradient(90deg,rgb(var(--a1)),rgba(var(--a2),.92))!important;opacity:1!important}
+.stage .row.nowin *{opacity:1!important;filter:none!important}
+.stage .row.nowin .nm{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.stage .row.nowin .sc{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 /* ===== spokesperson greeting ===== */
 .greet{position:absolute;inset:0;z-index:41;display:grid;place-items:end center;padding-bottom:7cqh;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;background:linear-gradient(0deg,rgba(var(--bg0),.82),rgba(var(--bg0),.35) 55%,transparent)}
 .greet.on{opacity:1;visibility:visible;transition:opacity .5s ease}
@@ -1102,6 +1110,10 @@ select.inp{padding-right:30px}
 
 .spkrow2{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:13px}
 .spkrow2 span{opacity:.6}.spkrow2 b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spkrow2 .btn{padding:4px 8px}
+
+.ownbox{margin:4px 0 12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
+.ownh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.ownh span{opacity:.65;font-size:12px}
+.owng{display:grid;grid-template-columns:1fr 1fr;gap:6px}.owng label{display:flex;align-items:center;gap:6px}.owng b{width:22px;text-align:right;font-size:13px}.owng select{flex:1;min-width:0;padding:4px 6px;font-size:12px}
 </style>
 </head>
 <body data-pal="purple">
@@ -1163,7 +1175,7 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();r
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 const CFG_DEF={theme:'purple',bg:'aurora',dark:0,rowShape:'round',flagStyle:'inset',rowOp:85,font:'default',boardLang:'en',showName:false,nowBar:'dots',voteTag:true,lead:true,toAward:true,douze:true,winner:true,place:'results',juryOrder:'down',low:'last1',revealBy:'jury',sfx:true,vol:80,agree:80,bloc:50,customFlags:true,packs:'all',revealAuto:false,skin:'classic',flagShape:'rect',showSign:false,douzePos:'top',boardSize:100,boardX:50,cAccent:'#ff6c34',cBg:'#3a1208',cRow:'#c8462a',bgMedia:null,cv:3,customSaved:[],snd:{},awPos:'bottom',layout:'side',photos:true,logo:null,tvSec:5,pause12:4,midRes:true,tvEnd:25,splitN:3,greet:true,greetCard:false,semiAll:true,greetSec:4,canWin:true,semiN:10,semiSec:6,uiFont:'montserrat',fontFile:null};
-function defState(){return{v:1,name:'Grand Final',parts:[],extras:[],order:[],customs:{},entries:{},scale:SCALE_DEF.slice(),jury:{},shown:{},cur:0,phase:'jury',tele:{},rotw:true,revealed:[],mode:'live',showWin:true,q:{},spk:{},fx:{id:'init',type:'load'},cfg:Object.assign({},CFG_DEF)}}
+function defState(){return{v:1,name:'Grand Final',parts:[],extras:[],order:[],customs:{},entries:{},scale:SCALE_DEF.slice(),jury:{},shown:{},cur:0,phase:'jury',tele:{},rotw:true,revealed:[],mode:'live',showWin:true,q:{},spk:{},intro:true,fx:{id:'init',type:'load'},cfg:Object.assign({},CFG_DEF)}}
 function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  const known=c=>typeof c==='string'&&(BY[c]||(o.customs&&o.customs[c]));
  s.name=typeof o.name==='string'?o.name.slice(0,80):s.name;
@@ -1177,7 +1189,7 @@ function tidy(o){const s=defState();if(!o||typeof o!=='object')return s;
  s.cur=Number.isInteger(o.cur)?Math.max(0,Math.min(o.cur,s.order.length)):0;
  s.phase=['jury','juryres','tele','final'].includes(o.phase)?o.phase:'jury';
  s.revealed=Array.isArray(o.revealed)?o.revealed.filter(c=>s.parts.includes(c)):[];
- s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;s.pseed=typeof o.pseed==='number'?o.pseed:(Math.random()*1e9|0);s.intro=!!o.intro;s.spk=o.spk&&typeof o.spk==='object'?o.spk:{};s.stats=!!o.stats;s.teleB=o.teleB&&typeof o.teleB==='object'?o.teleB:null;s.semi=null;/* semi-final switched off for now */s.split=o.split&&Array.isArray(o.split.codes)?o.split:null;s.sp1=!!o.sp1;s.sp2=!!o.sp2;s.mid=!!o.mid;s.midDone=!!o.midDone;s.host=typeof o.host==='string'&&(BY[o.host]||(o.customs&&o.customs[o.host]))?o.host:'';s.edition=typeof o.edition==='string'?o.edition.slice(0,40):'';s.tagline=typeof o.tagline==='string'?o.tagline.slice(0,80):'';
+ s.rotw=o.rotw!==false;s.mode=o.mode==='ai'?'ai':'live';s.showWin=o.showWin!==false;s.pseed=typeof o.pseed==='number'?o.pseed:(Math.random()*1e9|0);s.intro=!!o.intro||(s.phase==='jury'&&!o.mid&&!Object.values(s.shown||{}).some(a=>a&&a.length)&&!(s.semi&&s.semi.on));s.spk=o.spk&&typeof o.spk==='object'?o.spk:{};s.stats=!!o.stats;s.teleB=o.teleB&&typeof o.teleB==='object'?o.teleB:null;s.semi=null;/* semi-final switched off for now */s.split=o.split&&Array.isArray(o.split.codes)?o.split:null;s.sp1=!!o.sp1;s.sp2=!!o.sp2;s.mid=!!o.mid;s.midDone=!!o.midDone;s.host=typeof o.host==='string'&&(BY[o.host]||(o.customs&&o.customs[o.host]))?o.host:'';s.edition=typeof o.edition==='string'?o.edition.slice(0,40):'';s.tagline=typeof o.tagline==='string'?o.tagline.slice(0,80):'';
  s.cfg=Object.assign({},CFG_DEF,o.cfg||{});if(o.cfg&&o.cfg.cv===2){s.cfg.packs='all';s.cfg.uiFont='montserrat';s.cfg.cv=3}
  if(!s.cfg.snd||typeof s.cfg.snd!=='object')s.cfg.snd={};if(!['bottom','left','right','off'].includes(s.cfg.awPos))s.cfg.awPos=s.cfg.toAward===false?'off':'bottom';
  if(!o.cfg||!o.cfg.cv){s.cfg.showName=false;s.cfg.showSign=false;s.cfg.douzePos=(o.cfg&&o.cfg.douze===false)?'off':'top';s.cfg.cv=2}
@@ -1523,7 +1535,7 @@ function makeBoard(host){
    const col=Math.floor(i/per),r=i%per;const x=(awP==='left'?1.45*rh:0)+col*(colW+gap),y=(hd+hg+rOff)*rh+r*(1+g)*rh;if(!el._new&&!quiet&&el._ty!=null&&(Math.abs(el._tx-x)>1||Math.abs(el._ty-y)>1)){const up=(x<el._tx-1)||(Math.abs(el._tx-x)<=1&&y<el._ty);el.classList.toggle('mvup',up);el.classList.toggle('mvdn',!up);clearTimeout(el._mvT);el._mvT=setTimeout(()=>el.classList.remove('mvup','mvdn'),1500)}el._tx=x;el._ty=y;
    el.style.width=colW+'px';el.style.transform=`translate(${x}px,${y}px)`;
    const got=recv[p];const isTop=got!=null&&got===topV;
-   el.classList.toggle('vt',!!c.voteTag&&p===cv&&!midOn);
+   el.classList.toggle('vt',!!c.voteTag&&p===cv&&!midOn&&!s.intro);
    el.classList.toggle('got',got!=null&&!isTop);el.classList.toggle('tw',isTop);
    const tv=tele&&tele.code===p;el.classList.toggle('rv',!!tv&&tele.stage!=='count');
    const dn=(s.phase==='tele'||s.phase==='final')&&s.revealed.includes(p)&&!tv;el.classList.toggle('dn',dn);
@@ -1601,7 +1613,7 @@ function closeModal(){$('#modal').innerHTML=''}
 function ask(title,text,ok){return new Promise(res=>{const ov=modal(`<div class="mh"><h2>${esc(title)}</h2></div><div class="mb"><p class="note" style="font-size:15px;color:inherit">${esc(text)}</p></div><div class="mf2"><button class="btn gh" data-r="0">Cancel</button><button class="btn pri" data-r="1">${esc(ok||'Confirm')}</button></div>`,'sm');ov.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){closeModal();res(b.dataset.r==='1')}});ov.querySelector('.pri').focus()})}
 
 /* ---- contest actions ---- */
-function resetPoints(s){s.split=null;s.sp1=false;s.sp2=false;s.mid=false;s.midDone=false;s.jury={};s.shown={};s.cur=0;s.phase='jury';s.tele={};s.revealed=[];s.showWin=true}
+function resetPoints(s){s.intro=true;s.split=null;s.sp1=false;s.sp2=false;s.mid=false;s.midDone=false;s.jury={};s.shown={};s.cur=0;s.phase='jury';s.tele={};s.revealed=[];s.showWin=true}
 function loadSample(){commit(()=>{const cfg=S.cfg;S=defState();S.cfg=cfg;S.name=SAMPLE.name;S.parts=SAMPLE.entries.map(e=>e[0]);SAMPLE.entries.forEach(e=>S.entries[e[0]]=[e[1],e[2]]);S.extras=SAMPLE.extras.slice();S.order=shuffle([...S.parts,...S.extras]);fx({type:'load'})});armed=null;toast('Sample loaded: Eurovision 2025 Grand Final.')}
 function setPart(c,role){if(lockParts()){toast('You cannot change the participants during the show. Use “Clear all points” first.');return}commit(()=>{S.parts=S.parts.filter(x=>x!==c);S.extras=S.extras.filter(x=>x!==c);if(role==='p')S.parts.push(c);if(role==='x')S.extras.push(c);if(role)!S.order.includes(c)&&S.order.push(c);else{S.order=S.order.filter(x=>x!==c);delete S.entries[c]}fx({type:'load'})})}
 const lockParts=()=>anyPoints()||sim;
@@ -1637,16 +1649,16 @@ function teleNext(){
  if(S.split){
   if(S.split.done){const fin=S.phase==='final',duel=!!S.split.fin;commit(()=>{S.split=null;fx({type:'next'})});if(fin){autoStop();if(!duel)setTimeout(()=>sfx('win'),1600)}return 'close'}
   const nx=revealOrder().find(p=>!S.revealed.includes(p));if(!nx)return;const pts=+S.tele[nx]||0;
-  const fin=!!S.split.fin;commit(()=>{S.revealed.push(nx);S.split.done=true;S.split.hit=nx;fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
-  if(fin){sfx('tele');setTimeout(()=>sfx('win'),4300)}else sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele');return 'reveal'}
+  if(tvPend)return 'pend';const fin=!!S.split.fin;teleSay(nx,pts,()=>{if(!S.split||S.split.done||S.revealed.includes(nx))return;commit(()=>{S.revealed.push(nx);S.split.done=true;S.split.hit=nx;fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
+  if(fin){sfx('tele');setTimeout(()=>sfx('win'),4300)}else sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele')});return 'reveal'}
  if(S.phase!=='tele')return;const left=revealOrder().filter(p=>!S.revealed.includes(p));if(!left.length)return;
  const N=+S.cfg.splitN||0;
  if(N&&S.parts.length>=2){const tot=totalsNow();
   if(!S.sp1&&left.length===Math.min(N,S.parts.length)&&left.length>1){const codes=left.slice().sort((a,b)=>tot[a]-tot[b]);commit(()=>{S.sp1=true;S.split={codes,done:false};fx({type:'split'})});sfx('low',3);return 'open'}
   if(!S.sp2&&left.length===1){const last=left[0];const lead=S.parts.filter(p=>p!==last).sort((a,b)=>tot[b]-tot[a])[0];commit(()=>{S.sp2=true;S.sp1=true;S.split={codes:tot[last]<=tot[lead]?[last,lead]:[lead,last],done:false,fin:true,last,lead};fx({type:'split'})});sfx('low',3);return 'open'}}
- const nx=left[0];const pts=+S.tele[nx]||0;
- commit(()=>{S.revealed.push(nx);fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
- sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele');if(S.phase==='final'){autoStop();setTimeout(()=>sfx('win'),3000)}return 'reveal'}
+ if(tvPend)return 'pend';const nx=left[0];const pts=+S.tele[nx]||0;
+ teleSay(nx,pts,()=>{if(S.revealed.includes(nx)||S.phase!=='tele'||S.split)return;commit(()=>{S.revealed.push(nx);fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
+ sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele');if(S.phase==='final'){autoStop();setTimeout(()=>sfx('win'),3000)}});return 'reveal'}
 const SEMI_MAX=25;
 function semiInc(){const m=S.semi;return (m.inc&&m.inc.length?m.inc:S.parts).filter(p=>S.parts.includes(p))}
 function semiNmax(){const n=semiInc().length;return Math.max(1,n-1)}
@@ -1662,17 +1674,26 @@ function vStop(){vq=[];if(vAud){try{vAud.pause()}catch(e){}vAud=null}try{speechS
 function vNext(){const f=vq.shift();if(!f){vAud=null;return}if(typeof f==='function'){f();vNext();return}const a=new Audio('voice/'+f+'.ogg');a.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));vAud=a;a.onended=vNext;a.onerror=vNext;a.play().catch(vNext)}
 function vPlay(files){vStop();vq=files.filter(Boolean);vNext()}
 const voiceOn=()=>S.cfg.greet!==false&&S.cfg.sfx!==false;
-function ttsSay(txt,g){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);const vo=pickVoice('en');if(vo){u.voice=vo;u.lang=vo.lang}else u.lang='en-GB';u.pitch=g==='m'?.9:1.1;u.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));speechSynthesis.speak(u)}catch(e){}}
+function ttsSay(txt,g,then){if(!('speechSynthesis' in window)){then&&then();return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);const vo=pickVoice('en');if(vo){u.voice=vo;u.lang=vo.lang}else u.lang='en-GB';u.pitch=g==='m'?.9:1.1;u.volume=Math.max(.2,Math.min(1,(S.cfg.vol??80)/100));if(then){let f=false;const go=()=>{if(!f){f=true;then()}};u.onend=go;u.onerror=go;setTimeout(go,12000)}speechSynthesis.speak(u)}catch(e){then&&then()}}
 /* each spokesperson has two voices – the one that did not speak just before is used, so voices never repeat back to back */
 let vRecent=[],vPick={};
 function voiceOf(v,fresh){const P=VOICE&&VOICE.p&&VOICE.p[v];const p=P?P[spkIdx(S,v)]||P[0]:null;if(!p||!p.a)return null;
  if(!fresh&&vPick[v])return vPick[v];const ok=p.a.filter(x=>!vRecent.includes(x.ne));const a=(ok.length?ok:p.a.filter(x=>x.ne!==vRecent[0]))[0]||p.a[0];
  vPick[v]=a;if(vRecent[0]!==a.ne)vRecent=[a.ne,...vRecent.filter(x=>x!==a.ne)].slice(0,2);return a}
-function speakGreet(v){twelveSaid=null;if(!v||!voiceOn())return;const p=voiceOf(v,true);if(p){vPlay([p.s]);return}
+function speakGreet(v,then){twelveSaid=null;if(!v||!voiceOn()){then&&then();return}const p=voiceOf(v,true);if(p){vPlay([p.s,then||null]);return}
  const pp=spkPerson(S,v),nm=pp?pp[0]:'',city=CITY[v]||nameOf(v,'en'),jury=DEM[v]?'the '+DEM[v]+' jury':'the jury of '+nameOf(v,'en');
- ttsSay(`Hello Europe${nm?`, this is ${nm},`:`,`} and good evening from ${city}! Here are the results of ${jury}.`,pp&&pp[1])}
+ ttsSay(`Hello Europe${nm?`, this is ${nm},`:`,`} and good evening from ${city}! Here are the results of ${jury}.`,pp&&pp[1],then)}
 /* 12 points: the phrase comes first (always in English), the country name exactly when the 12 lands on the board */
 window.__onPts=(v,i,vals)=>{if(S.phase!=='jury')return;clearTimeout(window.__twTm);if(i===0)sayTwelveName(v);else if(i===1&&!sim&&vals.length>1)window.__twTm=setTimeout(()=>{const sh=S.shown[v]||[];if(S.phase==='jury'&&curVoter()===v&&!sh.includes(vals[0]))sayTwelvePhrase(v)},1700)};
+/* televote host: one female voice reads the whole televote; a new televote may get another one */
+let tvVoice=null,tvLast=null,tvPend=false;
+function tvPickVoice(){const L=(VOICE&&VOICE.tv&&VOICE.tv.v)||[];if(!L.length)return null;const c=L.filter(x=>x!==tvLast);tvLast=c[Math.floor(Math.random()*c.length)]||L[0];return tvLast}
+function teleSay(code,pts,reveal){let done=false;const go=()=>{if(done)return;done=true;tvPend=false;reveal()};
+ if(!voiceOn()||S.cfg.teleVoice===false){go();return}
+ if(!tvVoice||!S.revealed.length)tvVoice=tvPickVoice();const T=VOICE&&VOICE.tv,v=tvVoice,R=n=>Math.floor(Math.random()*n);
+ const top=pts>0&&pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0));tvPend=true;setTimeout(go,7000);
+ if(T&&v&&/^[A-Z]{2}$/.test(code)){vPlay([Math.random()<.55?`ti_${v}_${R(T.i)}`:null,`c_${v}_${code}`,go,pts<=T.max?`tn_${v}_${pts}`:()=>ttsSay(`got ${pts} points!`,'f'),top?`tr_${v}_${R(T.r)}`:null]);return}
+ ttsSay(nameOf(code,'en')+'…','f',()=>{go();ttsSay(pts===1?'got one point!':`got ${pts} points!`,'f')})}
 function twelveTo(v){const top=voterVals(v)[0];return (S.jury[v]||{})[top]||null}
 function sayTwelvePhrase(v,then){if(!v||!voiceOn()){then&&then();return}const p=voiceOf(v);
  if(p){vPlay(['t_'+p.ne,then||null]);return}
@@ -1722,12 +1743,27 @@ function autoStop(){if(autoT){clearInterval(autoT);autoT=null;renderPanel()}}
 let sim=null;
 function simPlan(){const A=[];S.order.forEach((v,i)=>{if(S.cfg.midRes!==false&&S.order.length>=4&&i===Math.floor(S.order.length/2))A.push({t:'mid',d:Math.max(4000,(S.cfg.midSec||7)*1000)});A.push({t:'jury',i,d:1500+(S.cfg.greet!==false?5200:0)});const vals=voterVals(v);const bc2=S.cfg.low==='all'?3:bigCount();const big=vals.slice(0,Math.min(bc2,vals.length));const low=vals.filter(x=>!big.includes(x));if(low.length)A.push({t:'show',v,vals:low,d:1900});big.slice().sort((a,b)=>a-b).forEach(x=>A.push({t:'show',v,vals:[x],d:x===vals[0]?3700:1900}));const tIdx=A.findIndex(a=>a.t==='show'&&a.v===v&&a.vals.length===1&&a.vals[0]===vals[0]);if(tIdx>0&&A[tIdx-1].t==='show'&&A[tIdx-1].v===v)A[tIdx-1].pre12=true});
  A.push({t:'juryres',d:3800});if(sim&&sim.split)A.push({t:'wait'});A.push({t:'tele',d:1600});A.push({t:'reveal'});return A}
+let ownV=null;
+function pOwn(){if(!S.order.length)return '';const v=S.order.includes(ownV)?ownV:S.order[0];ownV=v;const vals=voterVals(v),g=S.jury[v]||{};
+ const opts=S.parts.filter(p=>p!==v).sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));const done=S.order.filter(juryDone).length;
+ return `<div class="ownbox"><div class="ownh"><b>Jury votes</b><span>${done} of ${S.order.length} complete${done<S.order.length?' – the rest will be generated':''}</span></div>
+ <div class="row2"><select class="inp" id="ownv" aria-label="Jury">${S.order.map((o,i)=>`<option value="${o}" ${o===v?'selected':''}>${i+1}. ${esc(nameOf(o))}${juryDone(o)?' ✓':''}</option>`).join('')}</select></div>
+ <div class="owng">${vals.map(x=>`<label><b>${x}</b><select class="inp" data-ownx="${x}"><option value="">—</option>${opts.map(p=>{const used=Object.entries(g).some(([k,c])=>c===p&&+k!==x&&vals.includes(+k));return `<option value="${p}" ${g[x]===p?'selected':''} ${used?'disabled':''}>${esc(nameOf(p))}</option>`}).join('')}</select></label>`).join('')}</div>
+ <div class="row2"><button class="btn gh sm" data-a="ownRand">${ICON.dice}Random</button><button class="btn gh sm" data-a="ownClr">Clear</button><button class="btn sm" data-a="ownNext">Next jury${ICON.next}</button></div></div>`}
+function juryDone(v){const g=S.jury[v]||{},vals=voterVals(v);const got=vals.map(x=>g[x]).filter(p=>p&&p!==v&&S.parts.includes(p));return got.length===vals.length&&new Set(got).size===got.length}
 function simStart(){if(S.parts.length<2||!S.order.length){toast('Add at least 2 countries first.');return}
- commit(()=>{ensureQ(true);resetPoints(S);S.order.forEach(fillJury);fillTele();fx({type:'next'})});
- sim={i:0,paused:false,manual:!!simOpt.manual,split:!!simOpt.split,speed:simOpt.speed||1,timer:null,waiting:false};sim.plan=simPlan();tab='jury';simSched(400)}
+ if(simOpt.own){const keepJ=S.jury,keepT=S.tele,keepB=S.teleB,hasT=Object.values(S.tele||{}).some(x=>+x>0);const mine=S.order.filter(juryDone);
+  commit(()=>{ensureQ(true);resetPoints(S);S.order.forEach(v=>{if(mine.includes(v))S.jury[v]=keepJ[v];else fillJury(v)});if(hasT){S.tele=keepT;S.teleB=keepB}else fillTele();fx({type:'next'})});
+  toast(mine.length===S.order.length?'Running the show with your jury votes.':`Your votes are used for ${mine.length} of ${S.order.length} juries – the rest were generated.`)}
+ else commit(()=>{ensureQ(true);resetPoints(S);S.order.forEach(fillJury);fillTele();fx({type:'next'})});
+ sim={i:0,paused:false,manual:!!simOpt.manual,split:!!simOpt.split,speed:simOpt.speed||1,timer:null,waiting:false};sim.plan=[{t:'intro',d:1800},...simPlan()];tab='jury';simSched(3200)}
 function simSched(d){clearTimeout(sim.timer);if(sim.paused||sim.manual||sim.waiting){renderPanel();return}sim.timer=setTimeout(simStep,d/sim.speed);renderPanel()}
 function simStep(){if(!sim)return;const a=sim.plan[sim.i++];if(!a){simStop(true);return}
- if(a.t==='jury'){commit(()=>{S.mid=false;S.cur=a.i;S.phase='jury';fx({type:'next'})},false);speakGreet(S.order[a.i])}
+ if(a.t==='intro'){commit(()=>{S.intro=false},false);sfx('teleTop')}
+ else if(a.t==='jury'){commit(()=>{S.mid=false;S.cur=a.i;S.phase='jury';fx({type:'next'})},false);
+  if(voiceOn()&&!sim.manual){const me=sim;let fired=false;const go=()=>{if(fired||sim!==me||sim.paused||sim.manual)return;fired=true;clearTimeout(sim.timer);sim.timer=setTimeout(simStep,Math.min(1400,500/sim.speed))};
+   clearTimeout(sim.timer);renderPanel();sim.timer=setTimeout(go,14000);speakGreet(S.order[a.i],go);return}
+  speakGreet(S.order[a.i])}
  else if(a.t==='mid'){commit(()=>{S.mid=true;S.midDone=true;fx({type:'next'})},false);sfx('tele')}
  else if(a.t==='show'){commit(()=>{const sh=S.shown[a.v]||(S.shown[a.v]=[]);sh.push(...a.vals);fx({type:'pts',voter:a.v,vals:a.vals,top:voterVals(a.v)[0]})},false);ptsSound(a.v,Math.max(...a.vals))}
  else if(a.t==='juryres')commit(()=>{S.phase='juryres';S.cur=S.order.length;fx({type:'next'})},false);
@@ -1742,7 +1778,7 @@ function simStep(){if(!sim)return;const a=sim.plan[sim.i++];if(!a){simStop(true)
    sayTwelvePhrase(vv,go);sim.timer=setTimeout(go,6000)},Math.max(1200,(S.cfg.pause12||4)*1000-1600)/sim.speed);return}
  simSched(a.pre12?Math.max(2400,(S.cfg.pause12||4)*1000):a.d)}
 function simStop(done){if(!sim)return;clearTimeout(sim.timer);sim=null;renderPanel();if(done)toast('The show has finished.')}
-const simOpt={manual:false,split:false,speed:1};const SPD=[.25,.5,.75,1,1.25,1.5,2,3,4];
+const simOpt={manual:false,split:false,speed:1,own:false};const SPD=[.25,.5,.75,1,1.25,1.5,2,3,4];
 
 /* ---- panel rendering ---- */
 const ICON={prev:'<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>',undo:'<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',dice:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',skip:'<svg viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM19 5v14"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',shuffle:'<svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',trophy:'<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'};
@@ -1779,12 +1815,14 @@ function pSetup(){const lock=lockParts();
   <label class="lbl">Jury–televote agreement</label><div class="rng"><input type="range" min="30" max="90" step="5" value="${S.cfg.agree}" data-cfg="agree"><output>${S.cfg.agree} %</output></div>
   <label class="lbl">Bloc voting (neighbours and friends)</label><div class="rng"><input type="range" min="10" max="90" step="5" value="${S.cfg.bloc}" data-cfg="bloc"><output>${S.cfg.bloc} %</output></div>
   <div class="opt"><span>Pause before the televote</span><button class="tg2 ${simOpt.split?'on':''}" data-a="simo" data-k="split" aria-label="Pause before the televote"></button></div>
+  <div class="opt"><span>Use the jury votes I set</span><button class="tg2 ${simOpt.own?'on':''}" data-a="simo" data-k="own" aria-label="Use the jury votes I set"></button></div>
+  ${simOpt.own&&!sim?pOwn():''}
   <div class="opt"><span>Advance manually (Space)</span><button class="tg2 ${simOpt.manual?'on':''}" data-a="simo" data-k="manual" aria-label="Advance manually"></button></div>
   <div class="opt"><span>Speed</span></div><div class="rng"><input type="range" id="simspd" min="0" max="8" step="1" value="${Math.max(0,SPD.indexOf(simOpt.speed))}"><output>${simOpt.speed}×</output></div>
   <label class="lbl">Pause before the 12 points</label><div class="rng"><input type="range" id="p12" min="2" max="12" step="0.5" value="${S.cfg.pause12||4}"><output>${S.cfg.pause12||4} s</output></div>
   <label class="lbl">Time per televote country</label><div class="rng"><input type="range" id="tvsec" min="3" max="15" step="1" value="${S.cfg.tvSec||5}"><output>${S.cfg.tvSec||5} s</output></div>
   <label class="lbl">Time per televote country – last 8</label><div class="rng"><input type="range" id="tvend" min="3" max="40" step="1" value="${S.cfg.tvEnd||25}"><output>${S.cfg.tvEnd||25} s</output></div>
-  <div class="row2" style="margin-top:10px">${sim?`<button class="btn warn" data-a="simStop">${ICON.stop}Stop the show</button>`:`<button class="btn pri" data-a="simStart">${ICON.play}Generate points & run</button>`}</div>`}`,true);
+  <div class="row2" style="margin-top:10px">${sim?`<button class="btn warn" data-a="simStop">${ICON.stop}Stop the show</button>`:`<button class="btn pri" data-a="simStart">${ICON.play}${simOpt.own?'Run with my jury votes':'Generate points & run'}</button>`}</div>`}`,true);
  h+=sec('parts','Participants',`${S.parts.length} on the scoreboard · ${S.extras.length} voter only`,`${lock?'<p class="note" style="margin:0 0 8px">🔒 Locked during the show. Click <b>Clear all points</b> if you want to change the participants.</p>':''}
   <div class="row2"><input class="inp" id="filter" placeholder="Filter countries…" value="${esc(filter)}"><select class="inp" id="packsel" style="flex:0 0 auto;width:auto" aria-label="Country group">${CONT.map(([v,t])=>`<option value="${v}" ${(S.cfg.packs||'e')===v?'selected':''}>${t}</option>`).join('')}</select></div>
   <div class="list" id="clist">${countryList()}</div>
@@ -1842,7 +1880,8 @@ function pTele0(){
 /* ---- settings ---- */
 function installFont(f){if(!/\.(otf|ttf|woff2?)$/i.test(f.name)){toast('Choose a font file: .otf, .ttf, .woff or .woff2.');return}if(f.size>15*1024*1024){toast('The font file is too large.');return}const id=uid();f.arrayBuffer().then(b=>new FontFace('DPTest',b).load()).then(()=>IDB.put('font',{id,blob:f,name:f.name})).then(()=>{commit(()=>{S.cfg.fontFile={id,name:f.name.replace(/\.[^.]+$/,'').slice(0,40)};S.cfg.uiFont='custom'},false);if($('#modal .stabs'))settings();toast('Font added and switched on: '+f.name)}).catch(()=>toast('This file could not be read as a font.'))}
 function installLogo(f){if(!/^image\//.test(f.type)){toast('Choose an image (PNG, SVG, WebP…).');return}if(f.size>20*1024*1024){toast('The logo is too large (max 20 MB).');return}const id=uid();IDB.put('logo',{id,blob:f}).then(()=>{commit(()=>{S.cfg.logo={id,name:f.name.slice(0,60)}},false);toast('Logo set: '+f.name)}).catch(()=>toast('The logo could not be saved here.'))}
-function toggleIntro(){commit(()=>{S.intro=!S.intro},false);if(S.intro)sfx('teleTop')}
+function introIfFresh(){if(!S.intro&&!sim&&S.parts.length>1&&S.phase==='jury'&&!S.mid&&!Object.values(S.shown||{}).some(a=>a&&a.length))commit(()=>{S.intro=true},false)}
+function toggleIntro(){commit(()=>{S.intro=!S.intro},false);if(S.intro){sfx('teleTop');return}const v=curVoter();if(!sim&&v&&S.phase==='jury'&&!S.mid&&!(S.shown[v]||[]).length)setTimeout(()=>{if(!S.intro&&curVoter()===v)speakGreet(v)},1200)}
 function installBg(f){const vid=/^video\//.test(f.type);if(!vid&&!/^image\//.test(f.type)){toast('Choose an image, a GIF or an MP4/WebM video.');return}if(f.size>150*1024*1024){toast('The file is too large (max 150 MB).');return}const id=uid();IDB.put('bg',{id,type:vid?'video':'image',blob:f}).then(()=>{commit(()=>{S.cfg.bg='custom';S.cfg.bgMedia={id,type:vid?'video':'image',name:f.name.slice(0,60)}},false);if($('#modal .stabs'))settings();toast('Background set: '+f.name)}).catch(()=>toast('The background could not be saved here.'))}
 const hasFiles=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
 document.addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('dropping')});
@@ -1913,14 +1952,15 @@ $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]'
  case 'intro':toggleIntro();break;
  case 'logoPick':$('#logofile').click();break;
  case 'logoDel':commit(()=>{S.cfg.logo=null},false);IDB.del('logo').catch(()=>{});break;
- case 'screen':if(DESK){DESK.toggleBoard();break}openSec.mon=true;tab='setup';renderPanel();setTimeout(()=>{const s=document.querySelector('[data-sec=mon]');s&&s.scrollIntoView({behavior:'smooth'})},50);break;
- case 'bonly':toggleBonly();break;case 'home':showMenu();break;case 'fs':fullscreen();break;case 'settings':settings();break;
+ case 'screen':introIfFresh();if(DESK){DESK.toggleBoard();break}openSec.mon=true;tab='setup';renderPanel();setTimeout(()=>{const s=document.querySelector('[data-sec=mon]');s&&s.scrollIntoView({behavior:'smooth'})},50);break;
+ case 'bonly':introIfFresh();toggleBonly();break;case 'home':showMenu();break;case 'fs':fullscreen();break;case 'settings':settings();break;
  case 'sample':if(!S.parts.length||await ask('Load the sample contest?','Your current contest (countries, points and voting order) will be replaced by the Eurovision 2025 Grand Final. Your settings stay.','Load sample')){autoStop();simStop();loadSample();tab='jury';renderPanel()}break;
  case 'empty':if(await ask('Start an empty contest?','All countries, points and the voting order will be removed. Your settings stay.','Start over')){autoStop();simStop();commit(()=>{const cfg=S.cfg;S=defState();S.cfg=cfg;fx({type:'load'})});tab='setup';renderPanel();toast('Empty contest ready – add your countries.')}break;
  case 'clear':if(await ask('Clear all points?','Every jury point and all televote points will be deleted. Your countries, voting order and settings stay.','Clear')){autoStop();simStop();commit(()=>{resetPoints(S);fx({type:'load'})});armed=null;toast('All points cleared.')}break;
  case 'mode':commit(()=>{S.mode=d.v},false);break;
  case 'simo':simOpt[d.k]=!simOpt[d.k];renderPanel();break;case 'speed':simOpt.speed=+d.v;if(sim)sim.speed=+d.v;renderPanel();break;
- case 'simStart':if(anyPoints()&&!await ask('Run the computer show?','The points already given will be replaced by new ones.','Run'))break;autoStop();simStart();break;
+ case 'simStart':if(simOpt.own?Object.keys(S.shown||{}).some(k=>(S.shown[k]||[]).length)&&!await ask('Run the computer show?','The points already revealed will start again from the first jury.','Run'):anyPoints()&&!await ask('Run the computer show?','The points already given will be replaced by new ones.','Run'))break;autoStop();simStart();break;
+ case 'ownRand':if(ownV)commit(()=>{fillJury(ownV)},false);break;case 'ownClr':if(ownV)commit(()=>{delete S.jury[ownV]},false);break;case 'ownNext':{const i=S.order.indexOf(ownV);ownV=S.order[(i+1)%S.order.length];renderPanel()}break;
  case 'simStop':simStop();break;case 'simPause':if(sim){sim.paused=!sim.paused;if(!sim.paused)simSched(300);else{clearTimeout(sim.timer);renderPanel()}}break;
  case 'simSkip':if(sim){clearTimeout(sim.timer);sim.waiting=false;simStep()}break;case 'simNext':if(sim){simStep()}break;case 'simGo':if(sim){sim.waiting=false;simStep()}break;
  case 'role':setPart(d.c,d.r);break;
@@ -1950,7 +1990,7 @@ $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]'
  case 'statsTg':commit(()=>{S.stats=!S.stats},false);if(S.stats)sfx('tele');break;
  case 'semiNext':semiNext();break;case 'semiAuto':semiAutoTg();break;case 'semiShuffle':commit(()=>{semiReorder()});break;case 'semiSys':semiAutoStop();commit(()=>{S.semi.sys=d.v;semiReorder()});break;case 'semiQ':{const p=d.v;commit(()=>{const m=S.semi;let q=m.q.includes(p)?m.q.filter(x=>x!==p):m.q.concat(p);m.q=S.parts.filter(x=>q.includes(x));m.n=m.q.length;semiReorder()})}break;case 'semiReset':semiAutoStop();commit(()=>{S.semi.k=0;S.semi.ph=0});break;case 'semiExit':semiAutoStop();commit(()=>{S.semi.on=false});tab='jury';renderPanel();break;case 'semiTop':commit(()=>{semiDefault(true)});break;case 'semiRand':commit(()=>{S.semi.q=shuffle(semiInc()).slice(0,semiClampN(S.semi.n));S.semi.n=S.semi.q.length;semiReorder()});break;
  }});
-$('#app').addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.semii&&S.semi){const p=t.dataset.semii;commit(()=>{const m=S.semi;let inc=semiInc().filter(x=>x!==p);if(t.checked)inc.push(p);m.inc=S.parts.filter(x=>inc.includes(x));m.q=m.q.filter(x=>m.inc.includes(x));if(m.q.length>semiNmax())m.q=m.q.slice(0,semiNmax());m.n=m.q.length;semiReorder()})}});
+$('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='ownv'){ownV=t.value;renderPanel();return}if(t.dataset&&t.dataset.ownx&&ownV){const x=+t.dataset.ownx,v=ownV;commit(()=>{const g=S.jury[v]||(S.jury[v]={});if(t.value)g[x]=t.value;else delete g[x]},false);return}if(t.dataset&&t.dataset.semii&&S.semi){const p=t.dataset.semii;commit(()=>{const m=S.semi;let inc=semiInc().filter(x=>x!==p);if(t.checked)inc.push(p);m.inc=S.parts.filter(x=>inc.includes(x));m.q=m.q.filter(x=>m.inc.includes(x));if(m.q.length>semiNmax())m.q=m.q.slice(0,semiNmax());m.n=m.q.length;semiReorder()})}});
 $('#app').addEventListener('input',e=>{const t=e.target;if(t.id==='simspd'){simOpt.speed=SPD[+t.value]||1;if(sim)sim.speed=simOpt.speed;t.nextElementSibling.textContent=simOpt.speed+'×';return}if(t.id==='semisec'){S.cfg.semiSec=+t.value;t.nextElementSibling.textContent=t.value+' s';save();if(semiT){semiAutoStop();semiAutoTg()}return}if(t.id==='semin'){commit(()=>{S.cfg.semiN=+t.value;S.semi.n=+t.value;semiDefault(true)},false);return}
  if(t.id==='spk'||t.id==='spkc'){const v=curVoter();if(v){S.spk=S.spk||{};const o=S.spk[v]||(S.spk[v]={});o[t.id==='spk'?'n':'c']=t.value.slice(0,40);commit(()=>{},false)}return}if(t.id==='p12'){S.cfg.pause12=+t.value;t.nextElementSibling.textContent=t.value+' s';save();return}if(t.id==='tvend'){S.cfg.tvEnd=+t.value;t.nextElementSibling.textContent=t.value+' s';save();return}if(t.id==='tvsec'){S.cfg.tvSec=+t.value;t.nextElementSibling.textContent=t.value+' s';save();return}if(t.id==='filter'){filter=t.value;$('#clist').innerHTML=countryList()}else if(t.dataset.cfg){S.cfg[t.dataset.cfg]=+t.value;t.nextElementSibling.textContent=t.value+' %';save()}});
 $('#app').addEventListener('change',e=>{const t=e.target;if(t.id==='packsel'){commit(()=>{S.cfg.packs=t.value},false);return}if(t.id==='cname')commit(()=>{S.name=t.value.slice(0,80)||'Grand Final'},false);else if(t.id==='cedit')commit(()=>{S.edition=t.value.slice(0,40)},false);else if(t.id==='ctag')commit(()=>{S.tagline=t.value.slice(0,80)},false);else if(t.id==='chost')commit(()=>{S.host=t.value},false);else if(t.id==='logofile'){const f=t.files&&t.files[0];t.value='';if(f)installLogo(f)}else if(t.dataset.tv){const v=t.value.trim();commit(()=>{if(v==='')delete S.tele[t.dataset.tv];else S.tele[t.dataset.tv]=Math.max(0,Math.round(+v)||0)})}});
@@ -2009,6 +2049,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.2.2','2 Dec 2026',['The televote is read out by a host voice – “Sweden… got 64 points!” – with many different phrases. One voice reads the whole televote, the next televote may get another one','The opening screen is on by default before the voting starts and disappears by itself when the first jury comes in','Countries that can no longer win are shown in a lighter shade of the theme colour instead of fixed orange','The 1–10 points appear as soon as the spokesperson finishes the greeting – also at slow speeds','Computer show can use the jury votes you set yourself – turn on “Use the jury votes I set”']],
 ['1.2.1','2 Dec 2026',['Spokespersons greet Europe straight away and introduce themselves – no host introduction','16 different English voices that take turns – the same voice never speaks twice in a row','The country that gets the 12 points is called out with more excitement','The 12 points are always announced in English','The country name is spoken exactly when the 12 points appear on the scoreboard']],
 ['1.2.0','2 Dec 2026',['Spokespersons speak with natural neural voices (Piper) – the host introduces them, they greet Europe in English and announce their 12 points in their own language','Two famous music names for every one of the 269 countries – one is picked for each show','More phrases for the host and the spokespersons','Semi-final removed for now']],
 ['1.1.1','1 Dec 2026',['Every country has a preset spokesperson – a well-known Eurovision singer (type your own in the Jury tab)','Spokesperson: the host now announces the jury out loud (“Let’s go to Prague! Here is Mikolas Josef with the points from the Czech jury.”) instead of a card on the scoreboard – the card can still be switched on in Settings','Semi-final: fixed the style and qualifier buttons, animated flag cards with artist and song instead of photos, closer to the TV look','Statistics: fixed a layout clash']],
