@@ -163,14 +163,25 @@ TV_INTRO = ["Here we go!", "Next up!", "The viewers have spoken!", "Let's see!",
 TV_REACT = ["Wow!", "What a result!", "Incredible!", "That's huge!", "Amazing!", "Unbelievable!"]
 TV_BIG = ["Get ready for this…", "Brace yourselves…", "This is a big one…", "Hold on to your seats…", "Are you ready?"]
 TV_ZERO = ["I'm so sorry… zero points.", "Unfortunately… zero points.", "Oh no… zero points from the public."]
+# the last televote country: build-up, the points after the count, then the winner
+TV_FINAL = ["And now, the final country of the night…", "And finally, the last televote of the evening…", "Only one country left…"]
+TV_GET = ["You are getting…", "From the public, you receive…", "The televote gives you…"]
+TV_WIN = ["You are the winner of this year's contest! Congratulations!", "And that makes you the winner of tonight's show! Congratulations!", "You've done it! You are the winner! Congratulations!"]
+TV_LOSE = ["Oh… it's not enough!", "So close… but not enough!"]
+TV_WINNER = ["That means the winner of this year's contest is…", "So the winner of tonight's show is…"]
+TV_CONG = ["Congratulations!", "Congratulations to the winner!"]
 TV_MAX = 720
-man['tv'] = {'v': [], 'i': len(TV_INTRO), 'r': len(TV_REACT), 'b': len(TV_BIG), 'z': len(TV_ZERO), 'max': TV_MAX}
+man['tv'] = {'v': [], 'i': len(TV_INTRO), 'r': len(TV_REACT), 'b': len(TV_BIG), 'z': len(TV_ZERO), 'f': len(TV_FINAL), 'g': len(TV_GET), 'w': len(TV_WIN), 'l': len(TV_LOSE), 'wn': len(TV_WINNER), 'c': len(TV_CONG), 'max': TV_MAX}
 for key in TVV:
     k = vid(key); man['tv']['v'].append(k); J = jobs.setdefault(key, [])
     for i, t in enumerate(TV_INTRO): J.append((t, 'ti_%s_%d' % (k, i)))
     for i, t in enumerate(TV_REACT): J.append((t, 'tr_%s_%d' % (k, i), True))
     for i, t in enumerate(TV_BIG): J.append((t, 'tb_%s_%d' % (k, i)))
     for i, t in enumerate(TV_ZERO): J.append((t, 'tz_%s_%d' % (k, i)))
+    for pre, L, hy in (('tf', TV_FINAL, False), ('tg', TV_GET, False), ('tw', TV_WIN, True), ('tl', TV_LOSE, False), ('twn', TV_WINNER, False), ('tc', TV_CONG, True)):
+        for i, t in enumerate(L): J.append((t, '%s_%s_%d' % (pre, k, i), True) if hy else (t, '%s_%s_%d' % (pre, k, i)))
+    for n in range(TV_MAX + 1):
+        J.append(('zero points.' if n == 0 else 'one point!' if n == 1 else '%d points!' % n, 'tp_%s_%d' % (k, n), True))
     for rc in NAME: J.append((NAME[rc] + '…', 'c_%s_%s' % (k, rc)))
     for n in range(TV_MAX + 1):
         J.append(('got zero points.' if n == 0 else 'got one point!' if n == 1 else 'got %d points!' % n, 'tn_%s_%d' % (k, n)))
