@@ -6,12 +6,20 @@ on:
         description: 'Only these countries, e.g. IS,SE (empty = all)'
         required: false
         default: ''
+      pre:
+        description: 'Clip kinds: x_ (12 points), c_ (televote), tp_ (final points)'
+        required: false
+        default: 'x_,c_,tp_'
 permissions:
   contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,8 +29,25 @@ jobs:
       - run: python .github/voice/check_names.py
         env:
           ONLY: ${{ inputs.only }}
-      - name: Commit the report
+          PRE: ${{ inputs.pre }}
+          SHARD: ${{ matrix.shard }}
+          NSHARD: 12
+          OUTF: part_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part_${{ matrix.shard }}
+          path: part_${{ matrix.shard }}.json
+  report:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Merge and commit the report
         run: |
+          python -c "import json,glob;a=[x for f in glob.glob('parts/*/*.json') for x in json.load(open(f))];a.sort(key=lambda x:x['score']);json.dump(a,open('.github/voice/name_check.json','w'),ensure_ascii=False,indent=0);print(len(a))"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add .github/voice/name_check.json
