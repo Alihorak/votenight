@@ -89,8 +89,8 @@ for k, v in VJ.items():
 print('voices available:', len(AVAIL), 'of', len(G))
 def voices(locs, g): return [AVAIL[b] for b in sorted(AVAIL) if G[b] == g and any(b.startswith(l + '-') for l in locs)]
 EN = {g: voices(['en_GB', 'en_US'], g) for g in 'fm'}
-PICK = {'f': ['en_GB-alba', 'en_GB-cori', 'en_GB-jenny_dioco', 'en_GB-southern_english_female', 'en_US-amy', 'en_US-kristin', 'en_US-lessac', 'en_US-hfc_female'],
-        'm': ['en_GB-alan', 'en_GB-northern_english_male', 'en_US-ryan', 'en_US-joe', 'en_US-john', 'en_US-norman', 'en_US-hfc_male', 'en_US-bryce']}
+PICK = {'f': ['en_GB-alba', 'en_GB-cori', 'en_GB-jenny_dioco', 'en_US-ljspeech', 'en_US-amy', 'en_US-kristin', 'en_US-lessac', 'en_US-hfc_female'],
+        'm': ['en_GB-alan', 'en_GB-northern_english_male', 'en_US-ryan', 'en_US-joe', 'en_US-john', 'en_US-hfc_male', 'en_US-bryce']}
 SPKV = {g: [AVAIL[b] for b in PICK[g] if b in AVAIL] or EN[g][:2] for g in 'fm'}    # spokesperson voices (8 per gender)
 HOSTV = [v for v in (AVAIL.get('en_GB-cori'), AVAIL.get('en_GB-alan')) if v] or EN['f'][:1]
 print('host', HOSTV, 'spokes', SPKV)
@@ -147,9 +147,9 @@ for code, d in people.items():
         for k, ai in enumerate((a0, a1)):
             en = L[ai]; ev = vid(en)
             sv = SPK[h(name + 'g' + str(k)) % len(SPK)]
-            jobs.setdefault(en, []).append((sv.format(**f), 'p_%s_%d_%d' % (code, i, k)))
+            jobs.setdefault(en, []).append((sv.format(**f), 'q_%s_%d_%d' % (code, i, k)))
             jobs.setdefault(en, []).append((TWELVE['en'], 't_' + ev))
-            alts.append({'s': 'p_%s_%d_%d' % (code, i, k), 'ne': ev})
+            alts.append({'s': 'q_%s_%d_%d' % (code, i, k), 'ne': ev})
             if ev not in man['n']:
                 man['n'][ev] = {}
                 for rc in NAME:
