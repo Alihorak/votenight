@@ -1130,9 +1130,9 @@ select.inp{padding-right:30px}
 .ownbox{margin:4px 0 12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
 .ownh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.ownh span{opacity:.65;font-size:12px}
 .owng{display:grid;grid-template-columns:1fr 1fr;gap:6px}.owng label{display:flex;align-items:center;gap:6px}.owng b{width:22px;text-align:right;font-size:13px}.owng select{flex:1;min-width:0;padding:4px 6px;font-size:12px}
-.sp .sspk{grid-column:1/-1;margin-top:calc(var(--rh)*.22);display:flex;align-items:center;gap:calc(var(--rh)*.22);padding:calc(var(--rh)*.16) calc(var(--rh)*.24);border-radius:calc(var(--rh)*.22);background:linear-gradient(90deg,rgba(var(--a1),.32),rgba(var(--a1),.08));border:1px solid rgba(var(--a1),.45);font-size:calc(var(--rh)*.36);line-height:1.2;white-space:nowrap;overflow:hidden}.sspk>i{font-style:normal;font-size:1.25em}.sspk>div{display:flex;flex-direction:column;min-width:0}
-.sp .sspk span{text-transform:uppercase;letter-spacing:.14em;font-size:.5em;font-weight:700;color:rgb(var(--muted))}
-.sp .sspk b{font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.sp .sspk{grid-column:1/-1;margin-top:calc(var(--rh)*.12);font-size:calc(var(--rh)*.26);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.85)}
+.sp .sspk span{color:rgb(var(--muted));font-weight:600}
+.sp .sspk b{font-weight:700;color:#fff}
 .now .nsp{font-size:calc(var(--rh)*.31);line-height:1.2;margin-top:calc(var(--rh)*.05);color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* one smooth movement for every row: same speed and easing whatever state a row is in */
@@ -1506,7 +1506,7 @@ function makeBoard(host){
   const id=mode+code;
   if(spCode!==id){spCode=id;spTop=null;spPrev=new Set();const e=s.entries[code];
    const ph=c.photos!==false?photoFor(code,s.pseed):null;spEl.classList.toggle('hasph',!!ph);pcredEl.textContent=ph?`Photo: ${ph.t} · ${ph.a} · ${ph.l}`:'';
-   spEl.innerHTML=`<div class="bgf">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:flag(code,true)}</div><div class="in sw"><div class="lab"></div>${ph?`<div class="cap">${esc(ph.t)}</div>`:''}<div class="big">${flag(code,true)}</div><div class="snm"><span class="fit">${(()=>{const t=nameOf(code,lang),k=Math.max(1,Math.ceil(t.length*.35));return `<i>${esc(t.slice(0,k))}</i>${esc(t.slice(k))}`})()}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}${mode==='j'&&spkName(s,code)?`<div class="sspk"><i>🎙</i><div><span>Spokesperson</span><b>${esc(spkName(s,code))}</b></div></div>`:''}<div class="sbody"></div></div><div class="ft"><i></i><span></span></div>`;
+   spEl.innerHTML=`<div class="bgf">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:flag(code,true)}</div><div class="in sw"><div class="lab"></div>${ph?`<div class="cap">${esc(ph.t)}</div>`:''}<div class="big">${flag(code,true)}</div><div class="snm"><span class="fit">${(()=>{const t=nameOf(code,lang),k=Math.max(1,Math.ceil(t.length*.35));return `<i>${esc(t.slice(0,k))}</i>${esc(t.slice(k))}`})()}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}${mode==='j'&&spkName(s,code)?`<div class="sspk"><span>Spokesperson:</span> <b>${esc(spkName(s,code))}</b></div>`:''}<div class="sbody"></div></div><div class="ft"><i></i><span></span></div>`;
    spEl._lab=spEl.querySelector('.lab');spEl._body=spEl.querySelector('.sbody');spEl._ft=spEl.querySelector('.ft span');spEl._pg=spEl.querySelector('.ft i')}
   spEl._lab.textContent=lab;spEl._ft.textContent=foot;spEl._pg.style.width=(Math.min(1,prog)*100).toFixed(1)+'%';
   let h='';
@@ -1715,7 +1715,7 @@ function speakGreet(v,then){twelveSaid=null;if(!v||!voiceOn()){then&&then();retu
 /* 12 points: the phrase comes first (always in English), the country name exactly when the 12 lands on the board */
 window.__onPts=(v,i,vals)=>{if(S.phase!=='jury')return;clearTimeout(window.__twTm);if(i===0)sayTwelveName(v);else if(i===1&&!sim&&vals.length>1)window.__twTm=setTimeout(()=>{const sh=S.shown[v]||[];if(S.phase==='jury'&&curVoter()===v&&!sh.includes(vals[0]))sayTwelvePhrase(v)},1700)};
 /* televote host: one female voice reads the whole televote; a new televote may get another one */
-let tvVoice=null,tvLast=null,tvPend=false;
+let tvVoice=null,tvLast=null,tvPend=false,tvLastLead=-2;
 function tvPickVoice(){const L=(VOICE&&VOICE.tv&&VOICE.tv.v)||[];if(!L.length)return null;const c=L.filter(x=>x!==tvLast);tvLast=c[Math.floor(Math.random()*c.length)]||L[0];return tvLast}
 function teleSay(code,pts,reveal){let done=false;const go=()=>{if(done)return;done=true;tvPend=false;reveal()};
  if(!voiceOn()||S.cfg.teleVoice===false){go();return}
@@ -1726,7 +1726,7 @@ function teleSay(code,pts,reveal){let done=false;const go=()=>{if(done)return;do
  if(last&&T&&v&&T.f&&/^[A-Z]{2}$/.test(code)){const jt=juryTotalsOf(S),tot=p=>(jt[p]||0)+(+S.tele[p]||0);const win=S.parts.slice().sort((a,b)=>tot(b)-tot(a))[0];const cnt=S.split&&S.split.fin?4500:3000;
   vPlay([`tf_${v}_${R(T.f)}`,{wait:500},`c_${v}_${code}`,{wait:400},`tg_${v}_${R(T.g)}`,{wait:350},go,{wait:cnt},pts<=T.max?`tp_${v}_${pts}`:()=>ttsSay(`${pts} points!`,'f'),{wait:450},
    ...(win===code?[`tw_${v}_${R(T.w)}`]:[`tl_${v}_${R(T.l)}`,{wait:500},`twn_${v}_${R(T.wn)}`,{wait:300},/^[A-Z]{2}$/.test(win)?`c_${v}_${win}`:null,{wait:300},`tc_${v}_${R(T.c)}`])]);return}
- if(T&&v&&/^[A-Z]{2}$/.test(code)){const lead=pts>0&&pts<=T.max&&T.q&&Math.random()<.6;const num=pts===0&&T.z?{f:`tz_${v}_${R(T.z)}`,mid:go}:pts<=T.max?(lead?[`tq_${v}_${R(T.q)}`,{wait:200},{f:`tp_${v}_${pts}`,mid:go}]:{f:`tn_${v}_${pts}`,mid:go}):()=>{go();ttsSay(`got ${pts} points!`,'f')};
+ if(T&&v&&/^[A-Z]{2}$/.test(code)){let lead=-1;if(pts>0&&pts<=T.max&&T.q){const opts=[...Array(T.q+1).keys()].filter(k=>k!==tvLastLead);lead=opts[R(opts.length)];tvLastLead=lead;if(lead===T.q)lead=-1}/* one of the lead-ins or “got X points”, never the same twice in a row */const num=pts===0&&T.z?{f:`tz_${v}_${R(T.z)}`,mid:go}:pts<=T.max?(lead>=0?[`tq2_${v}_${lead}`,{wait:200},{f:`tp_${v}_${pts}`,mid:go}]:{f:`tn_${v}_${pts}`,mid:go}):()=>{go();ttsSay(`got ${pts} points!`,'f')};
   vPlay([Math.random()<.55?`ti_${v}_${R(T.i)}`:null,`c_${v}_${code}`,{wait:700},big&&T.b?`tb_${v}_${R(T.b)}`:null,big&&T.b?{wait:600}:null,...[].concat(num),top?`tr_${v}_${R(T.r)}`:null]);return}
  ttsSay(nameOf(code,'en')+'…','f',()=>setTimeout(()=>{ttsSay(pts===0?'I am so sorry… zero points.':pts===1?'got one point!':`got ${pts} points!`,'f');setTimeout(go,700)},700))}
 function twelveTo(v){const top=voterVals(v)[0];return (S.jury[v]||{})[top]||null}
@@ -2084,6 +2084,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.2.8','3 Dec 2026',['The spokesperson is shown simply as “Spokesperson: name” on the voting card','Televote: 16 different ways to read out the points (“The world gave you…”, “The fans have given you…” and more) plus “got X points” – picked at random, never the same twice in a row']],
 ['1.2.7','3 Dec 2026',['The spokesperson’s name is on the voting card','Televote: many more ways to read out the score – “You have received…”, “The public gives you…”, “Europe gives you…” and more','Countries move across the scoreboard smoothly, all at the same speed','Clearer country names and numbers in the excited voice lines (some names like Iceland were garbled)']],
 ['1.2.6','2 Dec 2026',['The last televote country gets a big finale: “And finally… Sweden… you are getting…”, the points count up, then the score is read out and the winner is announced']],
 ['1.2.5','2 Dec 2026',['Televote: a short pause after the country, then the points are read out and the score starts counting on the scoreboard halfway through','Big televote scores get a “Get ready for this…” build-up, zero points get an “I’m so sorry…”']],
