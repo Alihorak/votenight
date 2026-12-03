@@ -170,8 +170,10 @@ TV_WIN = ["You are the winner of this year's contest! Congratulations!", "And th
 TV_LOSE = ["Oh… it's not enough!", "So close… but not enough!"]
 TV_WINNER = ["That means the winner of this year's contest is…", "So the winner of tonight's show is…"]
 TV_CONG = ["Congratulations!", "Congratulations to the winner!"]
-TV_LEAD = ["You have received…", "The public gives you…", "From the viewers, you get…", "Europe gives you…", "Your televote score is…",
-           "The audience at home gave you…", "You get…", "The people have given you…", "Your points from the public…", "And you receive…"]
+TV_LEAD = ["You have received…", "The public gives you…", "From the viewers, you get…", "The world gave you…", "Your televote score is…",
+           "The audience at home gave you…", "You get…", "The people have given you…", "Your points from the public…", "And you receive…",
+           "The fans have given you…", "Tonight the public gives you…", "Your score from the viewers is…", "Coming in from the televote…",
+           "The world has voted, and you get…", "The viewers decided to give you…"]
 TV_MAX = 720
 man['tv'] = {'v': [], 'i': len(TV_INTRO), 'r': len(TV_REACT), 'b': len(TV_BIG), 'z': len(TV_ZERO), 'f': len(TV_FINAL), 'g': len(TV_GET), 'w': len(TV_WIN), 'l': len(TV_LOSE), 'wn': len(TV_WINNER), 'c': len(TV_CONG), 'q': len(TV_LEAD), 'max': TV_MAX}
 for key in TVV:
@@ -180,7 +182,7 @@ for key in TVV:
     for i, t in enumerate(TV_REACT): J.append((t, 'tr_%s_%d' % (k, i), True))
     for i, t in enumerate(TV_BIG): J.append((t, 'tb_%s_%d' % (k, i)))
     for i, t in enumerate(TV_ZERO): J.append((t, 'tz_%s_%d' % (k, i)))
-    for i, t in enumerate(TV_LEAD): J.append((t, 'tq_%s_%d' % (k, i)))
+    for i, t in enumerate(TV_LEAD): J.append((t, 'tq2_%s_%d' % (k, i)))
     for pre, L, hy in (('tf', TV_FINAL, False), ('tg', TV_GET, False), ('tw', TV_WIN, True), ('tl', TV_LOSE, False), ('twn', TV_WINNER, False), ('tc', TV_CONG, True)):
         for i, t in enumerate(L): J.append((t, '%s_%s_%d' % (pre, k, i), True) if hy else (t, '%s_%s_%d' % (pre, k, i)))
     for n in range(TV_MAX + 1):
