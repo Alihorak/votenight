@@ -189,6 +189,17 @@ for key in TVV:
     for n in range(TV_MAX + 1):
         J.append(('got zero points.' if n == 0 else 'got one point!' if n == 1 else 'got %d points!' % n, 'tn_%s_%d' % (k, n)))
 FIXF = os.path.join(R, '.github', 'voice', 'fix.json'); FIX = json.load(open(FIXF, encoding='utf8')) if os.path.exists(FIXF) else {}
+# clips that one voice garbles while most voices say the country fine (from name_check.json) get a calmer re-take
+NCF = os.path.join(R, '.github', 'voice', 'name_check.json')
+if os.path.exists(NCF):
+    from collections import defaultdict
+    byc = defaultdict(list)
+    for x in json.load(open(NCF, encoding='utf8')): byc[x['c']].append(x)
+    for c, L in byc.items():
+        if sum(1 for x in L if x['score'] >= .9) >= 4:
+            for x in L:
+                if x['score'] < .6 and x['f'] not in FIX: FIX[x['f']] = x['want'] + '.'
+    print('pronunciation re-takes:', len(FIX))
 DONEF = os.path.join(OUT, 'fixed.json'); FIXED = json.load(open(DONEF, encoding='utf8')) if os.path.exists(DONEF) else {}
 for key in jobs:
     jobs[key] = [((FIX[it[1]],) + tuple(it[1:])) if it[1] in FIX else it for it in jobs[key]]
