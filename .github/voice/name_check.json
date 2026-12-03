@@ -1,19 +1,5 @@
 [
 {
-"f": "x_v4afa6e_BJ",
-"c": "BJ",
-"want": "Benin",
-"heard": "",
-"score": 0.0
-},
-{
-"f": "x_vee0119_LA",
-"c": "LA",
-"want": "Laos",
-"heard": ".",
-"score": 0.0
-},
-{
 "f": "x_ve09473_GU",
 "c": "GU",
 "want": "Guam",
@@ -28,31 +14,10 @@
 "score": 0.0
 },
 {
-"f": "x_vc3c100_FJ",
-"c": "FJ",
-"want": "Fiji",
-"heard": "B.G.",
-"score": 0.0
-},
-{
-"f": "x_ve09473_ZM",
-"c": "ZM",
-"want": "Zambia",
-"heard": "severe.",
-"score": 0.0
-},
-{
-"f": "x_vd8f2ec_BZ",
-"c": "BZ",
-"want": "Belize",
-"heard": "That was...",
-"score": 0.0
-},
-{
-"f": "x_vd8f2ec_PW",
-"c": "PW",
-"want": "Palau",
-"heard": "How?",
+"f": "x_ve09473_HU",
+"c": "HU",
+"want": "Hungary",
+"heard": "...  ...  ...",
 "score": 0.0
 },
 {
@@ -63,17 +28,17 @@
 "score": 0.0
 },
 {
-"f": "x_ve09473_HT",
-"c": "HT",
-"want": "Haiti",
-"heard": "80.",
-"score": 0.0
-},
-{
 "f": "x_vc3c100_GU",
 "c": "GU",
 "want": "Guam",
-"heard": "one.",
+"heard": "1",
+"score": 0.0
+},
+{
+"f": "x_v668193_PE",
+"c": "PE",
+"want": "Peru",
+"heard": "",
 "score": 0.0
 },
 {
@@ -91,13 +56,6 @@
 "score": 0.0
 },
 {
-"f": "x_v86bfc9_IQ",
-"c": "IQ",
-"want": "Iraq",
-"heard": "Bye-bye.",
-"score": 0.0
-},
-{
 "f": "x_vb205f7_GU",
 "c": "GU",
 "want": "Guam",
@@ -112,13 +70,6 @@
 "score": 0.0
 },
 {
-"f": "x_vd8f2ec_PE",
-"c": "PE",
-"want": "Peru",
-"heard": "Oh no.",
-"score": 0.0
-},
-{
 "f": "x_vee0119_GN",
 "c": "GN",
 "want": "Guinea",
@@ -126,24 +77,24 @@
 "score": 0.0
 },
 {
-"f": "x_vb205f7_PE",
-"c": "PE",
-"want": "Peru",
-"heard": "",
-"score": 0.0
-},
-{
-"f": "x_vd8f2ec_FJ",
-"c": "FJ",
-"want": "Fiji",
-"heard": "Cleaver.",
+"f": "x_v668193_XHI",
+"c": "XHI",
+"want": "Hawaii",
+"heard": "Bye!",
 "score": 0.0
 },
 {
 "f": "x_v4afa6e_GU",
 "c": "GU",
 "want": "Guam",
-"heard": "1",
+"heard": "one.",
+"score": 0.0
+},
+{
+"f": "x_vb205f7_GG",
+"c": "GG",
+"want": "Guernsey",
+"heard": "",
 "score": 0.0
 },
 {
@@ -154,9 +105,9 @@
 "score": 0.0
 },
 {
-"f": "x_vc3c100_MV",
-"c": "MV",
-"want": "Maldives",
+"f": "x_v668193_KE",
+"c": "KE",
+"want": "Kenya",
 "heard": "",
 "score": 0.0
 },
@@ -168,20 +119,6 @@
 "score": 0.0
 },
 {
-"f": "x_v668193_HT",
-"c": "HT",
-"want": "Haiti",
-"heard": "80",
-"score": 0.0
-},
-{
-"f": "x_vfc99b9_HT",
-"c": "HT",
-"want": "Haiti",
-"heard": "80.",
-"score": 0.0
-},
-{
 "f": "x_v668193_GU",
 "c": "GU",
 "want": "Guam",
@@ -189,38 +126,24 @@
 "score": 0.0
 },
 {
-"f": "x_ve09473_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Click on the video to find out more!  If you enjoyed this video, don't forget to like and subscribe!  Thanks for watching!  I'll see you next time!  Bye!",
-"score": 0.054
+"f": "x_v63ec26_GW",
+"c": "GW",
+"want": "Guinea-Bissau",
+"heard": "Thank you.",
+"score": 0.091
 },
 {
-"f": "x_v7c5e32_GI",
-"c": "GI",
-"want": "Gibraltar",
-"heard": "Thank you for watching.",
-"score": 0.065
+"f": "x_ve09473_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "soon as you're",
+"score": 0.095
 },
 {
-"f": "x_v7c5e32_TJ",
-"c": "TJ",
-"want": "Tajikistan",
-"heard": "That is all from our channel.  We hope you have enjoyed this video and if you have not, please like, comment and subscribe  for more videos.  Thank you very much.  We will see you again soon.  Bye.",
-"score": 0.082
-},
-{
-"f": "x_v909bf9_VE",
-"c": "VE",
-"want": "Venezuela",
-"heard": "than his whaler.",
-"score": 0.083
-},
-{
-"f": "x_vfc99b9_NA",
-"c": "NA",
-"want": "Namibia",
-"heard": "Nyeh nyeh nyeh",
+"f": "x_v909bf9_IR",
+"c": "IR",
+"want": "Iran",
+"heard": "of the  grand  is  a  grand  is  a  grand  is  a  grand  is  a  grand  is",
 "score": 0.095
 },
 {
@@ -231,32 +154,18 @@
 "score": 0.105
 },
 {
+"f": "x_v668193_IQ",
+"c": "IQ",
+"want": "Iraq",
+"heard": "You're welcome.",
+"score": 0.111
+},
+{
 "f": "x_v63ec26_UY",
 "c": "UY",
 "want": "Uruguay",
 "heard": "Yippee-bye!",
 "score": 0.118
-},
-{
-"f": "x_ve09473_HK",
-"c": "HK",
-"want": "Hong Kong",
-"heard": "all call.",
-"score": 0.118
-},
-{
-"f": "x_vfc99b9_CU",
-"c": "CU",
-"want": "Cuba",
-"heard": "Thank you very much.  Thank you.",
-"score": 0.121
-},
-{
-"f": "x_v86bfc9_TD",
-"c": "TD",
-"want": "Chad",
-"heard": "See you in the next video.  Bye!",
-"score": 0.121
 },
 {
 "f": "x_vb205f7_CW",
@@ -266,18 +175,32 @@
 "score": 0.125
 },
 {
-"f": "x_vd8f2ec_ZM",
-"c": "ZM",
-"want": "Zambia",
-"heard": "down below.",
+"f": "x_ve09473_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "Nice honor.",
 "score": 0.125
 },
 {
-"f": "x_v076e94_BJ",
-"c": "BJ",
-"want": "Benin",
-"heard": "Thanks for watching!  See you next time!  Bye!",
-"score": 0.13
+"f": "x_v909bf9_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "Die Erneur",
+"score": 0.125
+},
+{
+"f": "x_va6910d_TZ",
+"c": "TZ",
+"want": "Tanzania",
+"heard": "10s near.",
+"score": 0.125
+},
+{
+"f": "x_v668193_ET",
+"c": "ET",
+"want": "Ethiopia",
+"heard": "TV over.",
+"score": 0.133
 },
 {
 "f": "x_v668193_UY",
@@ -287,87 +210,59 @@
 "score": 0.133
 },
 {
-"f": "x_vc3c100_NO",
-"c": "NO",
-"want": "Norway",
-"heard": "All right",
-"score": 0.133
-},
-{
-"f": "x_v0fd01a_NI",
-"c": "NI",
-"want": "Nicaragua",
-"heard": "Thank you for watching.  I'll see you next time.  Bye!",
-"score": 0.138
-},
-{
-"f": "x_v668193_MM",
-"c": "MM",
-"want": "Myanmar",
-"heard": "Well, no.",
-"score": 0.143
-},
-{
 "f": "x_v909bf9_XAB",
 "c": "XAB",
 "want": "Abkhazia",
-"heard": "Ocaser",
+"heard": "Okaeser.",
+"score": 0.133
+},
+{
+"f": "x_v668193_NA",
+"c": "NA",
+"want": "Namibia",
+"heard": "I'm here",
+"score": 0.133
+},
+{
+"f": "x_vd8f2ec_EG",
+"c": "EG",
+"want": "Egypt",
+"heard": "What is it?",
+"score": 0.133
+},
+{
+"f": "x_v668193_PT",
+"c": "PT",
+"want": "Portugal",
+"heard": "Kochido.",
+"score": 0.133
+},
+{
+"f": "x_v668193_BS",
+"c": "BS",
+"want": "Bahamas",
+"heard": "Bye-bye.",
 "score": 0.143
 },
 {
-"f": "x_vd8f2ec_BH",
-"c": "BH",
-"want": "Bahrain",
-"heard": "Oh, I am.",
+"f": "x_v668193_VE",
+"c": "VE",
+"want": "Venezuela",
+"heard": "Thanks for watching!",
 "score": 0.143
 },
 {
-"f": "x_v668193_RW",
-"c": "RW",
-"want": "Rwanda",
-"heard": "from the",
-"score": 0.143
-},
-{
-"f": "x_v668193_SK",
-"c": "SK",
-"want": "Slovakia",
-"heard": "So that's it for today, and I'll see you in the next video, bye!",
-"score": 0.145
-},
-{
-"f": "x_ve09473_NI",
-"c": "NI",
-"want": "Nicaragua",
-"heard": "The correct viewer.",
+"f": "x_v668193_AM",
+"c": "AM",
+"want": "Armenia",
+"heard": "Have a good one.  Have a good one.  Have a good one.",
 "score": 0.148
-},
-{
-"f": "x_v668193_ET",
-"c": "ET",
-"want": "Ethiopia",
-"heard": "leave a comment below, and I will see you next time.  Bye bye.",
-"score": 0.152
-},
-{
-"f": "x_vd8f2ec_RW",
-"c": "RW",
-"want": "Rwanda",
-"heard": "Bye now.",
-"score": 0.154
 },
 {
 "f": "x_v7c5e32_BQ",
 "c": "BQ",
 "want": "Bonaire",
 "heard": "Have a nice day!  Bye!",
-"score": 0.154
-},
-{
-"f": "x_v909bf9_LY",
-"c": "LY",
-"want": "Libya",
-"heard": "The Beer!",
 "score": 0.154
 },
 {
@@ -378,31 +273,17 @@
 "score": 0.154
 },
 {
-"f": "x_ve09473_XNT",
-"c": "XNT",
-"want": "NATO",
-"heard": "They tell.",
+"f": "x_vd8f2ec_LR",
+"c": "LR",
+"want": "Liberia",
+"heard": "Oh, man!",
 "score": 0.154
 },
 {
-"f": "x_vd8f2ec_IQ",
-"c": "IQ",
-"want": "Iraq",
-"heard": "The Wreck.",
-"score": 0.154
-},
-{
-"f": "x_va6910d_AW",
-"c": "AW",
-"want": "Aruba",
-"heard": "or there.",
-"score": 0.154
-},
-{
-"f": "x_vc3c100_NA",
-"c": "NA",
-"want": "Namibia",
-"heard": "and then they'll be.",
+"f": "x_ve09473_XHI",
+"c": "XHI",
+"want": "Hawaii",
+"heard": "a light.",
 "score": 0.154
 },
 {
@@ -413,13 +294,6 @@
 "score": 0.154
 },
 {
-"f": "x_v668193_LY",
-"c": "LY",
-"want": "Libya",
-"heard": "they be.",
-"score": 0.167
-},
-{
 "f": "x_vd8f2ec_GN",
 "c": "GN",
 "want": "Guinea",
@@ -427,38 +301,31 @@
 "score": 0.167
 },
 {
-"f": "x_vfc99b9_GH",
-"c": "GH",
-"want": "Ghana",
-"heard": "Bye now.",
+"f": "x_vd8f2ec_BZ",
+"c": "BZ",
+"want": "Belize",
+"heard": "Always.",
 "score": 0.167
 },
 {
-"f": "x_va6910d_PE",
-"c": "PE",
-"want": "Peru",
-"heard": "for real.",
-"score": 0.167
-},
-{
-"f": "x_v63ec26_MM",
+"f": "x_v668193_MM",
 "c": "MM",
 "want": "Myanmar",
-"heard": "Fiona!",
+"heard": "No, no.",
 "score": 0.167
 },
 {
-"f": "x_v63ec26_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "Thank you very much.  Thank you.",
+"f": "x_vd8f2ec_BH",
+"c": "BH",
+"want": "Bahrain",
+"heard": "or am.",
 "score": 0.167
 },
 {
-"f": "x_vd8f2ec_RU",
-"c": "RU",
-"want": "Russia",
-"heard": "Whiter.",
+"f": "x_v668193_GA",
+"c": "GA",
+"want": "Gabon",
+"heard": "to them.",
 "score": 0.167
 },
 {
@@ -469,18 +336,11 @@
 "score": 0.167
 },
 {
-"f": "x_vd8f2ec_EG",
-"c": "EG",
-"want": "Egypt",
-"heard": "is that",
-"score": 0.167
-},
-{
-"f": "x_vc3c100_EG",
-"c": "EG",
-"want": "Egypt",
-"heard": "He did.",
-"score": 0.182
+"f": "x_vd8f2ec_IE",
+"c": "IE",
+"want": "Ireland",
+"heard": "Thank you.  All in.",
+"score": 0.174
 },
 {
 "f": "x_vb205f7_VU",
@@ -493,14 +353,28 @@
 "f": "x_v4afa6e_IQ",
 "c": "IQ",
 "want": "Iraq",
+"heard": "your ex.",
+"score": 0.182
+},
+{
+"f": "x_vd8f2ec_IQ",
+"c": "IQ",
+"want": "Iraq",
 "heard": "Correct.",
 "score": 0.182
 },
 {
-"f": "x_v0fd01a_AZ",
-"c": "AZ",
-"want": "Azerbaijan",
-"heard": "as of my job.",
+"f": "x_ve09473_TO",
+"c": "TO",
+"want": "Tonga",
+"heard": "tumblr",
+"score": 0.182
+},
+{
+"f": "x_vd8f2ec_FR",
+"c": "FR",
+"want": "France",
+"heard": "class.",
 "score": 0.182
 },
 {
@@ -508,6 +382,20 @@
 "c": "NU",
 "want": "Niue",
 "heard": "See you!",
+"score": 0.182
+},
+{
+"f": "x_va6910d_IR",
+"c": "IR",
+"want": "Iran",
+"heard": "the end.",
+"score": 0.182
+},
+{
+"f": "x_vd8f2ec_FJ",
+"c": "FJ",
+"want": "Fiji",
+"heard": "leaving.",
 "score": 0.182
 },
 {
@@ -525,80 +413,24 @@
 "score": 0.182
 },
 {
-"f": "x_v909bf9_GH",
-"c": "GH",
-"want": "Ghana",
-"heard": "Turner.",
-"score": 0.182
-},
-{
-"f": "x_vc3c100_PE",
-"c": "PE",
-"want": "Peru",
-"heard": "current.",
-"score": 0.182
-},
-{
-"f": "x_vfc99b9_TO",
-"c": "TO",
-"want": "Tonga",
-"heard": "hunter.",
-"score": 0.182
-},
-{
-"f": "x_vc3c100_IQ",
+"f": "x_v63ec26_IQ",
 "c": "IQ",
 "want": "Iraq",
-"heard": "address.",
+"heard": "your ex.",
 "score": 0.182
 },
 {
-"f": "x_vfc99b9_LV",
-"c": "LV",
-"want": "Latvia",
-"heard": "That's it for today.  See you next time.",
-"score": 0.186
+"f": "x_vc3c100_KI",
+"c": "KI",
+"want": "Kiribati",
+"heard": "care, everybody.",
+"score": 0.182
 },
 {
-"f": "x_ve09473_BO",
-"c": "BO",
-"want": "Bolivia",
-"heard": "We'll love you.",
-"score": 0.19
-},
-{
-"f": "x_v63ec26_MZ",
-"c": "MZ",
-"want": "Mozambique",
-"heard": "Muslim beak.",
-"score": 0.19
-},
-{
-"f": "x_va6910d_MZ",
-"c": "MZ",
-"want": "Mozambique",
-"heard": "Muslim beak.",
-"score": 0.19
-},
-{
-"f": "x_v668193_MG",
-"c": "MG",
-"want": "Madagascar",
-"heard": "Have a good one.  Have a good one.",
-"score": 0.195
-},
-{
-"f": "x_va6910d_LY",
-"c": "LY",
-"want": "Libya",
-"heard": "Let me tell you",
-"score": 0.2
-},
-{
-"f": "x_vfc99b9_NE",
-"c": "NE",
-"want": "Niger",
-"heard": "NYCHA",
+"f": "x_v86bfc9_PW",
+"c": "PW",
+"want": "Palau",
+"heard": "Hello!",
 "score": 0.2
 },
 {
@@ -612,14 +444,7 @@
 "f": "x_v909bf9_PW",
 "c": "PW",
 "want": "Palau",
-"heard": "Hello.",
-"score": 0.2
-},
-{
-"f": "x_va6910d_NE",
-"c": "NE",
-"want": "Niger",
-"heard": "NYCHA",
+"heard": "Hello!",
 "score": 0.2
 },
 {
@@ -637,10 +462,10 @@
 "score": 0.2
 },
 {
-"f": "x_vb205f7_CG",
-"c": "CG",
-"want": "Congo",
-"heard": "kombu",
+"f": "x_vfc99b9_XSB",
+"c": "XSB",
+"want": "Saba",
+"heard": "Sopper.",
 "score": 0.2
 },
 {
@@ -658,31 +483,17 @@
 "score": 0.2
 },
 {
-"f": "x_v0fd01a_PE",
-"c": "PE",
-"want": "Peru",
-"heard": "Hooray!",
+"f": "x_ve09473_LY",
+"c": "LY",
+"want": "Libya",
+"heard": "Let me tell you.",
 "score": 0.2
 },
 {
-"f": "x_v63ec26_IQ",
-"c": "IQ",
-"want": "Iraq",
-"heard": "to Vax.",
-"score": 0.2
-},
-{
-"f": "x_vc3c100_XAB",
-"c": "XAB",
-"want": "Abkhazia",
-"heard": "occasionally",
-"score": 0.2
-},
-{
-"f": "x_v668193_GA",
-"c": "GA",
-"want": "Gabon",
-"heard": "Kevin.",
+"f": "x_v7c5e32_CU",
+"c": "CU",
+"want": "Cuba",
+"heard": "Cooper.",
 "score": 0.2
 },
 {
@@ -693,25 +504,11 @@
 "score": 0.2
 },
 {
-"f": "x_ve09473_GT",
-"c": "GT",
-"want": "Guatemala",
-"heard": "who I've been baller.",
-"score": 0.207
-},
-{
 "f": "x_vfc99b9_SZ",
 "c": "SZ",
 "want": "Eswatini",
 "heard": "That's what she needs.",
 "score": 0.207
-},
-{
-"f": "x_vfc99b9_XAB",
-"c": "XAB",
-"want": "Abkhazia",
-"heard": "Okay, see ya.",
-"score": 0.211
 },
 {
 "f": "x_vfc99b9_TV",
@@ -728,20 +525,6 @@
 "score": 0.211
 },
 {
-"f": "x_vd8f2ec_MV",
-"c": "MV",
-"want": "Maldives",
-"heard": "Well, do you?",
-"score": 0.211
-},
-{
-"f": "x_vb205f7_BB",
-"c": "BB",
-"want": "Barbados",
-"heard": "Bye-bye.  Bye.",
-"score": 0.211
-},
-{
 "f": "x_vc3c100_BI",
 "c": "BI",
 "want": "Burundi",
@@ -749,52 +532,38 @@
 "score": 0.211
 },
 {
-"f": "x_vfc99b9_BO",
-"c": "BO",
-"want": "Bolivia",
-"heard": "all the fear.",
+"f": "x_v668193_RW",
+"c": "RW",
+"want": "Rwanda",
+"heard": "I'm trying to",
 "score": 0.211
 },
 {
-"f": "x_vd8f2ec_TZ",
-"c": "TZ",
-"want": "Tanzania",
-"heard": "time to now",
-"score": 0.211
+"f": "x_v86bfc9_CW",
+"c": "CW",
+"want": "Curaçao",
+"heard": "I'll talk to you later.  Take care, asshole.",
+"score": 0.213
 },
 {
-"f": "x_v86bfc9_PW",
-"c": "PW",
-"want": "Palau",
-"heard": "Bell.",
+"f": "x_v7c5e32_HT",
+"c": "HT",
+"want": "Haiti",
+"heard": "Easy.",
 "score": 0.222
 },
 {
-"f": "x_v668193_ES",
-"c": "ES",
-"want": "Spain",
-"heard": "time",
+"f": "x_v7c5e32_KG",
+"c": "KG",
+"want": "Kyrgyzstan",
+"heard": "The paper is done.",
 "score": 0.222
 },
 {
-"f": "x_ve09473_GM",
-"c": "GM",
-"want": "Gambia",
-"heard": "hand the air.",
-"score": 0.222
-},
-{
-"f": "x_v86bfc9_CU",
-"c": "CU",
-"want": "Cuba",
-"heard": "Koopa!",
-"score": 0.222
-},
-{
-"f": "x_v668193_BM",
-"c": "BM",
-"want": "Bermuda",
-"heard": "than either.",
+"f": "x_vd8f2ec_XNT",
+"c": "XNT",
+"want": "NATO",
+"heard": "Neder!",
 "score": 0.222
 },
 {
@@ -805,38 +574,17 @@
 "score": 0.222
 },
 {
-"f": "x_ve09473_AM",
-"c": "AM",
-"want": "Armenia",
-"heard": "on the near.",
+"f": "x_v668193_QA",
+"c": "QA",
+"want": "Qatar",
+"heard": "KADO!",
 "score": 0.222
 },
 {
-"f": "x_v63ec26_AW",
-"c": "AW",
-"want": "Aruba",
-"heard": "Viva!",
-"score": 0.222
-},
-{
-"f": "x_v668193_BW",
-"c": "BW",
-"want": "Botswana",
-"heard": "That's one.",
-"score": 0.222
-},
-{
-"f": "x_va6910d_IR",
-"c": "IR",
-"want": "Iran",
-"heard": "Thank you, Anne.",
-"score": 0.222
-},
-{
-"f": "x_vd8f2ec_AW",
-"c": "AW",
-"want": "Aruba",
-"heard": "over.",
+"f": "x_v668193_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "She is here.",
 "score": 0.222
 },
 {
@@ -861,10 +609,10 @@
 "score": 0.222
 },
 {
-"f": "x_vc3c100_KI",
-"c": "KI",
-"want": "Kiribati",
-"heard": "care buddy.",
+"f": "x_ve09473_JM",
+"c": "JM",
+"want": "Jamaica",
+"heard": "to make her.",
 "score": 0.222
 },
 {
@@ -875,38 +623,24 @@
 "score": 0.222
 },
 {
-"f": "x_vfc99b9_FJ",
-"c": "FJ",
-"want": "Fiji",
-"heard": "Vichy!",
-"score": 0.222
+"f": "x_ve09473_GG",
+"c": "GG",
+"want": "Guernsey",
+"heard": "Thanks for watching and see you soon.",
+"score": 0.227
 },
 {
-"f": "x_vd8f2ec_UG",
-"c": "UG",
-"want": "Uganda",
-"heard": "You get her.",
-"score": 0.235
+"f": "x_vc3c100_SK",
+"c": "SK",
+"want": "Slovakia",
+"heard": "Let's let that get.",
+"score": 0.231
 },
 {
-"f": "x_v668193_XCE",
-"c": "XCE",
-"want": "Ceuta",
-"heard": "See you soon!",
-"score": 0.235
-},
-{
-"f": "x_v86bfc9_KI",
-"c": "KI",
-"want": "Kiribati",
-"heard": "your body.",
-"score": 0.235
-},
-{
-"f": "x_va6910d_KI",
-"c": "KI",
-"want": "Kiribati",
-"heard": "your body.",
+"f": "x_vfc99b9_CU",
+"c": "CU",
+"want": "Cuba",
+"heard": "Thank you.  Bye.",
 "score": 0.235
 },
 {
@@ -920,35 +654,7 @@
 "f": "x_vfc99b9_BM",
 "c": "BM",
 "want": "Bermuda",
-"heard": "the neuter",
-"score": 0.235
-},
-{
-"f": "x_ve09473_VN",
-"c": "VN",
-"want": "Vietnam",
-"heard": "We did not.",
-"score": 0.235
-},
-{
-"f": "x_vd8f2ec_SE",
-"c": "SE",
-"want": "Sweden",
-"heard": "So wait him.",
-"score": 0.235
-},
-{
-"f": "x_v668193_BB",
-"c": "BB",
-"want": "Barbados",
-"heard": "Obey this.",
-"score": 0.235
-},
-{
-"f": "x_v668193_XHI",
-"c": "XHI",
-"want": "Hawaii",
-"heard": "Who are you?",
+"heard": "the neuter.",
 "score": 0.235
 },
 {
@@ -959,17 +665,31 @@
 "score": 0.235
 },
 {
-"f": "x_ve09473_GH",
-"c": "GH",
-"want": "Ghana",
-"heard": "Thank you.  Thank you.  Thank you.",
+"f": "x_vc3c100_CV",
+"c": "CV",
+"want": "Cape Verde",
+"heard": "KITFURD",
 "score": 0.235
 },
 {
-"f": "x_v668193_XOS",
-"c": "XOS",
-"want": "South Ossetia",
-"heard": "self-seizure.",
+"f": "x_vc3c100_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "Pay on that.",
+"score": 0.235
+},
+{
+"f": "x_vfc99b9_AQ",
+"c": "AQ",
+"want": "Antarctica",
+"heard": "I talked to her.",
+"score": 0.24
+},
+{
+"f": "x_vfc99b9_UZ",
+"c": "UZ",
+"want": "Uzbekistan",
+"heard": "That was Gaston.",
 "score": 0.24
 },
 {
@@ -980,13 +700,6 @@
 "score": 0.24
 },
 {
-"f": "x_vd8f2ec_FR",
-"c": "FR",
-"want": "France",
-"heard": "Thanks for watching!",
-"score": 0.24
-},
-{
 "f": "x_v076e94_SZ",
 "c": "SZ",
 "want": "Eswatini",
@@ -994,31 +707,31 @@
 "score": 0.24
 },
 {
-"f": "x_v668193_CA",
-"c": "CA",
-"want": "Canada",
-"heard": "C'mon then.",
-"score": 0.25
+"f": "x_v7c5e32_BW",
+"c": "BW",
+"want": "Botswana",
+"heard": "What's the matter?",
+"score": 0.24
+},
+{
+"f": "x_vc3c100_PA",
+"c": "PA",
+"want": "Panama",
+"heard": "Thank you.  Thank you so much.",
+"score": 0.242
+},
+{
+"f": "x_v668193_RU",
+"c": "RU",
+"want": "Russia",
+"heard": "Thank you for your pressure.",
+"score": 0.242
 },
 {
 "f": "x_va6910d_IQ",
 "c": "IQ",
 "want": "Iraq",
-"heard": "Yeah",
-"score": 0.25
-},
-{
-"f": "x_vfc99b9_AW",
-"c": "AW",
-"want": "Aruba",
-"heard": "every birth.",
-"score": 0.25
-},
-{
-"f": "x_v668193_HK",
-"c": "HK",
-"want": "Hong Kong",
-"heard": "I'll go on this",
+"heard": "Yeah.",
 "score": 0.25
 },
 {
@@ -1029,13 +742,6 @@
 "score": 0.25
 },
 {
-"f": "x_vfc99b9_JM",
-"c": "JM",
-"want": "Jamaica",
-"heard": "Gem Maker.",
-"score": 0.25
-},
-{
 "f": "x_v7c5e32_GU",
 "c": "GU",
 "want": "Guam",
@@ -1043,87 +749,24 @@
 "score": 0.25
 },
 {
-"f": "x_vd8f2ec_LV",
-"c": "LV",
-"want": "Latvia",
-"heard": "live there",
+"f": "x_vd8f2ec_PW",
+"c": "PW",
+"want": "Palau",
+"heard": "Out.",
 "score": 0.25
 },
 {
-"f": "x_v668193_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Okay, on it.",
-"score": 0.25
-},
-{
-"f": "x_ve09473_HU",
-"c": "HU",
-"want": "Hungary",
-"heard": "pondering.",
-"score": 0.25
-},
-{
-"f": "x_v909bf9_LV",
-"c": "LV",
-"want": "Latvia",
-"heard": "Laugh here.",
-"score": 0.25
-},
-{
-"f": "x_v0fd01a_TG",
-"c": "TG",
-"want": "Togo",
-"heard": "over.",
-"score": 0.25
-},
-{
-"f": "x_ve09473_BH",
-"c": "BH",
-"want": "Bahrain",
-"heard": "All right.",
-"score": 0.25
-},
-{
-"f": "x_vfc99b9_BE",
-"c": "BE",
-"want": "Belgium",
-"heard": "Falcon, uh...",
+"f": "x_v668193_LA",
+"c": "LA",
+"want": "Laos",
+"heard": "Thus,",
 "score": 0.25
 },
 {
 "f": "x_vb205f7_GW",
 "c": "GW",
 "want": "Guinea-Bissau",
-"heard": "Thank you very much!",
-"score": 0.25
-},
-{
-"f": "x_v668193_DK",
-"c": "DK",
-"want": "Denmark",
-"heard": "Good luck!",
-"score": 0.25
-},
-{
-"f": "x_v909bf9_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Kai Herner.",
-"score": 0.25
-},
-{
-"f": "x_va6910d_BF",
-"c": "BF",
-"want": "Burkina Faso",
-"heard": "key nepharso.",
-"score": 0.25
-},
-{
-"f": "x_ve09473_ER",
-"c": "ER",
-"want": "Eritrea",
-"heard": "our trier.",
+"heard": "Thank you very much.",
 "score": 0.25
 },
 {
@@ -1141,17 +784,10 @@
 "score": 0.25
 },
 {
-"f": "x_v7c5e32_BN",
-"c": "BN",
-"want": "Brunei",
-"heard": "Good night.",
-"score": 0.25
-},
-{
 "f": "x_vd8f2ec_HT",
 "c": "HT",
 "want": "Haiti",
-"heard": "Hey.",
+"heard": "Hey!",
 "score": 0.25
 },
 {
@@ -1169,10 +805,17 @@
 "score": 0.25
 },
 {
-"f": "x_vc3c100_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Stay on it.",
+"f": "x_v7c5e32_KZ",
+"c": "KZ",
+"want": "Kazakhstan",
+"heard": "as x10.",
+"score": 0.25
+},
+{
+"f": "x_v7c5e32_QA",
+"c": "QA",
+"want": "Qatar",
+"heard": "S.R.",
 "score": 0.25
 },
 {
@@ -1183,13 +826,6 @@
 "score": 0.25
 },
 {
-"f": "x_vc3c100_SK",
-"c": "SK",
-"want": "Slovakia",
-"heard": "So I'll back you.",
-"score": 0.25
-},
-{
 "f": "x_v7c5e32_LS",
 "c": "LS",
 "want": "Lesotho",
@@ -1197,38 +833,10 @@
 "score": 0.25
 },
 {
-"f": "x_v4afa6e_MM",
-"c": "MM",
-"want": "Myanmar",
-"heard": "none more.",
-"score": 0.25
-},
-{
-"f": "x_v7c5e32_BM",
-"c": "BM",
-"want": "Bermuda",
-"heard": "for Muger.",
-"score": 0.25
-},
-{
-"f": "x_vd8f2ec_MM",
-"c": "MM",
-"want": "Myanmar",
-"heard": "None more.",
-"score": 0.25
-},
-{
-"f": "x_vd8f2ec_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "to nature!",
-"score": 0.25
-},
-{
-"f": "x_v668193_PH",
-"c": "PH",
-"want": "Philippines",
-"heard": "for the teens.",
+"f": "x_v63ec26_DJ",
+"c": "DJ",
+"want": "Djibouti",
+"heard": "Thank you, Beauty.",
 "score": 0.25
 },
 {
@@ -1239,24 +847,10 @@
 "score": 0.261
 },
 {
-"f": "x_v668193_AZ",
-"c": "AZ",
-"want": "Azerbaijan",
-"heard": "as a lunch on.",
-"score": 0.261
-},
-{
-"f": "x_v0fd01a_TW",
-"c": "TW",
-"want": "Taiwan",
-"heard": "and so on.",
-"score": 0.267
-},
-{
-"f": "x_v86bfc9_LV",
-"c": "LV",
-"want": "Latvia",
-"heard": "let's see",
+"f": "x_vfc99b9_AM",
+"c": "AM",
+"want": "Armenia",
+"heard": "a Minyar.",
 "score": 0.267
 },
 {
@@ -1267,6 +861,13 @@
 "score": 0.267
 },
 {
+"f": "x_vc3c100_EG",
+"c": "EG",
+"want": "Egypt",
+"heard": "I need you.",
+"score": 0.267
+},
+{
 "f": "x_vd8f2ec_BQ",
 "c": "BQ",
 "want": "Bonaire",
@@ -1274,10 +875,10 @@
 "score": 0.267
 },
 {
-"f": "x_v668193_BS",
-"c": "BS",
-"want": "Bahamas",
-"heard": "Thank you for all of us.",
+"f": "x_v668193_HK",
+"c": "HK",
+"want": "Hong Kong",
+"heard": "Oh God.",
 "score": 0.267
 },
 {
@@ -1302,38 +903,10 @@
 "score": 0.267
 },
 {
-"f": "x_vc3c100_CY",
-"c": "CY",
-"want": "Cyprus",
-"heard": "Sideburns.",
-"score": 0.267
-},
-{
-"f": "x_vd8f2ec_HK",
-"c": "HK",
-"want": "Hong Kong",
-"heard": "Haikai!",
-"score": 0.267
-},
-{
-"f": "x_v668193_TW",
-"c": "TW",
-"want": "Taiwan",
-"heard": "and so on.",
-"score": 0.267
-},
-{
-"f": "x_vfc99b9_XAZ",
-"c": "XAZ",
-"want": "Azores",
-"heard": "That's us.",
-"score": 0.267
-},
-{
-"f": "x_v668193_AW",
-"c": "AW",
-"want": "Aruba",
-"heard": "are in the",
+"f": "x_vb205f7_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "Chinazir.",
 "score": 0.267
 },
 {
@@ -1344,13 +917,6 @@
 "score": 0.267
 },
 {
-"f": "x_vfc99b9_ZM",
-"c": "ZM",
-"want": "Zambia",
-"heard": "Sand beer",
-"score": 0.267
-},
-{
 "f": "x_v7c5e32_XAZ",
 "c": "XAZ",
 "want": "Azores",
@@ -1358,17 +924,17 @@
 "score": 0.267
 },
 {
+"f": "x_ve09473_BQ",
+"c": "BQ",
+"want": "Bonaire",
+"heard": "an error.",
+"score": 0.267
+},
+{
 "f": "x_v0fd01a_XAZ",
 "c": "XAZ",
 "want": "Azores",
 "heard": "as always.",
-"score": 0.267
-},
-{
-"f": "x_v668193_LV",
-"c": "LV",
-"want": "Latvia",
-"heard": "Lots here.",
 "score": 0.267
 },
 {
@@ -1382,29 +948,15 @@
 "f": "x_v668193_ZM",
 "c": "ZM",
 "want": "Zambia",
-"heard": "Some beer",
+"heard": "some beer",
 "score": 0.267
 },
 {
-"f": "x_v7c5e32_BO",
-"c": "BO",
-"want": "Bolivia",
-"heard": "We'll live here.",
-"score": 0.273
-},
-{
-"f": "x_vb205f7_LT",
-"c": "LT",
-"want": "Lithuania",
-"heard": "Let you in, yo!",
-"score": 0.273
-},
-{
-"f": "x_v7c5e32_SY",
-"c": "SY",
-"want": "Syria",
-"heard": "See you next time.",
-"score": 0.273
+"f": "x_vb205f7_XAB",
+"c": "XAB",
+"want": "Abkhazia",
+"heard": "apacere.",
+"score": 0.267
 },
 {
 "f": "x_vb205f7_UY",
@@ -1414,24 +966,17 @@
 "score": 0.273
 },
 {
-"f": "x_v909bf9_SY",
-"c": "SY",
-"want": "Syria",
-"heard": "See you next time.  Serior.",
+"f": "x_v668193_AZ",
+"c": "AZ",
+"want": "Azerbaijan",
+"heard": "That was about John.",
 "score": 0.276
 },
 {
-"f": "x_ve09473_LT",
-"c": "LT",
-"want": "Lithuania",
-"heard": "Let's do A&E up.",
-"score": 0.286
-},
-{
-"f": "x_va6910d_BS",
-"c": "BS",
-"want": "Bahamas",
-"heard": "Promise",
+"f": "x_v668193_XCE",
+"c": "XCE",
+"want": "Ceuta",
+"heard": "Tschüssen!",
 "score": 0.286
 },
 {
@@ -1442,17 +987,10 @@
 "score": 0.286
 },
 {
-"f": "x_v909bf9_KG",
-"c": "KG",
-"want": "Kyrgyzstan",
-"heard": "Curtis Dunn.",
-"score": 0.286
-},
-{
-"f": "x_v4afa6e_TR",
-"c": "TR",
-"want": "Türkiye",
-"heard": "Tuquier",
+"f": "x_vd8f2ec_NA",
+"c": "NA",
+"want": "Namibia",
+"heard": "No idea.",
 "score": 0.286
 },
 {
@@ -1463,6 +1001,41 @@
 "score": 0.286
 },
 {
+"f": "x_ve09473_GM",
+"c": "GM",
+"want": "Gambia",
+"heard": "and beer.",
+"score": 0.286
+},
+{
+"f": "x_vfc99b9_GH",
+"c": "GH",
+"want": "Ghana",
+"heard": "on.",
+"score": 0.286
+},
+{
+"f": "x_v668193_TW",
+"c": "TW",
+"want": "Taiwan",
+"heard": "later on.",
+"score": 0.286
+},
+{
+"f": "x_vee0119_DJ",
+"c": "DJ",
+"want": "Djibouti",
+"heard": "Such a beauty.",
+"score": 0.286
+},
+{
+"f": "x_ve09473_HT",
+"c": "HT",
+"want": "Haiti",
+"heard": "Thank you.",
+"score": 0.286
+},
+{
 "f": "x_v63ec26_BQ",
 "c": "BQ",
 "want": "Bonaire",
@@ -1470,17 +1043,38 @@
 "score": 0.286
 },
 {
-"f": "x_v668193_JO",
-"c": "JO",
-"want": "Jordan",
-"heard": "children.",
+"f": "x_vc3c100_NI",
+"c": "NI",
+"want": "Nicaragua",
+"heard": "Make her out.",
 "score": 0.286
 },
 {
-"f": "x_v63ec26_MA",
-"c": "MA",
-"want": "Morocco",
-"heard": "Oh, okay.",
+"f": "x_vd8f2ec_PL",
+"c": "PL",
+"want": "Poland",
+"heard": "Have fun!",
+"score": 0.286
+},
+{
+"f": "x_v668193_JO",
+"c": "JO",
+"want": "Jordan",
+"heard": "Children.",
+"score": 0.286
+},
+{
+"f": "x_v63ec26_PE",
+"c": "PE",
+"want": "Peru",
+"heard": "Bye!",
+"score": 0.286
+},
+{
+"f": "x_v668193_DK",
+"c": "DK",
+"want": "Denmark",
+"heard": "Dunnoch",
 "score": 0.286
 },
 {
@@ -1491,20 +1085,6 @@
 "score": 0.286
 },
 {
-"f": "x_v4afa6e_HT",
-"c": "HT",
-"want": "Haiti",
-"heard": "HE!",
-"score": 0.286
-},
-{
-"f": "x_ve09473_IE",
-"c": "IE",
-"want": "Ireland",
-"heard": "I don't.",
-"score": 0.286
-},
-{
 "f": "x_ve09473_MR",
 "c": "MR",
 "want": "Mauritania",
@@ -1512,17 +1092,17 @@
 "score": 0.286
 },
 {
+"f": "x_vfc99b9_BZ",
+"c": "BZ",
+"want": "Belize",
+"heard": "of these.",
+"score": 0.286
+},
+{
 "f": "x_v076e94_TK",
 "c": "TK",
 "want": "Tokelau",
 "heard": "so call",
-"score": 0.286
-},
-{
-"f": "x_vc3c100_NR",
-"c": "NR",
-"want": "Nauru",
-"heard": "Now we're.",
 "score": 0.286
 },
 {
@@ -1543,29 +1123,15 @@
 "f": "x_v668193_TZ",
 "c": "TZ",
 "want": "Tanzania",
-"heard": "hands in here.",
+"heard": "hands in here",
 "score": 0.286
 },
 {
-"f": "x_ve09473_CI",
-"c": "CI",
-"want": "Côte d'Ivoire",
-"heard": "coat dive walk.",
-"score": 0.296
-},
-{
-"f": "x_v4afa6e_MU",
-"c": "MU",
-"want": "Mauritius",
-"heard": "More issues.",
-"score": 0.3
-},
-{
-"f": "x_v7c5e32_MU",
-"c": "MU",
-"want": "Mauritius",
-"heard": "More issues.",
-"score": 0.3
+"f": "x_v909bf9_MR",
+"c": "MR",
+"want": "Mauritania",
+"heard": "More tenure.",
+"score": 0.286
 },
 {
 "f": "x_vc3c100_MU",
@@ -1589,59 +1155,10 @@
 "score": 0.3
 },
 {
-"f": "x_ve09473_MU",
-"c": "MU",
-"want": "Mauritius",
-"heard": "More issues.",
-"score": 0.3
-},
-{
-"f": "x_v909bf9_NG",
-"c": "NG",
-"want": "Nigeria",
-"heard": "Now, Jerry her.",
-"score": 0.3
-},
-{
-"f": "x_vfc99b9_ER",
-"c": "ER",
-"want": "Eritrea",
-"heard": "I have a trio.",
-"score": 0.3
-},
-{
-"f": "x_vfc99b9_MU",
-"c": "MU",
-"want": "Mauritius",
-"heard": "More issues!",
-"score": 0.3
-},
-{
-"f": "x_v668193_VE",
-"c": "VE",
-"want": "Venezuela",
-"heard": "Finn's Ryla",
-"score": 0.3
-},
-{
 "f": "x_ve09473_UY",
 "c": "UY",
 "want": "Uruguay",
 "heard": "You are alive.",
-"score": 0.3
-},
-{
-"f": "x_v909bf9_XRN",
-"c": "XRN",
-"want": "Rapa Nui",
-"heard": "Robert Newey.",
-"score": 0.3
-},
-{
-"f": "x_vfc99b9_MZ",
-"c": "MZ",
-"want": "Mozambique",
-"heard": "was a beak.",
 "score": 0.3
 },
 {
@@ -1655,35 +1172,14 @@
 "f": "x_ve09473_NU",
 "c": "NU",
 "want": "Niue",
-"heard": "Thank you!",
+"heard": "Thank you.",
 "score": 0.308
 },
 {
-"f": "x_vc3c100_AZ",
-"c": "AZ",
-"want": "Azerbaijan",
-"heard": "as would by John.",
-"score": 0.308
-},
-{
-"f": "x_v909bf9_IN",
-"c": "IN",
-"want": "India",
-"heard": "in there.",
-"score": 0.308
-},
-{
-"f": "x_ve09473_TH",
-"c": "TH",
-"want": "Thailand",
-"heard": "Tyler.",
-"score": 0.308
-},
-{
-"f": "x_vfc99b9_DZ",
-"c": "DZ",
-"want": "Algeria",
-"heard": "OBJEOR",
+"f": "x_vc3c100_GA",
+"c": "GA",
+"want": "Gabon",
+"heard": "the bomb.",
 "score": 0.308
 },
 {
@@ -1691,6 +1187,13 @@
 "c": "NU",
 "want": "Niue",
 "heard": "Thank you.",
+"score": 0.308
+},
+{
+"f": "x_vd8f2ec_LV",
+"c": "LV",
+"want": "Latvia",
+"heard": "Love ya!",
 "score": 0.308
 },
 {
@@ -1715,24 +1218,10 @@
 "score": 0.308
 },
 {
-"f": "x_v909bf9_ET",
-"c": "ET",
-"want": "Ethiopia",
-"heard": "He has to help her.",
-"score": 0.308
-},
-{
-"f": "x_vfc99b9_BN",
-"c": "BN",
-"want": "Brunei",
-"heard": "for now.",
-"score": 0.308
-},
-{
 "f": "x_vb205f7_BQ",
 "c": "BQ",
 "want": "Bonaire",
-"heard": "veneer.",
+"heard": "veneer",
 "score": 0.308
 },
 {
@@ -1750,31 +1239,17 @@
 "score": 0.308
 },
 {
-"f": "x_vb205f7_XOS",
-"c": "XOS",
-"want": "South Ossetia",
-"heard": "Set a C-shirt.",
+"f": "x_vd8f2ec_SE",
+"c": "SE",
+"want": "Sweden",
+"heard": "Twitter.",
 "score": 0.308
 },
 {
-"f": "x_v668193_IN",
-"c": "IN",
-"want": "India",
-"heard": "in there.",
-"score": 0.308
-},
-{
-"f": "x_va6910d_BN",
-"c": "BN",
-"want": "Brunei",
-"heard": "Bye bye.",
-"score": 0.308
-},
-{
-"f": "x_v7c5e32_XOS",
-"c": "XOS",
-"want": "South Ossetia",
-"heard": "Set a seizure.",
+"f": "x_v63ec26_TG",
+"c": "TG",
+"want": "Togo",
+"heard": "It's okay.",
 "score": 0.308
 },
 {
@@ -1792,52 +1267,17 @@
 "score": 0.308
 },
 {
-"f": "x_vd8f2ec_GA",
-"c": "GA",
-"want": "Gabon",
-"heard": "the bahn.",
+"f": "x_vc3c100_IQ",
+"c": "IQ",
+"want": "Iraq",
+"heard": "you're at.",
 "score": 0.308
-},
-{
-"f": "x_vee0119_XRN",
-"c": "XRN",
-"want": "Rapa Nui",
-"heard": "Robin Newey",
-"score": 0.316
-},
-{
-"f": "x_vc3c100_BG",
-"c": "BG",
-"want": "Bulgaria",
-"heard": "Well, period.",
-"score": 0.316
-},
-{
-"f": "x_v909bf9_DZ",
-"c": "DZ",
-"want": "Algeria",
-"heard": "of jerry air",
-"score": 0.316
-},
-{
-"f": "x_ve09473_LV",
-"c": "LV",
-"want": "Latvia",
-"heard": "Let the earth.",
-"score": 0.316
 },
 {
 "f": "x_v63ec26_SR",
 "c": "SR",
 "want": "Suriname",
 "heard": "So when I'm",
-"score": 0.316
-},
-{
-"f": "x_vee0119_DJ",
-"c": "DJ",
-"want": "Djibouti",
-"heard": "your beauty.",
 "score": 0.316
 },
 {
@@ -1848,13 +1288,6 @@
 "score": 0.316
 },
 {
-"f": "x_vc3c100_PY",
-"c": "PY",
-"want": "Paraguay",
-"heard": "Parrot-wise.",
-"score": 0.316
-},
-{
 "f": "x_vd8f2ec_XRN",
 "c": "XRN",
 "want": "Rapa Nui",
@@ -1862,67 +1295,11 @@
 "score": 0.316
 },
 {
-"f": "x_v668193_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "Jean is here.",
-"score": 0.316
-},
-{
-"f": "x_ve09473_XRN",
-"c": "XRN",
-"want": "Rapa Nui",
-"heard": "Rob or Newy.",
-"score": 0.316
-},
-{
-"f": "x_ve09473_GG",
-"c": "GG",
-"want": "Guernsey",
-"heard": "Confederacy!",
-"score": 0.316
-},
-{
-"f": "x_vfc99b9_ZW",
-"c": "ZW",
-"want": "Zimbabwe",
-"heard": "and bar boy.",
-"score": 0.316
-},
-{
-"f": "x_ve09473_MG",
-"c": "MG",
-"want": "Madagascar",
-"heard": "Vedic asked for.",
+"f": "x_v076e94_XOS",
+"c": "XOS",
+"want": "South Ossetia",
+"heard": "self-alcesia.",
 "score": 0.32
-},
-{
-"f": "x_v909bf9_LU",
-"c": "LU",
-"want": "Luxembourg",
-"heard": "Lock some berk.",
-"score": 0.333
-},
-{
-"f": "x_vc3c100_GA",
-"c": "GA",
-"want": "Gabon",
-"heard": "Goodbye.",
-"score": 0.333
-},
-{
-"f": "x_v668193_BJ",
-"c": "BJ",
-"want": "Benin",
-"heard": "Bye-bye.",
-"score": 0.333
-},
-{
-"f": "x_v909bf9_BB",
-"c": "BB",
-"want": "Barbados",
-"heard": "or bait us.",
-"score": 0.333
 },
 {
 "f": "x_va6910d_UY",
@@ -1946,24 +1323,10 @@
 "score": 0.333
 },
 {
-"f": "x_v909bf9_RU",
-"c": "RU",
-"want": "Russia",
-"heard": "WUSHER!",
-"score": 0.333
-},
-{
-"f": "x_vc3c100_GI",
-"c": "GI",
-"want": "Gibraltar",
-"heard": "I'm Tim Rolford.",
-"score": 0.333
-},
-{
 "f": "x_v7c5e32_MT",
 "c": "MT",
 "want": "Malta",
-"heard": "Mulcher.",
+"heard": "Mulcher",
 "score": 0.333
 },
 {
@@ -1981,24 +1344,17 @@
 "score": 0.333
 },
 {
-"f": "x_v63ec26_CY",
-"c": "CY",
-"want": "Cyprus",
-"heard": "Slight press.",
+"f": "x_v4afa6e_XAB",
+"c": "XAB",
+"want": "Abkhazia",
+"heard": "Bob Kaysia",
 "score": 0.333
 },
 {
-"f": "x_vfc99b9_MW",
-"c": "MW",
-"want": "Malawi",
-"heard": "the lie away.",
-"score": 0.333
-},
-{
-"f": "x_vb205f7_BW",
-"c": "BW",
-"want": "Botswana",
-"heard": "hope it's one of",
+"f": "x_ve09473_MZ",
+"c": "MZ",
+"want": "Mozambique",
+"heard": "Massenby.",
 "score": 0.333
 },
 {
@@ -2013,13 +1369,6 @@
 "c": "MO",
 "want": "Macau",
 "heard": "Michael",
-"score": 0.333
-},
-{
-"f": "x_va6910d_XTB",
-"c": "XTB",
-"want": "Tibet",
-"heard": "to that.",
 "score": 0.333
 },
 {
@@ -2044,31 +1393,24 @@
 "score": 0.333
 },
 {
-"f": "x_ve09473_XHI",
-"c": "XHI",
-"want": "Hawaii",
-"heard": "Oh, why?",
+"f": "x_v668193_XSR",
+"c": "XSR",
+"want": "Sardinia",
+"heard": "Southerner",
 "score": 0.333
 },
 {
-"f": "x_v63ec26_JM",
-"c": "JM",
-"want": "Jamaica",
-"heard": "maker.",
+"f": "x_vc3c100_BT",
+"c": "BT",
+"want": "Bhutan",
+"heard": "return.",
 "score": 0.333
 },
 {
-"f": "x_v668193_GH",
-"c": "GH",
-"want": "Ghana",
-"heard": "Thank you.  Thank you.",
-"score": 0.333
-},
-{
-"f": "x_va6910d_WS",
-"c": "WS",
-"want": "Samoa",
-"heard": "Similar",
+"f": "x_v7c5e32_BN",
+"c": "BN",
+"want": "Brunei",
+"heard": "an eye.",
 "score": 0.333
 },
 {
@@ -2079,24 +1421,17 @@
 "score": 0.333
 },
 {
-"f": "x_v909bf9_SD",
-"c": "SD",
-"want": "Sudan",
-"heard": "So then...",
+"f": "x_va6910d_BZ",
+"c": "BZ",
+"want": "Belize",
+"heard": "Please.",
 "score": 0.333
 },
 {
-"f": "x_ve09473_AQ",
-"c": "AQ",
-"want": "Antarctica",
-"heard": "and talk to you soon!",
-"score": 0.333
-},
-{
-"f": "x_ve09473_DJ",
-"c": "DJ",
-"want": "Djibouti",
-"heard": "It's your beauty.",
+"f": "x_ve09473_GH",
+"c": "GH",
+"want": "Ghana",
+"heard": "Thank you.  Thank you.",
 "score": 0.333
 },
 {
@@ -2114,20 +1449,6 @@
 "score": 0.333
 },
 {
-"f": "x_vfc99b9_WS",
-"c": "WS",
-"want": "Samoa",
-"heard": "Similar.",
-"score": 0.333
-},
-{
-"f": "x_vc3c100_TW",
-"c": "TW",
-"want": "Taiwan",
-"heard": "to one.",
-"score": 0.333
-},
-{
 "f": "x_v668193_TR",
 "c": "TR",
 "want": "Türkiye",
@@ -2142,27 +1463,6 @@
 "score": 0.333
 },
 {
-"f": "x_va6910d_AZ",
-"c": "AZ",
-"want": "Azerbaijan",
-"heard": "has a bye John",
-"score": 0.333
-},
-{
-"f": "x_va6910d_TZ",
-"c": "TZ",
-"want": "Tanzania",
-"heard": "hands in the air.",
-"score": 0.333
-},
-{
-"f": "x_v668193_KE",
-"c": "KE",
-"want": "Kenya",
-"heard": "Can you?",
-"score": 0.333
-},
-{
 "f": "x_v668193_VU",
 "c": "VU",
 "want": "Vanuatu",
@@ -2170,31 +1470,10 @@
 "score": 0.333
 },
 {
-"f": "x_vfc99b9_ME",
-"c": "ME",
-"want": "Montenegro",
-"heard": "Lock to Neuqua.",
-"score": 0.333
-},
-{
-"f": "x_v076e94_BZ",
-"c": "BZ",
-"want": "Belize",
-"heard": "Please.",
-"score": 0.333
-},
-{
-"f": "x_v668193_MN",
-"c": "MN",
-"want": "Mongolia",
-"heard": "from Govey.",
-"score": 0.333
-},
-{
-"f": "x_v63ec26_DJ",
-"c": "DJ",
-"want": "Djibouti",
-"heard": "your booty.",
+"f": "x_vd8f2ec_GA",
+"c": "GA",
+"want": "Gabon",
+"heard": "Goodbye.",
 "score": 0.333
 },
 {
@@ -2219,38 +1498,17 @@
 "score": 0.333
 },
 {
-"f": "x_vd8f2ec_SY",
-"c": "SY",
-"want": "Syria",
-"heard": "See ya right here.  See ya.",
-"score": 0.345
-},
-{
-"f": "x_v4afa6e_SL",
-"c": "SL",
-"want": "Sierra Leone",
-"heard": "See to early home.",
-"score": 0.345
-},
-{
-"f": "x_vd8f2ec_MU",
-"c": "MU",
-"want": "Mauritius",
-"heard": "Well, it's just...",
-"score": 0.348
-},
-{
-"f": "x_v076e94_AZ",
+"f": "x_vc3c100_AZ",
 "c": "AZ",
 "want": "Azerbaijan",
-"heard": "as about John.",
+"heard": "as of by John.",
 "score": 0.348
 },
 {
-"f": "x_ve09473_MZ",
-"c": "MZ",
-"want": "Mozambique",
-"heard": "Lost and beat.",
+"f": "x_v0fd01a_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "to you next year.",
 "score": 0.348
 },
 {
@@ -2261,10 +1519,10 @@
 "score": 0.348
 },
 {
-"f": "x_v63ec26_TZ",
-"c": "TZ",
-"want": "Tanzania",
-"heard": "It's hands near.",
+"f": "x_v909bf9_GT",
+"c": "GT",
+"want": "Guatemala",
+"heard": "Work in Marlar.",
 "score": 0.348
 },
 {
@@ -2282,13 +1540,6 @@
 "score": 0.353
 },
 {
-"f": "x_ve09473_BN",
-"c": "BN",
-"want": "Brunei",
-"heard": "for a night.",
-"score": 0.353
-},
-{
 "f": "x_v076e94_UY",
 "c": "UY",
 "want": "Uruguay",
@@ -2296,52 +1547,24 @@
 "score": 0.353
 },
 {
-"f": "x_v668193_MV",
-"c": "MV",
-"want": "Maldives",
-"heard": "Well, Dave.",
-"score": 0.353
-},
-{
-"f": "x_vee0119_TN",
+"f": "x_vc3c100_TN",
 "c": "TN",
 "want": "Tunisia",
-"heard": "Intonation",
+"heard": "to need it.",
 "score": 0.353
 },
 {
 "f": "x_vfc99b9_GG",
 "c": "GG",
 "want": "Guernsey",
-"heard": "don't see.",
+"heard": "Don't see.",
 "score": 0.353
 },
 {
 "f": "x_ve09473_XAB",
 "c": "XAB",
 "want": "Abkhazia",
-"heard": "F.A.  shirt.",
-"score": 0.353
-},
-{
-"f": "x_va6910d_BB",
-"c": "BB",
-"want": "Barbados",
-"heard": "for Betas.",
-"score": 0.353
-},
-{
-"f": "x_vc3c100_DJ",
-"c": "DJ",
-"want": "Djibouti",
-"heard": "you booty",
-"score": 0.353
-},
-{
-"f": "x_vfc99b9_BB",
-"c": "BB",
-"want": "Barbados",
-"heard": "I beat us.",
+"heard": "at Kayser.",
 "score": 0.353
 },
 {
@@ -2352,32 +1575,18 @@
 "score": 0.353
 },
 {
-"f": "x_v076e94_AI",
-"c": "AI",
-"want": "Anguilla",
-"heard": "Thank you.",
+"f": "x_v7c5e32_AW",
+"c": "AW",
+"want": "Aruba",
+"heard": "A real birth.",
 "score": 0.353
 },
 {
-"f": "x_v4afa6e_BN",
-"c": "BN",
-"want": "Brunei",
-"heard": "for a night.",
-"score": 0.353
-},
-{
-"f": "x_ve09473_MW",
-"c": "MW",
-"want": "Malawi",
-"heard": "below, right?",
-"score": 0.353
-},
-{
-"f": "x_v909bf9_BM",
-"c": "BM",
-"want": "Bermuda",
-"heard": "burn muter",
-"score": 0.353
+"f": "x_ve09473_CI",
+"c": "CI",
+"want": "Côte d'Ivoire",
+"heard": "coat dive water.",
+"score": 0.357
 },
 {
 "f": "x_va6910d_XCE",
@@ -2394,6 +1603,13 @@
 "score": 0.364
 },
 {
+"f": "x_vd8f2ec_RW",
+"c": "RW",
+"want": "Rwanda",
+"heard": "Runna!",
+"score": 0.364
+},
+{
 "f": "x_va6910d_XAZ",
 "c": "XAZ",
 "want": "Azores",
@@ -2401,10 +1617,10 @@
 "score": 0.364
 },
 {
-"f": "x_vb205f7_EG",
-"c": "EG",
-"want": "Egypt",
-"heard": "Eat it!",
+"f": "x_vfc99b9_NE",
+"c": "NE",
+"want": "Niger",
+"heard": "nature.",
 "score": 0.364
 },
 {
@@ -2439,84 +1655,35 @@
 "f": "x_v668193_XCR",
 "c": "XCR",
 "want": "Crimea",
-"heard": "Kinda.",
+"heard": "Kinda",
 "score": 0.364
 },
 {
-"f": "x_v668193_NE",
-"c": "NE",
-"want": "Niger",
-"heard": "naijuu",
+"f": "x_v668193_IN",
+"c": "IN",
+"want": "India",
+"heard": "in the",
 "score": 0.364
 },
 {
-"f": "x_v668193_PE",
+"f": "x_v0fd01a_PE",
 "c": "PE",
 "want": "Peru",
-"heard": "for you.",
+"heard": "Are you?",
 "score": 0.364
 },
 {
-"f": "x_ve09473_KI",
-"c": "KI",
-"want": "Kiribati",
-"heard": "Here a bargain.",
+"f": "x_ve09473_SC",
+"c": "SC",
+"want": "Seychelles",
+"heard": "C'est Champs.",
 "score": 0.364
 },
 {
-"f": "x_vfc99b9_AZ",
+"f": "x_va6910d_AZ",
 "c": "AZ",
 "want": "Azerbaijan",
-"heard": "As of I, John.",
-"score": 0.364
-},
-{
-"f": "x_va6910d_BT",
-"c": "BT",
-"want": "Bhutan",
-"heard": "a ton.",
-"score": 0.364
-},
-{
-"f": "x_vc3c100_BT",
-"c": "BT",
-"want": "Bhutan",
-"heard": "it on.",
-"score": 0.364
-},
-{
-"f": "x_v0fd01a_QA",
-"c": "QA",
-"want": "Qatar",
-"heard": "cattle.",
-"score": 0.364
-},
-{
-"f": "x_vc3c100_IE",
-"c": "IE",
-"want": "Ireland",
-"heard": "IHON.",
-"score": 0.364
-},
-{
-"f": "x_v7c5e32_MM",
-"c": "MM",
-"want": "Myanmar",
-"heard": "Mena.",
-"score": 0.364
-},
-{
-"f": "x_v668193_JE",
-"c": "JE",
-"want": "Jersey",
-"heard": "Josie.",
-"score": 0.364
-},
-{
-"f": "x_ve09473_BJ",
-"c": "BJ",
-"want": "Benin",
-"heard": "Get it.",
+"heard": "as a by John.",
 "score": 0.364
 },
 {
@@ -2527,10 +1694,10 @@
 "score": 0.364
 },
 {
-"f": "x_v63ec26_IR",
-"c": "IR",
-"want": "Iran",
-"heard": "It went!",
+"f": "x_ve09473_MW",
+"c": "MW",
+"want": "Malawi",
+"heard": "below.",
 "score": 0.364
 },
 {
@@ -2541,17 +1708,17 @@
 "score": 0.37
 },
 {
-"f": "x_v909bf9_CI",
-"c": "CI",
-"want": "Côte d'Ivoire",
-"heard": "Coked dive war.",
+"f": "x_v668193_SL",
+"c": "SL",
+"want": "Sierra Leone",
+"heard": "See I really am.",
 "score": 0.37
 },
 {
-"f": "x_v668193_PY",
-"c": "PY",
-"want": "Paraguay",
-"heard": "colorway.",
+"f": "x_v4afa6e_ER",
+"c": "ER",
+"want": "Eritrea",
+"heard": "Paratriya",
 "score": 0.375
 },
 {
@@ -2562,45 +1729,17 @@
 "score": 0.375
 },
 {
-"f": "x_v076e94_BN",
-"c": "BN",
-"want": "Brunei",
-"heard": "for an eye.",
+"f": "x_v0fd01a_NA",
+"c": "NA",
+"want": "Namibia",
+"heard": "Now maybe",
 "score": 0.375
 },
 {
-"f": "x_vc3c100_SO",
-"c": "SO",
-"want": "Somalia",
-"heard": "to mullet.",
-"score": 0.375
-},
-{
-"f": "x_v668193_BL",
-"c": "BL",
-"want": "Saint Barthélemy",
-"heard": "Send buff, follow me.",
-"score": 0.375
-},
-{
-"f": "x_va6910d_DJ",
-"c": "DJ",
-"want": "Djibouti",
-"heard": "to booty.",
-"score": 0.375
-},
-{
-"f": "x_vee0119_BN",
-"c": "BN",
-"want": "Brunei",
-"heard": "for an eye.",
-"score": 0.375
-},
-{
-"f": "x_v7c5e32_XAB",
-"c": "XAB",
-"want": "Abkhazia",
-"heard": "up kasia",
+"f": "x_va6910d_BB",
+"c": "BB",
+"want": "Barbados",
+"heard": "or betas.",
 "score": 0.375
 },
 {
@@ -2611,10 +1750,38 @@
 "score": 0.375
 },
 {
+"f": "x_vc3c100_DJ",
+"c": "DJ",
+"want": "Djibouti",
+"heard": "to booty",
+"score": 0.375
+},
+{
+"f": "x_ve09473_DJ",
+"c": "DJ",
+"want": "Djibouti",
+"heard": "to booty.",
+"score": 0.375
+},
+{
 "f": "x_v63ec26_BN",
 "c": "BN",
 "want": "Brunei",
 "heard": "for an eye.",
+"score": 0.375
+},
+{
+"f": "x_vfc99b9_BB",
+"c": "BB",
+"want": "Barbados",
+"heard": "by Betis.",
+"score": 0.375
+},
+{
+"f": "x_vfc99b9_ER",
+"c": "ER",
+"want": "Eritrea",
+"heard": "of a tree.",
 "score": 0.375
 },
 {
@@ -2632,6 +1799,13 @@
 "score": 0.375
 },
 {
+"f": "x_ve09473_HK",
+"c": "HK",
+"want": "Hong Kong",
+"heard": "on-call.",
+"score": 0.375
+},
+{
 "f": "x_v076e94_TR",
 "c": "TR",
 "want": "Türkiye",
@@ -2646,17 +1820,24 @@
 "score": 0.375
 },
 {
-"f": "x_vb205f7_PY",
-"c": "PY",
-"want": "Paraguay",
-"heard": "Harigwai.",
-"score": 0.375
-},
-{
 "f": "x_vb205f7_XCE",
 "c": "XCE",
 "want": "Ceuta",
 "heard": "See you too.",
+"score": 0.375
+},
+{
+"f": "x_vc3c100_HK",
+"c": "HK",
+"want": "Hong Kong",
+"heard": "mankind.",
+"score": 0.375
+},
+{
+"f": "x_v7c5e32_BM",
+"c": "BM",
+"want": "Bermuda",
+"heard": "from UJUR.",
 "score": 0.375
 },
 {
@@ -2667,45 +1848,31 @@
 "score": 0.381
 },
 {
-"f": "x_vfc99b9_UZ",
-"c": "UZ",
-"want": "Uzbekistan",
-"heard": "Most Gaston",
-"score": 0.381
-},
-{
-"f": "x_vfc99b9_ET",
-"c": "ET",
-"want": "Ethiopia",
-"heard": "He's a copier.",
-"score": 0.381
-},
-{
-"f": "x_v909bf9_LR",
-"c": "LR",
-"want": "Liberia",
-"heard": "Love their ear.",
-"score": 0.381
-},
-{
-"f": "x_v0fd01a_VE",
+"f": "x_v909bf9_VE",
 "c": "VE",
 "want": "Venezuela",
-"heard": "Venny Whaler",
+"heard": "VENIS WHALER",
 "score": 0.381
 },
 {
-"f": "x_ve09473_CH",
-"c": "CH",
-"want": "Switzerland",
-"heard": "Swixellent.",
+"f": "x_ve09473_NZ",
+"c": "NZ",
+"want": "New Zealand",
+"heard": "Do seal it.",
 "score": 0.381
 },
 {
-"f": "x_vfc99b9_XCR",
-"c": "XCR",
-"want": "Crimea",
-"heard": "I'm crying here.",
+"f": "x_vfc99b9_KE",
+"c": "KE",
+"want": "Kenya",
+"heard": "Thank you, Kendra.",
+"score": 0.381
+},
+{
+"f": "x_ve09473_XRN",
+"c": "XRN",
+"want": "Rapa Nui",
+"heard": "Ruppert-Newey.",
 "score": 0.381
 },
 {
@@ -2723,6 +1890,13 @@
 "score": 0.381
 },
 {
+"f": "x_vfc99b9_BG",
+"c": "BG",
+"want": "Bulgaria",
+"heard": "whole carrier.",
+"score": 0.381
+},
+{
 "f": "x_vee0119_GW",
 "c": "GW",
 "want": "Guinea-Bissau",
@@ -2730,31 +1904,24 @@
 "score": 0.381
 },
 {
-"f": "x_v668193_XSC",
-"c": "XSC",
-"want": "Scotland",
-"heard": "S.W.A.P.L.N.D.",
+"f": "x_v86bfc9_AZ",
+"c": "AZ",
+"want": "Azerbaijan",
+"heard": "Asa by John.",
 "score": 0.381
 },
 {
-"f": "x_v63ec26_BO",
-"c": "BO",
-"want": "Bolivia",
-"heard": "Have a great week.  Olivia",
-"score": 0.387
+"f": "x_vee0119_CI",
+"c": "CI",
+"want": "Côte d'Ivoire",
+"heard": "Coat, dive, war.",
+"score": 0.385
 },
 {
-"f": "x_v4afa6e_ER",
-"c": "ER",
-"want": "Eritrea",
-"heard": "Caratria",
-"score": 0.4
-},
-{
-"f": "x_v0fd01a_CD",
-"c": "CD",
-"want": "DR Congo",
-"heard": "the Yarkondo.",
+"f": "x_v909bf9_TO",
+"c": "TO",
+"want": "Tonga",
+"heard": "Tundr.",
 "score": 0.4
 },
 {
@@ -2765,13 +1932,6 @@
 "score": 0.4
 },
 {
-"f": "x_vfc99b9_SR",
-"c": "SR",
-"want": "Suriname",
-"heard": "or an M.",
-"score": 0.4
-},
-{
 "f": "x_vfc99b9_TK",
 "c": "TK",
 "want": "Tokelau",
@@ -2779,24 +1939,10 @@
 "score": 0.4
 },
 {
-"f": "x_v076e94_YE",
-"c": "YE",
-"want": "Yemen",
-"heard": "Jimin.",
-"score": 0.4
-},
-{
-"f": "x_v7c5e32_BH",
-"c": "BH",
-"want": "Bahrain",
-"heard": "Meringue.",
-"score": 0.4
-},
-{
-"f": "x_vd8f2ec_ER",
-"c": "ER",
-"want": "Eritrea",
-"heard": "That was real.",
+"f": "x_vfc99b9_XAB",
+"c": "XAB",
+"want": "Abkhazia",
+"heard": "I'll pay Zia.",
 "score": 0.4
 },
 {
@@ -2807,31 +1953,10 @@
 "score": 0.4
 },
 {
-"f": "x_vfc99b9_QA",
-"c": "QA",
-"want": "Qatar",
-"heard": "KEDAR",
-"score": 0.4
-},
-{
-"f": "x_vc3c100_BH",
-"c": "BH",
-"want": "Bahrain",
-"heard": "worrying.",
-"score": 0.4
-},
-{
-"f": "x_v668193_IQ",
-"c": "IQ",
-"want": "Iraq",
-"heard": "direct.",
-"score": 0.4
-},
-{
-"f": "x_vfc99b9_PY",
-"c": "PY",
-"want": "Paraguay",
-"heard": "Herak Y.",
+"f": "x_vc3c100_FI",
+"c": "FI",
+"want": "Finland",
+"heard": "Ben Lunt.",
 "score": 0.4
 },
 {
@@ -2842,20 +1967,6 @@
 "score": 0.4
 },
 {
-"f": "x_vc3c100_XBL",
-"c": "XBL",
-"want": "Balearic Islands",
-"heard": "Valera Collins",
-"score": 0.4
-},
-{
-"f": "x_v7c5e32_SN",
-"c": "SN",
-"want": "Senegal",
-"heard": "Fennigle.",
-"score": 0.4
-},
-{
 "f": "x_vd8f2ec_MO",
 "c": "MO",
 "want": "Macau",
@@ -2863,10 +1974,17 @@
 "score": 0.4
 },
 {
-"f": "x_vd8f2ec_XNT",
-"c": "XNT",
-"want": "NATO",
-"heard": "Netter.",
+"f": "x_v668193_MV",
+"c": "MV",
+"want": "Maldives",
+"heard": "Hold if.",
+"score": 0.4
+},
+{
+"f": "x_v909bf9_DZ",
+"c": "DZ",
+"want": "Algeria",
+"heard": "Abjurier",
 "score": 0.4
 },
 {
@@ -2877,73 +1995,59 @@
 "score": 0.4
 },
 {
-"f": "x_vfc99b9_BF",
-"c": "BF",
-"want": "Burkina Faso",
-"heard": "Okay, not fly, so, uh...",
+"f": "x_vc3c100_SO",
+"c": "SO",
+"want": "Somalia",
+"heard": "Smollett.",
 "score": 0.4
 },
 {
-"f": "x_vc3c100_NL",
-"c": "NL",
-"want": "Netherlands",
-"heard": "But never once.",
+"f": "x_v63ec26_ER",
+"c": "ER",
+"want": "Eritrea",
+"heard": "Paratria.",
 "score": 0.4
 },
 {
-"f": "x_v668193_SL",
-"c": "SL",
-"want": "Sierra Leone",
-"heard": "See you on the next one!",
+"f": "x_v076e94_XRN",
+"c": "XRN",
+"want": "Rapa Nui",
+"heard": "Prop and U.S.",
 "score": 0.4
 },
 {
-"f": "x_va6910d_QA",
-"c": "QA",
-"want": "Qatar",
-"heard": "Heter",
-"score": 0.4
-},
-{
-"f": "x_v668193_XCO",
-"c": "XCO",
-"want": "Corsica",
-"heard": "Kolsikov",
-"score": 0.4
-},
-{
-"f": "x_v668193_YE",
-"c": "YE",
-"want": "Yemen",
-"heard": "human.",
-"score": 0.4
-},
-{
-"f": "x_v0fd01a_KW",
-"c": "KW",
-"want": "Kuwait",
-"heard": "KU-8.",
+"f": "x_v668193_SK",
+"c": "SK",
+"want": "Slovakia",
+"heard": "So that's it!",
 "score": 0.4
 },
 {
 "f": "x_v0fd01a_TR",
 "c": "TR",
 "want": "Türkiye",
-"heard": "2Ki.",
+"heard": "2KI.",
 "score": 0.4
 },
 {
-"f": "x_v63ec26_PE",
-"c": "PE",
-"want": "Peru",
-"heard": "Please",
+"f": "x_v63ec26_NE",
+"c": "NE",
+"want": "Niger",
+"heard": "Naija.",
 "score": 0.4
 },
 {
-"f": "x_vfc99b9_LB",
-"c": "LB",
-"want": "Lebanon",
-"heard": "That and none.",
+"f": "x_vfc99b9_AZ",
+"c": "AZ",
+"want": "Azerbaijan",
+"heard": "as by John.",
+"score": 0.4
+},
+{
+"f": "x_vfc99b9_GT",
+"c": "GT",
+"want": "Guatemala",
+"heard": "Go watch a model.",
 "score": 0.4
 },
 {
@@ -2961,24 +2065,10 @@
 "score": 0.4
 },
 {
-"f": "x_v86bfc9_HK",
-"c": "HK",
-"want": "Hong Kong",
-"heard": "KonKon!",
-"score": 0.4
-},
-{
-"f": "x_v86bfc9_UY",
-"c": "UY",
-"want": "Uruguay",
-"heard": "You're a gwai.",
-"score": 0.4
-},
-{
-"f": "x_vfc99b9_XRN",
-"c": "XRN",
-"want": "Rapa Nui",
-"heard": "Raw for Newy",
+"f": "x_v668193_AQ",
+"c": "AQ",
+"want": "Antarctica",
+"heard": "and that decker.",
 "score": 0.4
 },
 {
@@ -2989,27 +2079,6 @@
 "score": 0.4
 },
 {
-"f": "x_v909bf9_EG",
-"c": "EG",
-"want": "Egypt",
-"heard": "Eject",
-"score": 0.4
-},
-{
-"f": "x_v909bf9_XSB",
-"c": "XSB",
-"want": "Saba",
-"heard": "Subber!",
-"score": 0.4
-},
-{
-"f": "x_ve09473_CV",
-"c": "CV",
-"want": "Cape Verde",
-"heard": "Kate Wirth.",
-"score": 0.4
-},
-{
 "f": "x_vfc99b9_TR",
 "c": "TR",
 "want": "Türkiye",
@@ -3017,24 +2086,24 @@
 "score": 0.4
 },
 {
-"f": "x_vb205f7_QA",
+"f": "x_v076e94_XAB",
+"c": "XAB",
+"want": "Abkhazia",
+"heard": "ukkasia",
+"score": 0.4
+},
+{
+"f": "x_v0fd01a_QA",
 "c": "QA",
 "want": "Qatar",
-"heard": "Keter",
+"heard": "Katol.",
 "score": 0.4
 },
 {
-"f": "x_ve09473_PR",
-"c": "PR",
-"want": "Puerto Rico",
-"heard": "quite a recall.",
-"score": 0.4
-},
-{
-"f": "x_vc3c100_BM",
-"c": "BM",
-"want": "Bermuda",
-"heard": "from you.",
+"f": "x_v63ec26_GA",
+"c": "GA",
+"want": "Gabon",
+"heard": "Cap'n.",
 "score": 0.4
 },
 {
@@ -3052,17 +2121,10 @@
 "score": 0.4
 },
 {
-"f": "x_vb205f7_TR",
-"c": "TR",
-"want": "Türkiye",
-"heard": "2KI",
-"score": 0.4
-},
-{
-"f": "x_v7c5e32_KZ",
-"c": "KZ",
-"want": "Kazakhstan",
-"heard": "has extend.",
+"f": "x_v63ec26_KM",
+"c": "KM",
+"want": "Comoros",
+"heard": "Kamarays.",
 "score": 0.4
 },
 {
@@ -3073,45 +2135,31 @@
 "score": 0.4
 },
 {
-"f": "x_va6910d_FJ",
-"c": "FJ",
-"want": "Fiji",
-"heard": "Fitchy",
+"f": "x_vd8f2ec_GH",
+"c": "GH",
+"want": "Ghana",
+"heard": "Donna.",
 "score": 0.4
 },
 {
-"f": "x_ve09473_XMD",
-"c": "XMD",
-"want": "Madeira",
-"heard": "Best era.",
+"f": "x_vfc99b9_BO",
+"c": "BO",
+"want": "Bolivia",
+"heard": "for live here.",
 "score": 0.4
 },
 {
-"f": "x_vd8f2ec_XEN",
-"c": "XEN",
-"want": "England",
-"heard": "Hey, Lynn.",
+"f": "x_v076e94_BZ",
+"c": "BZ",
+"want": "Belize",
+"heard": "employees.",
 "score": 0.4
 },
 {
-"f": "x_v668193_LU",
-"c": "LU",
-"want": "Luxembourg",
-"heard": "look some bogey",
-"score": 0.4
-},
-{
-"f": "x_ve09473_QA",
-"c": "QA",
-"want": "Qatar",
-"heard": "Katow",
-"score": 0.4
-},
-{
-"f": "x_ve09473_SK",
-"c": "SK",
-"want": "Slovakia",
-"heard": "So back here.",
+"f": "x_v909bf9_EE",
+"c": "EE",
+"want": "Estonia",
+"heard": "a stone there.",
 "score": 0.4
 },
 {
@@ -3122,13 +2170,6 @@
 "score": 0.4
 },
 {
-"f": "x_vfc99b9_MN",
-"c": "MN",
-"want": "Mongolia",
-"heard": "Long go, here.",
-"score": 0.4
-},
-{
 "f": "x_v076e94_GW",
 "c": "GW",
 "want": "Guinea-Bissau",
@@ -3136,52 +2177,45 @@
 "score": 0.4
 },
 {
-"f": "x_vc3c100_HK",
-"c": "HK",
-"want": "Hong Kong",
-"heard": "unkind.",
+"f": "x_v7c5e32_FR",
+"c": "FR",
+"want": "France",
+"heard": "runs.",
 "score": 0.4
 },
 {
 "f": "x_vd8f2ec_HR",
 "c": "HR",
 "want": "Croatia",
-"heard": "Malaysia.",
+"heard": "Malaysia",
 "score": 0.4
 },
 {
-"f": "x_v668193_ZW",
-"c": "ZW",
-"want": "Zimbabwe",
-"heard": "some Bob Lee.",
+"f": "x_v668193_MT",
+"c": "MT",
+"want": "Malta",
+"heard": "water.",
 "score": 0.4
 },
 {
-"f": "x_vc3c100_PN",
-"c": "PN",
-"want": "Pitcairn Islands",
-"heard": "Take care, now ones.",
-"score": 0.412
+"f": "x_va6910d_ST",
+"c": "ST",
+"want": "São Tomé and Príncipe",
+"heard": "Soutime in Prinzepp",
+"score": 0.41
 },
 {
-"f": "x_ve09473_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "Tune in next year!",
+"f": "x_vc3c100_CW",
+"c": "CW",
+"want": "Curaçao",
+"heard": "You're an asshole.",
 "score": 0.417
 },
 {
-"f": "x_v86bfc9_AZ",
-"c": "AZ",
-"want": "Azerbaijan",
-"heard": "As are by John.",
-"score": 0.417
-},
-{
-"f": "x_v668193_NI",
+"f": "x_v909bf9_NI",
 "c": "NI",
 "want": "Nicaragua",
-"heard": "Nick right here.",
+"heard": "Knicker at your",
 "score": 0.417
 },
 {
@@ -3199,10 +2233,10 @@
 "score": 0.421
 },
 {
-"f": "x_v909bf9_KI",
-"c": "KI",
-"want": "Kiribati",
-"heard": "Kara Barkey.",
+"f": "x_va6910d_HN",
+"c": "HN",
+"want": "Honduras",
+"heard": "Hunt Dioris",
 "score": 0.421
 },
 {
@@ -3213,66 +2247,10 @@
 "score": 0.421
 },
 {
-"f": "x_vc3c100_CV",
-"c": "CV",
-"want": "Cape Verde",
-"heard": "Kate Burt.",
-"score": 0.421
-},
-{
-"f": "x_vfc99b9_BG",
-"c": "BG",
-"want": "Bulgaria",
-"heard": "old carrier.",
-"score": 0.421
-},
-{
-"f": "x_vfc99b9_MM",
-"c": "MM",
-"want": "Myanmar",
-"heard": "Now I'm Marr.",
-"score": 0.421
-},
-{
-"f": "x_vb205f7_SR",
-"c": "SR",
-"want": "Suriname",
-"heard": "Sorry, ma'am.",
-"score": 0.421
-},
-{
-"f": "x_va6910d_KG",
-"c": "KG",
-"want": "Kyrgyzstan",
-"heard": "Cuckustun",
-"score": 0.421
-},
-{
-"f": "x_vc3c100_CK",
-"c": "CK",
-"want": "Cook Islands",
-"heard": "Collins.",
-"score": 0.421
-},
-{
-"f": "x_v7c5e32_XRN",
-"c": "XRN",
-"want": "Rapa Nui",
-"heard": "Roper Newey",
-"score": 0.421
-},
-{
-"f": "x_vd8f2ec_BW",
-"c": "BW",
-"want": "Botswana",
-"heard": "Let's water.",
-"score": 0.421
-},
-{
-"f": "x_v668193_PA",
-"c": "PA",
-"want": "Panama",
-"heard": "Kannanar",
+"f": "x_vfc99b9_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "kai hana",
 "score": 0.429
 },
 {
@@ -3290,17 +2268,24 @@
 "score": 0.429
 },
 {
-"f": "x_va6910d_TK",
-"c": "TK",
-"want": "Tokelau",
-"heard": "to glow.",
+"f": "x_v4afa6e_TR",
+"c": "TR",
+"want": "Türkiye",
+"heard": "Tukeyay!",
 "score": 0.429
 },
 {
-"f": "x_vd8f2ec_LR",
-"c": "LR",
-"want": "Liberia",
-"heard": "Love ya!",
+"f": "x_va6910d_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "Skyfauna",
+"score": 0.429
+},
+{
+"f": "x_v668193_ES",
+"c": "ES",
+"want": "Spain",
+"heard": "It's fine.",
 "score": 0.429
 },
 {
@@ -3311,17 +2296,24 @@
 "score": 0.429
 },
 {
-"f": "x_ve09473_BR",
-"c": "BR",
-"want": "Brazil",
-"heard": "for sale.",
+"f": "x_ve09473_BH",
+"c": "BH",
+"want": "Bahrain",
+"heard": "our aid.",
 "score": 0.429
 },
 {
-"f": "x_vfc99b9_KE",
-"c": "KE",
-"want": "Kenya",
-"heard": "Kenner, uh...",
+"f": "x_vfc99b9_AO",
+"c": "AO",
+"want": "Angola",
+"heard": "in color.",
+"score": 0.429
+},
+{
+"f": "x_vfc99b9_XAZ",
+"c": "XAZ",
+"want": "Azores",
+"heard": "Basilous.",
 "score": 0.429
 },
 {
@@ -3332,20 +2324,6 @@
 "score": 0.429
 },
 {
-"f": "x_v63ec26_FM",
-"c": "FM",
-"want": "Micronesia",
-"heard": "make for an easier.",
-"score": 0.429
-},
-{
-"f": "x_vfc99b9_SL",
-"c": "SL",
-"want": "Sierra Leone",
-"heard": "See Errol E. Holm.",
-"score": 0.429
-},
-{
 "f": "x_ve09473_TW",
 "c": "TW",
 "want": "Taiwan",
@@ -3353,10 +2331,17 @@
 "score": 0.429
 },
 {
-"f": "x_vfc99b9_BZ",
-"c": "BZ",
-"want": "Belize",
-"heard": "the lace.",
+"f": "x_vb205f7_XOS",
+"c": "XOS",
+"want": "South Ossetia",
+"heard": "Psi the c-shirt.",
+"score": 0.429
+},
+{
+"f": "x_vc3c100_IR",
+"c": "IR",
+"want": "Iran",
+"heard": "your hands.",
 "score": 0.429
 },
 {
@@ -3367,24 +2352,31 @@
 "score": 0.429
 },
 {
-"f": "x_v909bf9_XCO",
-"c": "XCO",
-"want": "Corsica",
-"heard": "Korsker.",
+"f": "x_v909bf9_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "To Nizr.",
 "score": 0.429
 },
 {
-"f": "x_v63ec26_KM",
-"c": "KM",
-"want": "Comoros",
-"heard": "Kamaris",
+"f": "x_v668193_JE",
+"c": "JE",
+"want": "Jersey",
+"heard": "courtesy.",
+"score": 0.429
+},
+{
+"f": "x_v668193_LV",
+"c": "LV",
+"want": "Latvia",
+"heard": "Lotsa ya!",
 "score": 0.429
 },
 {
 "f": "x_v076e94_SN",
 "c": "SN",
 "want": "Senegal",
-"heard": "Cynical.",
+"heard": "cynical.",
 "score": 0.429
 },
 {
@@ -3395,17 +2387,24 @@
 "score": 0.429
 },
 {
-"f": "x_vfc99b9_SN",
-"c": "SN",
-"want": "Senegal",
-"heard": "Cynical",
+"f": "x_vc3c100_NO",
+"c": "NO",
+"want": "Norway",
+"heard": "No, right.",
 "score": 0.429
 },
 {
-"f": "x_v668193_TO",
-"c": "TO",
-"want": "Tonga",
-"heard": "Something.",
+"f": "x_vc3c100_XAB",
+"c": "XAB",
+"want": "Abkhazia",
+"heard": "at KZF.",
+"score": 0.429
+},
+{
+"f": "x_vfc99b9_SN",
+"c": "SN",
+"want": "Senegal",
+"heard": "cynical.",
 "score": 0.429
 },
 {
@@ -3423,13 +2422,6 @@
 "score": 0.435
 },
 {
-"f": "x_v909bf9_GT",
-"c": "GT",
-"want": "Guatemala",
-"heard": "Work to Marlar.",
-"score": 0.435
-},
-{
 "f": "x_v909bf9_VU",
 "c": "VU",
 "want": "Vanuatu",
@@ -3437,17 +2429,10 @@
 "score": 0.435
 },
 {
-"f": "x_v076e94_CI",
-"c": "CI",
-"want": "Côte d'Ivoire",
-"heard": "Code Day 4.",
-"score": 0.435
-},
-{
 "f": "x_va6910d_VU",
 "c": "VU",
 "want": "Vanuatu",
-"heard": "than you are, too.",
+"heard": "than you are too.",
 "score": 0.435
 },
 {
@@ -3458,41 +2443,6 @@
 "score": 0.435
 },
 {
-"f": "x_vfc99b9_DM",
-"c": "DM",
-"want": "Dominica",
-"heard": "them in the car",
-"score": 0.435
-},
-{
-"f": "x_v668193_XNC",
-"c": "XNC",
-"want": "Northern Cyprus",
-"heard": "moles and cypress.",
-"score": 0.438
-},
-{
-"f": "x_vfc99b9_AM",
-"c": "AM",
-"want": "Armenia",
-"heard": "I mean, yeah.",
-"score": 0.444
-},
-{
-"f": "x_v076e94_CU",
-"c": "CU",
-"want": "Cuba",
-"heard": "Hubel.",
-"score": 0.444
-},
-{
-"f": "x_v076e94_XOS",
-"c": "XOS",
-"want": "South Ossetia",
-"heard": "Self or Seshah",
-"score": 0.444
-},
-{
 "f": "x_vb205f7_ML",
 "c": "ML",
 "want": "Mali",
@@ -3500,10 +2450,10 @@
 "score": 0.444
 },
 {
-"f": "x_vc3c100_TG",
-"c": "TG",
-"want": "Togo",
-"heard": "Tobel.",
+"f": "x_vd8f2ec_ER",
+"c": "ER",
+"want": "Eritrea",
+"heard": "Have a Drea!",
 "score": 0.444
 },
 {
@@ -3511,6 +2461,13 @@
 "c": "XCE",
 "want": "Ceuta",
 "heard": "SUDA",
+"score": 0.444
+},
+{
+"f": "x_va6910d_BS",
+"c": "BS",
+"want": "Bahamas",
+"heard": "the harmors.",
 "score": 0.444
 },
 {
@@ -3542,38 +2499,17 @@
 "score": 0.444
 },
 {
-"f": "x_vd8f2ec_XWA",
-"c": "XWA",
-"want": "Wales",
-"heard": "Well.",
-"score": 0.444
-},
-{
-"f": "x_v63ec26_DM",
-"c": "DM",
-"want": "Dominica",
-"heard": "to Minneke.",
-"score": 0.444
-},
-{
-"f": "x_vd8f2ec_NA",
-"c": "NA",
-"want": "Namibia",
-"heard": "Nae nae bae",
-"score": 0.444
-},
-{
-"f": "x_v668193_AM",
-"c": "AM",
-"want": "Armenia",
-"heard": "I mean, yeah.",
-"score": 0.444
-},
-{
 "f": "x_v4afa6e_TK",
 "c": "TK",
 "want": "Tokelau",
 "heard": "Tocqueville",
+"score": 0.444
+},
+{
+"f": "x_va6910d_AW",
+"c": "AW",
+"want": "Aruba",
+"heard": "Uber",
 "score": 0.444
 },
 {
@@ -3591,59 +2527,31 @@
 "score": 0.444
 },
 {
-"f": "x_v076e94_LA",
-"c": "LA",
-"want": "Laos",
-"heard": "Now's.",
+"f": "x_v668193_BL",
+"c": "BL",
+"want": "Saint Barthélemy",
+"heard": "Send buffalumi.",
 "score": 0.444
 },
 {
-"f": "x_v076e94_XRN",
-"c": "XRN",
-"want": "Rapa Nui",
-"heard": "RUP and UE.",
+"f": "x_v668193_XOS",
+"c": "XOS",
+"want": "South Ossetia",
+"heard": "Suffer Seizure.",
 "score": 0.444
 },
 {
-"f": "x_vb205f7_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "Jun is here.",
-"score": 0.444
-},
-{
-"f": "x_v668193_QA",
-"c": "QA",
-"want": "Qatar",
-"heard": "Kato.",
-"score": 0.444
-},
-{
-"f": "x_ve09473_ES",
-"c": "ES",
-"want": "Spain",
-"heard": "stay.",
+"f": "x_ve09473_TK",
+"c": "TK",
+"want": "Tokelau",
+"heard": "Tocqueville.",
 "score": 0.444
 },
 {
 "f": "x_v86bfc9_ML",
 "c": "ML",
 "want": "Mali",
-"heard": "Molly!",
-"score": 0.444
-},
-{
-"f": "x_vfc99b9_XSB",
-"c": "XSB",
-"want": "Saba",
-"heard": "Sober.",
-"score": 0.444
-},
-{
-"f": "x_vc3c100_PA",
-"c": "PA",
-"want": "Panama",
-"heard": "BAM!",
+"heard": "Molly.",
 "score": 0.444
 },
 {
@@ -3654,6 +2562,20 @@
 "score": 0.444
 },
 {
+"f": "x_vd8f2ec_TD",
+"c": "TD",
+"want": "Chad",
+"heard": "Check!",
+"score": 0.444
+},
+{
+"f": "x_v4afa6e_AW",
+"c": "AW",
+"want": "Aruba",
+"heard": "Uber",
+"score": 0.444
+},
+{
 "f": "x_va6910d_ML",
 "c": "ML",
 "want": "Mali",
@@ -3661,24 +2583,17 @@
 "score": 0.444
 },
 {
-"f": "x_vfc99b9_LA",
-"c": "LA",
-"want": "Laos",
-"heard": "of us.",
-"score": 0.444
-},
-{
-"f": "x_v7c5e32_ES",
-"c": "ES",
-"want": "Spain",
-"heard": "same.",
+"f": "x_vc3c100_NA",
+"c": "NA",
+"want": "Namibia",
+"heard": "name may be.",
 "score": 0.444
 },
 {
 "f": "x_vd8f2ec_QA",
 "c": "QA",
 "want": "Qatar",
-"heard": "KADR!",
+"heard": "TEDR.",
 "score": 0.444
 },
 {
@@ -3696,17 +2611,17 @@
 "score": 0.444
 },
 {
+"f": "x_vb205f7_PE",
+"c": "PE",
+"want": "Peru",
+"heard": "Paris.",
+"score": 0.444
+},
+{
 "f": "x_vc3c100_ML",
 "c": "ML",
 "want": "Mali",
 "heard": "Molly.",
-"score": 0.444
-},
-{
-"f": "x_vd8f2ec_TO",
-"c": "TO",
-"want": "Tonga",
-"heard": "Taco",
 "score": 0.444
 },
 {
@@ -3734,7 +2649,7 @@
 "f": "x_v668193_XNT",
 "c": "XNT",
 "want": "NATO",
-"heard": "later.",
+"heard": "later!",
 "score": 0.444
 },
 {
@@ -3745,17 +2660,10 @@
 "score": 0.444
 },
 {
-"f": "x_v7c5e32_CU",
-"c": "CU",
-"want": "Cuba",
-"heard": "Huber.",
-"score": 0.444
-},
-{
-"f": "x_vd8f2ec_GH",
-"c": "GH",
-"want": "Ghana",
-"heard": "Dada!",
+"f": "x_vc3c100_MV",
+"c": "MV",
+"want": "Maldives",
+"heard": "small beef.",
 "score": 0.444
 },
 {
@@ -3766,17 +2674,10 @@
 "score": 0.444
 },
 {
-"f": "x_v909bf9_XSR",
-"c": "XSR",
-"want": "Sardinia",
-"heard": "for dinner.",
-"score": 0.444
-},
-{
-"f": "x_ve09473_LR",
-"c": "LR",
-"want": "Liberia",
-"heard": "lot barrier.",
+"f": "x_v668193_MD",
+"c": "MD",
+"want": "Moldova",
+"heard": "Walled over.",
 "score": 0.444
 },
 {
@@ -3784,20 +2685,6 @@
 "c": "PW",
 "want": "Palau",
 "heard": "PELO.",
-"score": 0.444
-},
-{
-"f": "x_vb205f7_AM",
-"c": "AM",
-"want": "Armenia",
-"heard": "I mean yeah",
-"score": 0.444
-},
-{
-"f": "x_v0fd01a_NO",
-"c": "NO",
-"want": "Norway",
-"heard": "Noi.",
 "score": 0.444
 },
 {
@@ -3822,20 +2709,6 @@
 "score": 0.444
 },
 {
-"f": "x_vd8f2ec_GI",
-"c": "GI",
-"want": "Gibraltar",
-"heard": "to Walter.",
-"score": 0.444
-},
-{
-"f": "x_ve09473_BW",
-"c": "BW",
-"want": "Botswana",
-"heard": "Let's warn her!",
-"score": 0.455
-},
-{
 "f": "x_vc3c100_VU",
 "c": "VU",
 "want": "Vanuatu",
@@ -3843,10 +2716,10 @@
 "score": 0.455
 },
 {
-"f": "x_vfc99b9_KZ",
-"c": "KZ",
-"want": "Kazakhstan",
-"heard": "Kha'Zix star.",
+"f": "x_vc3c100_GI",
+"c": "GI",
+"want": "Gibraltar",
+"heard": "See ya brault-",
 "score": 0.455
 },
 {
@@ -3857,59 +2730,24 @@
 "score": 0.455
 },
 {
-"f": "x_v909bf9_LT",
-"c": "LT",
-"want": "Lithuania",
-"heard": "Liffy Rainier",
-"score": 0.455
-},
-{
-"f": "x_ve09473_ET",
-"c": "ET",
-"want": "Ethiopia",
-"heard": "Peace-a-lop-ia!",
-"score": 0.455
-},
-{
 "f": "x_va6910d_AD",
 "c": "AD",
 "want": "Andorra",
-"heard": "entera",
+"heard": "Entera",
 "score": 0.462
 },
 {
-"f": "x_ve09473_IS",
-"c": "IS",
-"want": "Iceland",
-"heard": "I slid.",
+"f": "x_vfc99b9_MV",
+"c": "MV",
+"want": "Maldives",
+"heard": "Multi",
 "score": 0.462
 },
 {
-"f": "x_vfc99b9_CI",
-"c": "CI",
-"want": "Côte d'Ivoire",
-"heard": "go to die for.",
-"score": 0.462
-},
-{
-"f": "x_vfc99b9_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Hi, Hana.",
-"score": 0.462
-},
-{
-"f": "x_vd8f2ec_WS",
-"c": "WS",
-"want": "Samoa",
-"heard": "Some Off",
-"score": 0.462
-},
-{
-"f": "x_vee0119_FR",
-"c": "FR",
-"want": "France",
-"heard": "Friends",
+"f": "x_v668193_BJ",
+"c": "BJ",
+"want": "Benin",
+"heard": "Bye then.",
 "score": 0.462
 },
 {
@@ -3927,24 +2765,17 @@
 "score": 0.462
 },
 {
-"f": "x_vfc99b9_DJ",
-"c": "DJ",
-"want": "Djibouti",
-"heard": "booty",
-"score": 0.462
-},
-{
-"f": "x_vd8f2ec_BS",
-"c": "BS",
-"want": "Bahamas",
-"heard": "BOMBAS!",
+"f": "x_v668193_BM",
+"c": "BM",
+"want": "Bermuda",
+"heard": "Benita.",
 "score": 0.462
 },
 {
 "f": "x_v668193_FR",
 "c": "FR",
 "want": "France",
-"heard": "friends.",
+"heard": "== Friends ==",
 "score": 0.462
 },
 {
@@ -3962,24 +2793,10 @@
 "score": 0.462
 },
 {
-"f": "x_v63ec26_ER",
-"c": "ER",
-"want": "Eritrea",
-"heard": "a Tria",
-"score": 0.462
-},
-{
 "f": "x_v076e94_FR",
 "c": "FR",
 "want": "France",
 "heard": "friends.",
-"score": 0.462
-},
-{
-"f": "x_vb205f7_SD",
-"c": "SD",
-"want": "Sudan",
-"heard": "Sit down.",
 "score": 0.462
 },
 {
@@ -3990,20 +2807,6 @@
 "score": 0.462
 },
 {
-"f": "x_vd8f2ec_BR",
-"c": "BR",
-"want": "Brazil",
-"heard": "Wazelle.",
-"score": 0.462
-},
-{
-"f": "x_ve09473_PL",
-"c": "PL",
-"want": "Poland",
-"heard": "pollute.",
-"score": 0.462
-},
-{
 "f": "x_v86bfc9_LS",
 "c": "LS",
 "want": "Lesotho",
@@ -4011,94 +2814,52 @@
 "score": 0.462
 },
 {
-"f": "x_vd8f2ec_XCR",
-"c": "XCR",
-"want": "Crimea",
-"heard": "Premier",
+"f": "x_ve09473_SL",
+"c": "SL",
+"want": "Sierra Leone",
+"heard": "See Carolee, go!",
 "score": 0.462
 },
 {
-"f": "x_vfc99b9_FR",
-"c": "FR",
-"want": "France",
-"heard": "friends.",
-"score": 0.462
-},
-{
-"f": "x_v668193_UZ",
-"c": "UZ",
-"want": "Uzbekistan",
-"heard": "with that kistan",
-"score": 0.462
-},
-{
-"f": "x_v076e94_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Kailana.",
-"score": 0.462
-},
-{
-"f": "x_vc3c100_FR",
-"c": "FR",
-"want": "France",
-"heard": "friends.",
-"score": 0.462
-},
-{
-"f": "x_v668193_BZ",
-"c": "BZ",
-"want": "Belize",
-"heard": "release.",
-"score": 0.462
-},
-{
-"f": "x_v668193_NA",
-"c": "NA",
-"want": "Namibia",
-"heard": "Amidst",
-"score": 0.462
-},
-{
-"f": "x_v63ec26_NP",
-"c": "NP",
-"want": "Nepal",
-"heard": "and pull.",
+"f": "x_v668193_ER",
+"c": "ER",
+"want": "Eritrea",
+"heard": "area 3.",
 "score": 0.462
 },
 {
 "f": "x_v86bfc9_FR",
 "c": "FR",
 "want": "France",
-"heard": "friends!",
+"heard": "friends.",
 "score": 0.462
 },
 {
-"f": "x_v7c5e32_AW",
-"c": "AW",
-"want": "Aruba",
-"heard": "A roober.",
+"f": "x_v909bf9_UZ",
+"c": "UZ",
+"want": "Uzbekistan",
+"heard": "was the kisstern.",
+"score": 0.462
+},
+{
+"f": "x_v668193_TO",
+"c": "TO",
+"want": "Tonga",
+"heard": "song yet.",
 "score": 0.462
 },
 {
 "f": "x_v909bf9_FR",
 "c": "FR",
 "want": "France",
-"heard": "friends.",
+"heard": "Friends",
 "score": 0.462
 },
 {
-"f": "x_vd8f2ec_SD",
-"c": "SD",
-"want": "Sudan",
-"heard": "Sit down.",
-"score": 0.462
-},
-{
-"f": "x_v668193_RU",
-"c": "RU",
-"want": "Russia",
-"heard": "Push it.",
+"f": "x_vd8f2ec_GI",
+"c": "GI",
+"want": "Gibraltar",
+"heard": "Thank you, Bralter.",
 "score": 0.462
 },
 {
@@ -4109,17 +2870,17 @@
 "score": 0.467
 },
 {
-"f": "x_ve09473_XSC",
-"c": "XSC",
-"want": "Scotland",
-"heard": "Spot loop.",
-"score": 0.471
-},
-{
 "f": "x_va6910d_CZ",
 "c": "CZ",
 "want": "Czechia",
 "heard": "Check here.",
+"score": 0.471
+},
+{
+"f": "x_vc3c100_MM",
+"c": "MM",
+"want": "Myanmar",
+"heard": "me on more",
 "score": 0.471
 },
 {
@@ -4137,10 +2898,38 @@
 "score": 0.471
 },
 {
+"f": "x_v86bfc9_MQ",
+"c": "MQ",
+"want": "Martinique",
+"heard": "Madanik!",
+"score": 0.471
+},
+{
 "f": "x_vd8f2ec_UY",
 "c": "UY",
 "want": "Uruguay",
 "heard": "You're a Y.",
+"score": 0.471
+},
+{
+"f": "x_v63ec26_WS",
+"c": "WS",
+"want": "Samoa",
+"heard": "It's a melon!",
+"score": 0.471
+},
+{
+"f": "x_vc3c100_ME",
+"c": "ME",
+"want": "Montenegro",
+"heard": "I'm out of the need, girl.",
+"score": 0.471
+},
+{
+"f": "x_ve09473_CZ",
+"c": "CZ",
+"want": "Czechia",
+"heard": "Check here.",
 "score": 0.471
 },
 {
@@ -4158,20 +2947,6 @@
 "score": 0.471
 },
 {
-"f": "x_v909bf9_RS",
-"c": "RS",
-"want": "Serbia",
-"heard": "S.A.R.B.I.R.",
-"score": 0.471
-},
-{
-"f": "x_vc3c100_XSR",
-"c": "XSR",
-"want": "Sardinia",
-"heard": "Sir Denny",
-"score": 0.471
-},
-{
 "f": "x_vee0119_CZ",
 "c": "CZ",
 "want": "Czechia",
@@ -4183,27 +2958,6 @@
 "c": "CL",
 "want": "Chile",
 "heard": "I'm chilling.",
-"score": 0.471
-},
-{
-"f": "x_v63ec26_LB",
-"c": "LB",
-"want": "Lebanon",
-"heard": "Flippin' on.",
-"score": 0.471
-},
-{
-"f": "x_vc3c100_XCR",
-"c": "XCR",
-"want": "Crimea",
-"heard": "crying that",
-"score": 0.471
-},
-{
-"f": "x_ve09473_BS",
-"c": "BS",
-"want": "Bahamas",
-"heard": "a Hummer's.",
 "score": 0.471
 },
 {
@@ -4221,6 +2975,13 @@
 "score": 0.471
 },
 {
+"f": "x_v4afa6e_MM",
+"c": "MM",
+"want": "Myanmar",
+"heard": "me on more.",
+"score": 0.471
+},
+{
 "f": "x_v0fd01a_CZ",
 "c": "CZ",
 "want": "Czechia",
@@ -4228,115 +2989,38 @@
 "score": 0.471
 },
 {
-"f": "x_v0fd01a_XAB",
-"c": "XAB",
-"want": "Abkhazia",
-"heard": "I'm Kezia.",
-"score": 0.471
-},
-{
 "f": "x_v909bf9_ZW",
 "c": "ZW",
 "want": "Zimbabwe",
-"heard": "It's a barbie.",
+"heard": "some barbeque.",
 "score": 0.476
 },
 {
-"f": "x_vfc99b9_LR",
-"c": "LR",
-"want": "Liberia",
-"heard": "light the area.",
+"f": "x_v668193_ZW",
+"c": "ZW",
+"want": "Zimbabwe",
+"heard": "some barberry.",
 "score": 0.476
 },
 {
-"f": "x_v076e94_GI",
-"c": "GI",
-"want": "Gibraltar",
-"heard": "your brolter.",
-"score": 0.476
-},
-{
-"f": "x_v668193_SC",
-"c": "SC",
-"want": "Seychelles",
-"heard": "Cheers, ciao!",
-"score": 0.476
-},
-{
-"f": "x_vfc99b9_MG",
-"c": "MG",
-"want": "Madagascar",
-"heard": "Nedergaskir.",
-"score": 0.476
-},
-{
-"f": "x_vc3c100_KZ",
-"c": "KZ",
-"want": "Kazakhstan",
-"heard": "Cazic Stunt",
-"score": 0.476
-},
-{
-"f": "x_v7c5e32_CR",
-"c": "CR",
-"want": "Costa Rica",
-"heard": "Hollster Rieker",
+"f": "x_v909bf9_LT",
+"c": "LT",
+"want": "Lithuania",
+"heard": "Lith you in here.",
 "score": 0.48
 },
 {
-"f": "x_v909bf9_XSO",
-"c": "XSO",
-"want": "Somaliland",
-"heard": "Summer will end.",
-"score": 0.48
-},
-{
-"f": "x_v909bf9_UZ",
-"c": "UZ",
-"want": "Uzbekistan",
-"heard": "was the Kestarn.",
-"score": 0.48
-},
-{
-"f": "x_ve09473_TL",
-"c": "TL",
-"want": "Timor-Leste",
-"heard": "team will last.",
-"score": 0.48
-},
-{
-"f": "x_v909bf9_MR",
-"c": "MR",
-"want": "Mauritania",
-"heard": "more attain air.",
-"score": 0.48
-},
-{
-"f": "x_v4afa6e_BB",
-"c": "BB",
-"want": "Barbados",
-"heard": "orbitals",
-"score": 0.5
-},
-{
-"f": "x_v4afa6e_RW",
-"c": "RW",
-"want": "Rwanda",
-"heard": "render.",
-"score": 0.5
+"f": "x_vb205f7_SL",
+"c": "SL",
+"want": "Sierra Leone",
+"heard": "See you real soon.",
+"score": 0.483
 },
 {
 "f": "x_vee0119_GG",
 "c": "GG",
 "want": "Guernsey",
 "heard": "currency.",
-"score": 0.5
-},
-{
-"f": "x_v63ec26_NI",
-"c": "NI",
-"want": "Nicaragua",
-"heard": "in a craggy way.",
 "score": 0.5
 },
 {
@@ -4347,31 +3031,17 @@
 "score": 0.5
 },
 {
+"f": "x_vfc99b9_CI",
+"c": "CI",
+"want": "Côte d'Ivoire",
+"heard": "code to die for.",
+"score": 0.5
+},
+{
 "f": "x_v668193_AD",
 "c": "AD",
 "want": "Andorra",
 "heard": "under",
-"score": 0.5
-},
-{
-"f": "x_v909bf9_CY",
-"c": "CY",
-"want": "Cyprus",
-"heard": "Sapras.",
-"score": 0.5
-},
-{
-"f": "x_v909bf9_SO",
-"c": "SO",
-"want": "Somalia",
-"heard": "Some are leer.",
-"score": 0.5
-},
-{
-"f": "x_v909bf9_UG",
-"c": "UG",
-"want": "Uganda",
-"heard": "You bander.",
 "score": 0.5
 },
 {
@@ -4396,10 +3066,10 @@
 "score": 0.5
 },
 {
-"f": "x_vfc99b9_PE",
-"c": "PE",
-"want": "Peru",
-"heard": "the rule.",
+"f": "x_vfc99b9_KZ",
+"c": "KZ",
+"want": "Kazakhstan",
+"heard": "has a constant.",
 "score": 0.5
 },
 {
@@ -4424,13 +3094,6 @@
 "score": 0.5
 },
 {
-"f": "x_va6910d_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Katana.",
-"score": 0.5
-},
-{
 "f": "x_v076e94_GG",
 "c": "GG",
 "want": "Guernsey",
@@ -4452,24 +3115,10 @@
 "score": 0.5
 },
 {
-"f": "x_vb205f7_XCR",
-"c": "XCR",
-"want": "Crimea",
-"heard": "cronya",
-"score": 0.5
-},
-{
 "f": "x_vc3c100_IS",
 "c": "IS",
 "want": "Iceland",
 "heard": "Excellent.",
-"score": 0.5
-},
-{
-"f": "x_vc3c100_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "Indonesia.",
 "score": 0.5
 },
 {
@@ -4494,13 +3143,6 @@
 "score": 0.5
 },
 {
-"f": "x_vfc99b9_SC",
-"c": "SC",
-"want": "Seychelles",
-"heard": "Seshas!",
-"score": 0.5
-},
-{
 "f": "x_v076e94_GA",
 "c": "GA",
 "want": "Gabon",
@@ -4508,24 +3150,10 @@
 "score": 0.5
 },
 {
-"f": "x_v076e94_TG",
-"c": "TG",
-"want": "Togo",
-"heard": "Tobu.",
-"score": 0.5
-},
-{
-"f": "x_vc3c100_ER",
-"c": "ER",
-"want": "Eritrea",
-"heard": "Air Korea",
-"score": 0.5
-},
-{
-"f": "x_v668193_LA",
-"c": "LA",
-"want": "Laos",
-"heard": "Plus.",
+"f": "x_vd8f2ec_HK",
+"c": "HK",
+"want": "Hong Kong",
+"heard": "Colin, Colin.",
 "score": 0.5
 },
 {
@@ -4536,10 +3164,24 @@
 "score": 0.5
 },
 {
-"f": "x_ve09473_CN",
-"c": "CN",
-"want": "China",
-"heard": "Science",
+"f": "x_v909bf9_LV",
+"c": "LV",
+"want": "Latvia",
+"heard": "LaVere.",
+"score": 0.5
+},
+{
+"f": "x_vee0119_IR",
+"c": "IR",
+"want": "Iran",
+"heard": "Erin.",
+"score": 0.5
+},
+{
+"f": "x_v0fd01a_TG",
+"c": "TG",
+"want": "Togo",
+"heard": "Tobu.",
 "score": 0.5
 },
 {
@@ -4550,13 +3192,6 @@
 "score": 0.5
 },
 {
-"f": "x_vc3c100_BO",
-"c": "BO",
-"want": "Bolivia",
-"heard": "Libya.",
-"score": 0.5
-},
-{
 "f": "x_v7c5e32_OM",
 "c": "OM",
 "want": "Oman",
@@ -4564,52 +3199,10 @@
 "score": 0.5
 },
 {
-"f": "x_vd8f2ec_PL",
-"c": "PL",
-"want": "Poland",
-"heard": "Pullen.",
-"score": 0.5
-},
-{
-"f": "x_v909bf9_AO",
-"c": "AO",
-"want": "Angola",
-"heard": "and cold water.",
-"score": 0.5
-},
-{
-"f": "x_v909bf9_GG",
-"c": "GG",
-"want": "Guernsey",
-"heard": "currency.",
-"score": 0.5
-},
-{
-"f": "x_v4afa6e_BM",
-"c": "BM",
-"want": "Bermuda",
-"heard": "from Yuta.",
-"score": 0.5
-},
-{
-"f": "x_ve09473_TK",
-"c": "TK",
-"want": "Tokelau",
-"heard": "Toclo.",
-"score": 0.5
-},
-{
-"f": "x_v63ec26_CU",
-"c": "CU",
-"want": "Cuba",
-"heard": "Kupa.",
-"score": 0.5
-},
-{
-"f": "x_vfc99b9_GT",
-"c": "GT",
-"want": "Guatemala",
-"heard": "Watch them, Lila.",
+"f": "x_vd8f2ec_BR",
+"c": "BR",
+"want": "Brazil",
+"heard": "Wazell",
 "score": 0.5
 },
 {
@@ -4627,24 +3220,10 @@
 "score": 0.5
 },
 {
-"f": "x_vd8f2ec_GR",
-"c": "GR",
-"want": "Greece",
-"heard": "threes.",
-"score": 0.5
-},
-{
 "f": "x_vd8f2ec_LA",
 "c": "LA",
 "want": "Laos",
 "heard": "Love.",
-"score": 0.5
-},
-{
-"f": "x_vd8f2ec_TD",
-"c": "TD",
-"want": "Chad",
-"heard": "Chef.",
 "score": 0.5
 },
 {
@@ -4655,13 +3234,6 @@
 "score": 0.5
 },
 {
-"f": "x_v909bf9_AM",
-"c": "AM",
-"want": "Armenia",
-"heard": "or meaner.",
-"score": 0.5
-},
-{
 "f": "x_v909bf9_SR",
 "c": "SR",
 "want": "Suriname",
@@ -4669,10 +3241,17 @@
 "score": 0.5
 },
 {
+"f": "x_ve09473_ER",
+"c": "ER",
+"want": "Eritrea",
+"heard": "or a tree.",
+"score": 0.5
+},
+{
 "f": "x_ve09473_RW",
 "c": "RW",
 "want": "Rwanda",
-"heard": "render.",
+"heard": "LANDER",
 "score": 0.5
 },
 {
@@ -4683,6 +3262,13 @@
 "score": 0.5
 },
 {
+"f": "x_v86bfc9_UY",
+"c": "UY",
+"want": "Uruguay",
+"heard": "You're a guai.",
+"score": 0.5
+},
+{
 "f": "x_v86bfc9_XAZ",
 "c": "XAZ",
 "want": "Azores",
@@ -4690,17 +3276,17 @@
 "score": 0.5
 },
 {
-"f": "x_vfc99b9_TD",
-"c": "TD",
-"want": "Chad",
-"heard": "Ciao!",
+"f": "x_vfc99b9_LA",
+"c": "LA",
+"want": "Laos",
+"heard": "else.",
 "score": 0.5
 },
 {
-"f": "x_vc3c100_BZ",
-"c": "BZ",
-"want": "Belize",
-"heard": "Police.",
+"f": "x_vd8f2ec_PE",
+"c": "PE",
+"want": "Peru",
+"heard": "Haru!",
 "score": 0.5
 },
 {
@@ -4718,24 +3304,10 @@
 "score": 0.5
 },
 {
-"f": "x_va6910d_CY",
-"c": "CY",
-"want": "Cyprus",
-"heard": "Sapras",
-"score": 0.5
-},
-{
 "f": "x_va6910d_GD",
 "c": "GD",
 "want": "Grenada",
 "heard": "granddaughter.",
-"score": 0.5
-},
-{
-"f": "x_va6910d_RW",
-"c": "RW",
-"want": "Rwanda",
-"heard": "render",
 "score": 0.5
 },
 {
@@ -4746,17 +3318,10 @@
 "score": 0.5
 },
 {
-"f": "x_ve09473_SL",
-"c": "SL",
-"want": "Sierra Leone",
-"heard": "See Fairly phone.",
-"score": 0.5
-},
-{
-"f": "x_v076e94_XAB",
-"c": "XAB",
-"want": "Abkhazia",
-"heard": "of Kezia.",
+"f": "x_vc3c100_NR",
+"c": "NR",
+"want": "Nauru",
+"heard": "an hour.",
 "score": 0.5
 },
 {
@@ -4767,31 +3332,10 @@
 "score": 0.5
 },
 {
-"f": "x_v668193_KH",
-"c": "KH",
-"want": "Cambodia",
-"heard": "can bow down.",
-"score": 0.5
-},
-{
-"f": "x_v4afa6e_CG",
-"c": "CG",
-"want": "Congo",
-"heard": "Home go!",
-"score": 0.5
-},
-{
-"f": "x_va6910d_BZ",
-"c": "BZ",
-"want": "Belize",
-"heard": "the police.",
-"score": 0.5
-},
-{
-"f": "x_ve09473_SC",
-"c": "SC",
-"want": "Seychelles",
-"heard": "It's your channels.",
+"f": "x_v668193_MG",
+"c": "MG",
+"want": "Madagascar",
+"heard": "Malagueska.",
 "score": 0.5
 },
 {
@@ -4802,17 +3346,24 @@
 "score": 0.5
 },
 {
-"f": "x_vfc99b9_TJ",
-"c": "TJ",
-"want": "Tajikistan",
-"heard": "Patrick is stunned.",
+"f": "x_vc3c100_IE",
+"c": "IE",
+"want": "Ireland",
+"heard": "Iowan.",
 "score": 0.5
 },
 {
-"f": "x_vb205f7_GG",
-"c": "GG",
-"want": "Guernsey",
-"heard": "currency.",
+"f": "x_v7c5e32_MM",
+"c": "MM",
+"want": "Myanmar",
+"heard": "Nenma",
+"score": 0.5
+},
+{
+"f": "x_v668193_BZ",
+"c": "BZ",
+"want": "Belize",
+"heard": "police.",
 "score": 0.5
 },
 {
@@ -4823,24 +3374,10 @@
 "score": 0.5
 },
 {
-"f": "x_v076e94_MT",
-"c": "MT",
-"want": "Malta",
-"heard": "Molotov",
-"score": 0.5
-},
-{
 "f": "x_vb205f7_BZ",
 "c": "BZ",
 "want": "Belize",
-"heard": "Police.",
-"score": 0.5
-},
-{
-"f": "x_v7c5e32_QA",
-"c": "QA",
-"want": "Qatar",
-"heard": "Asa.",
+"heard": "police.",
 "score": 0.5
 },
 {
@@ -4851,10 +3388,10 @@
 "score": 0.5
 },
 {
-"f": "x_v668193_MS",
-"c": "MS",
-"want": "Montserrat",
-"heard": "Once you're at",
+"f": "x_v4afa6e_GT",
+"c": "GT",
+"want": "Guatemala",
+"heard": "What a mola.",
 "score": 0.5
 },
 {
@@ -4872,17 +3409,17 @@
 "score": 0.5
 },
 {
-"f": "x_v668193_PT",
-"c": "PT",
-"want": "Portugal",
-"heard": "cultural.",
+"f": "x_vd8f2ec_ZM",
+"c": "ZM",
+"want": "Zambia",
+"heard": "Damnit!",
 "score": 0.5
 },
 {
-"f": "x_v4afa6e_GI",
-"c": "GI",
-"want": "Gibraltar",
-"heard": "to Peralter.",
+"f": "x_v668193_HT",
+"c": "HT",
+"want": "Haiti",
+"heard": "I.T.",
 "score": 0.5
 },
 {
@@ -4900,31 +3437,10 @@
 "score": 0.5
 },
 {
-"f": "x_ve09473_AW",
-"c": "AW",
-"want": "Aruba",
-"heard": "a robot.",
-"score": 0.5
-},
-{
-"f": "x_v63ec26_XSR",
-"c": "XSR",
-"want": "Sardinia",
-"heard": "Saltynya.",
-"score": 0.5
-},
-{
 "f": "x_vc3c100_GG",
 "c": "GG",
 "want": "Guernsey",
 "heard": "currency.",
-"score": 0.5
-},
-{
-"f": "x_v7c5e32_FR",
-"c": "FR",
-"want": "France",
-"heard": "fronts.",
 "score": 0.5
 },
 {
@@ -4935,46 +3451,11 @@
 "score": 0.5
 },
 {
-"f": "x_v668193_BO",
-"c": "BO",
-"want": "Bolivia",
-"heard": "Lydia.",
-"score": 0.5
-},
-{
 "f": "x_v4afa6e_GW",
 "c": "GW",
 "want": "Guinea-Bissau",
 "heard": "Skinny Bissell",
 "score": 0.519
-},
-{
-"f": "x_vb205f7_SL",
-"c": "SL",
-"want": "Sierra Leone",
-"heard": "See you at Leun.",
-"score": 0.519
-},
-{
-"f": "x_vee0119_CI",
-"c": "CI",
-"want": "Côte d'Ivoire",
-"heard": "coat-dive wire.",
-"score": 0.519
-},
-{
-"f": "x_vee0119_MQ",
-"c": "MQ",
-"want": "Martinique",
-"heard": "smart and eke.",
-"score": 0.522
-},
-{
-"f": "x_vfc99b9_AQ",
-"c": "AQ",
-"want": "Antarctica",
-"heard": "a talk ticker.",
-"score": 0.522
 },
 {
 "f": "x_vc3c100_GW",
@@ -4984,66 +3465,24 @@
 "score": 0.522
 },
 {
-"f": "x_v076e94_VA",
-"c": "VA",
-"want": "Vatican City",
-"heard": "Bergen City.",
+"f": "x_v4afa6e_MQ",
+"c": "MQ",
+"want": "Martinique",
+"heard": "smart and eek.",
 "score": 0.522
 },
 {
-"f": "x_v668193_AQ",
-"c": "AQ",
-"want": "Antarctica",
-"heard": "And take care.",
+"f": "x_ve09473_MG",
+"c": "MG",
+"want": "Madagascar",
+"heard": "That a gaster.",
 "score": 0.522
 },
 {
-"f": "x_vfc99b9_LT",
-"c": "LT",
-"want": "Lithuania",
-"heard": "Bless you, Ania.",
-"score": 0.522
-},
-{
-"f": "x_ve09473_XSO",
-"c": "XSO",
-"want": "Somaliland",
-"heard": "It's a Marlin.",
-"score": 0.522
-},
-{
-"f": "x_v63ec26_CD",
-"c": "CD",
-"want": "DR Congo",
-"heard": "See y'all congo!",
-"score": 0.522
-},
-{
-"f": "x_vc3c100_CW",
-"c": "CW",
-"want": "Curaçao",
-"heard": "pure asshole.",
-"score": 0.526
-},
-{
-"f": "x_v909bf9_ER",
-"c": "ER",
-"want": "Eritrea",
-"heard": "current rear.",
-"score": 0.526
-},
-{
-"f": "x_v668193_LR",
-"c": "LR",
-"want": "Liberia",
-"heard": "I'll be real.",
-"score": 0.526
-},
-{
-"f": "x_v7c5e32_KG",
-"c": "KG",
-"want": "Kyrgyzstan",
-"heard": "Provostan",
+"f": "x_ve09473_BW",
+"c": "BW",
+"want": "Botswana",
+"heard": "It's Warner.",
 "score": 0.526
 },
 {
@@ -5054,38 +3493,10 @@
 "score": 0.526
 },
 {
-"f": "x_ve09473_LU",
-"c": "LU",
-"want": "Luxembourg",
-"heard": "Luxenverb.",
-"score": 0.526
-},
-{
-"f": "x_ve09473_MN",
-"c": "MN",
-"want": "Mongolia",
-"heard": "Long go, Leo.",
-"score": 0.526
-},
-{
-"f": "x_v4afa6e_CV",
-"c": "CV",
-"want": "Cape Verde",
-"heard": "Kate Furd",
-"score": 0.526
-},
-{
 "f": "x_vee0119_CW",
 "c": "CW",
 "want": "Curaçao",
 "heard": "your ass out.",
-"score": 0.526
-},
-{
-"f": "x_ve09473_PK",
-"c": "PK",
-"want": "Pakistan",
-"heard": "Hackerstone.",
 "score": 0.526
 },
 {
@@ -5110,24 +3521,17 @@
 "score": 0.526
 },
 {
-"f": "x_v668193_MD",
-"c": "MD",
-"want": "Moldova",
-"heard": "Smalled over.",
+"f": "x_v668193_MN",
+"c": "MN",
+"want": "Mongolia",
+"heard": "One go with.",
 "score": 0.526
 },
 {
-"f": "x_v86bfc9_CW",
-"c": "CW",
-"want": "Curaçao",
-"heard": "your asshole.",
-"score": 0.526
-},
-{
-"f": "x_vd8f2ec_PS",
-"c": "PS",
-"want": "Palestine",
-"heard": "Hallistown",
+"f": "x_v7c5e32_XRN",
+"c": "XRN",
+"want": "Rapa Nui",
+"heard": "Rapper Newy",
 "score": 0.526
 },
 {
@@ -5138,17 +3542,10 @@
 "score": 0.529
 },
 {
-"f": "x_vb205f7_XSR",
-"c": "XSR",
-"want": "Sardinia",
-"heard": "Satanya",
-"score": 0.533
-},
-{
-"f": "x_v909bf9_AL",
-"c": "AL",
-"want": "Albania",
-"heard": "a bainer.",
+"f": "x_va6910d_TK",
+"c": "TK",
+"want": "Tokelau",
+"heard": "Toe Glow",
 "score": 0.533
 },
 {
@@ -5159,6 +3556,13 @@
 "score": 0.533
 },
 {
+"f": "x_vfc99b9_SI",
+"c": "SI",
+"want": "Slovenia",
+"heard": "SOPHINA",
+"score": 0.533
+},
+{
 "f": "x_v4afa6e_UY",
 "c": "UY",
 "want": "Uruguay",
@@ -5166,38 +3570,17 @@
 "score": 0.533
 },
 {
-"f": "x_vfc99b9_AO",
-"c": "AO",
-"want": "Angola",
-"heard": "in Gullah.",
-"score": 0.533
-},
-{
 "f": "x_v7c5e32_TR",
 "c": "TR",
 "want": "Türkiye",
-"heard": "to a K I.",
+"heard": "to a K.I.",
 "score": 0.533
 },
 {
 "f": "x_v909bf9_UY",
 "c": "UY",
 "want": "Uruguay",
-"heard": "Yorg Way.",
-"score": 0.533
-},
-{
-"f": "x_ve09473_CZ",
-"c": "CZ",
-"want": "Czechia",
-"heard": "checkier.",
-"score": 0.533
-},
-{
-"f": "x_ve09473_SR",
-"c": "SR",
-"want": "Suriname",
-"heard": "Sorenem!",
+"heard": "Your way.",
 "score": 0.533
 },
 {
@@ -5215,6 +3598,13 @@
 "score": 0.533
 },
 {
+"f": "x_vfc99b9_UG",
+"c": "UG",
+"want": "Uganda",
+"heard": "if gander",
+"score": 0.533
+},
+{
 "f": "x_ve09473_DZ",
 "c": "DZ",
 "want": "Algeria",
@@ -5222,17 +3612,10 @@
 "score": 0.533
 },
 {
-"f": "x_v4afa6e_IL",
-"c": "IL",
-"want": "Israel",
-"heard": "He's real.",
-"score": 0.533
-},
-{
-"f": "x_vb205f7_XAB",
-"c": "XAB",
-"want": "Abkhazia",
-"heard": "Apkesia.",
+"f": "x_v076e94_AI",
+"c": "AI",
+"want": "Anguilla",
+"heard": "Bankala",
 "score": 0.533
 },
 {
@@ -5243,73 +3626,17 @@
 "score": 0.533
 },
 {
-"f": "x_v909bf9_EE",
-"c": "EE",
-"want": "Estonia",
-"heard": "a stoner.",
-"score": 0.533
-},
-{
 "f": "x_vc3c100_CI",
 "c": "CI",
 "want": "Côte d'Ivoire",
-"heard": "Code Dive War.",
+"heard": "code dive war",
 "score": 0.538
-},
-{
-"f": "x_v909bf9_TO",
-"c": "TO",
-"want": "Tonga",
-"heard": "TONDER!",
-"score": 0.545
-},
-{
-"f": "x_v7c5e32_HT",
-"c": "HT",
-"want": "Haiti",
-"heard": "Heisei.",
-"score": 0.545
-},
-{
-"f": "x_ve09473_MT",
-"c": "MT",
-"want": "Malta",
-"heard": "Walter.",
-"score": 0.545
-},
-{
-"f": "x_v63ec26_SY",
-"c": "SY",
-"want": "Syria",
-"heard": "See ya.",
-"score": 0.545
-},
-{
-"f": "x_v076e94_BT",
-"c": "BT",
-"want": "Bhutan",
-"heard": "Watan.",
-"score": 0.545
-},
-{
-"f": "x_vb205f7_BN",
-"c": "BN",
-"want": "Brunei",
-"heard": "Renee.",
-"score": 0.545
 },
 {
 "f": "x_v7c5e32_GW",
 "c": "GW",
 "want": "Guinea-Bissau",
 "heard": "Ginnibiso.",
-"score": 0.545
-},
-{
-"f": "x_vd8f2ec_LY",
-"c": "LY",
-"want": "Libya",
-"heard": "Olivia.",
 "score": 0.545
 },
 {
@@ -5327,45 +3654,59 @@
 "score": 0.545
 },
 {
-"f": "x_ve09473_SY",
-"c": "SY",
-"want": "Syria",
-"heard": "Serena",
+"f": "x_v076e94_BN",
+"c": "BN",
+"want": "Brunei",
+"heard": "Renee",
 "score": 0.545
 },
 {
-"f": "x_vd8f2ec_MW",
-"c": "MW",
-"want": "Malawi",
-"heard": "Maloy.",
+"f": "x_v7c5e32_CR",
+"c": "CR",
+"want": "Costa Rica",
+"heard": "foster recur",
 "score": 0.545
 },
 {
-"f": "x_v4afa6e_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Kiana",
+"f": "x_va6910d_PE",
+"c": "PE",
+"want": "Peru",
+"heard": "per zoo.",
 "score": 0.545
 },
 {
-"f": "x_ve09473_TO",
-"c": "TO",
-"want": "Tonga",
-"heard": "tundra.",
+"f": "x_va6910d_QA",
+"c": "QA",
+"want": "Qatar",
+"heard": "Katter",
 "score": 0.545
 },
 {
-"f": "x_v4afa6e_AW",
+"f": "x_v909bf9_ET",
+"c": "ET",
+"want": "Ethiopia",
+"heard": "if they opiate.",
+"score": 0.545
+},
+{
+"f": "x_v63ec26_AW",
 "c": "AW",
 "want": "Aruba",
-"heard": "Hyruma!",
+"heard": "Aroopa.",
+"score": 0.545
+},
+{
+"f": "x_vfc99b9_BN",
+"c": "BN",
+"want": "Brunei",
+"heard": "Renai.",
 "score": 0.545
 },
 {
 "f": "x_v909bf9_KE",
 "c": "KE",
 "want": "Kenya",
-"heard": "Kenner",
+"heard": "Kenner.",
 "score": 0.545
 },
 {
@@ -5376,31 +3717,17 @@
 "score": 0.545
 },
 {
+"f": "x_v076e94_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "Diana!",
+"score": 0.545
+},
+{
 "f": "x_vee0119_TK",
 "c": "TK",
 "want": "Tokelau",
 "heard": "Toca.",
-"score": 0.545
-},
-{
-"f": "x_ve09473_NR",
-"c": "NR",
-"want": "Nauru",
-"heard": "Narrow.",
-"score": 0.545
-},
-{
-"f": "x_v63ec26_GA",
-"c": "GA",
-"want": "Gabon",
-"heard": "Gappin'!",
-"score": 0.545
-},
-{
-"f": "x_v63ec26_TG",
-"c": "TG",
-"want": "Togo",
-"heard": "So good.",
 "score": 0.545
 },
 {
@@ -5425,17 +3752,10 @@
 "score": 0.545
 },
 {
-"f": "x_v909bf9_AW",
-"c": "AW",
-"want": "Aruba",
-"heard": "Gruber.",
-"score": 0.545
-},
-{
 "f": "x_vb205f7_XNT",
 "c": "XNT",
 "want": "NATO",
-"heard": "Need to.",
+"heard": "need to.",
 "score": 0.545
 },
 {
@@ -5446,6 +3766,13 @@
 "score": 0.545
 },
 {
+"f": "x_v909bf9_GH",
+"c": "GH",
+"want": "Ghana",
+"heard": "Garner.",
+"score": 0.545
+},
+{
 "f": "x_v0fd01a_GN",
 "c": "GN",
 "want": "Guinea",
@@ -5453,74 +3780,25 @@
 "score": 0.545
 },
 {
-"f": "x_vb205f7_GY",
-"c": "GY",
-"want": "Guyana",
-"heard": "Diana",
-"score": 0.545
-},
-{
 "f": "x_vd8f2ec_KE",
 "c": "KE",
 "want": "Kenya",
-"heard": "Kenner",
+"heard": "Kenner.",
 "score": 0.545
 },
 {
-"f": "x_v63ec26_UZ",
-"c": "UZ",
-"want": "Uzbekistan",
-"heard": "was Pakistan.",
+"f": "x_vfc99b9_TO",
+"c": "TO",
+"want": "Tonga",
+"heard": "TONBER",
 "score": 0.545
 },
 {
-"f": "x_vb205f7_XWA",
-"c": "XWA",
-"want": "Wales",
-"heard": "wheels.",
+"f": "x_vd8f2ec_SD",
+"c": "SD",
+"want": "Sudan",
+"heard": "to Dan.",
 "score": 0.545
-},
-{
-"f": "x_vc3c100_NP",
-"c": "NP",
-"want": "Nepal",
-"heard": "Nippol.",
-"score": 0.545
-},
-{
-"f": "x_v668193_MT",
-"c": "MT",
-"want": "Malta",
-"heard": "Walter.",
-"score": 0.545
-},
-{
-"f": "x_v909bf9_SV",
-"c": "SV",
-"want": "El Salvador",
-"heard": "Help sell the door.",
-"score": 0.552
-},
-{
-"f": "x_ve09473_FI",
-"c": "FI",
-"want": "Finland",
-"heard": "Thin Linked.",
-"score": 0.556
-},
-{
-"f": "x_ve09473_HR",
-"c": "HR",
-"want": "Croatia",
-"heard": "correlation.",
-"score": 0.556
-},
-{
-"f": "x_v0fd01a_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "Tune easier.",
-"score": 0.556
 },
 {
 "f": "x_ve09473_AI",
@@ -5530,24 +3808,17 @@
 "score": 0.556
 },
 {
-"f": "x_v0fd01a_SC",
-"c": "SC",
-"want": "Seychelles",
-"heard": "See gels",
+"f": "x_vb205f7_BW",
+"c": "BW",
+"want": "Botswana",
+"heard": "but swiner.",
 "score": 0.556
 },
 {
-"f": "x_v63ec26_BH",
-"c": "BH",
-"want": "Bahrain",
-"heard": "It's a rain.",
-"score": 0.556
-},
-{
-"f": "x_v909bf9_XEN",
-"c": "XEN",
-"want": "England",
-"heard": "In the land.",
+"f": "x_ve09473_KI",
+"c": "KI",
+"want": "Kiribati",
+"heard": "Kara Barty.",
 "score": 0.556
 },
 {
@@ -5558,17 +3829,17 @@
 "score": 0.556
 },
 {
-"f": "x_vfc99b9_XCA",
-"c": "XCA",
-"want": "Catalonia",
-"heard": "Hetalunya.",
+"f": "x_ve09473_BS",
+"c": "BS",
+"want": "Bahamas",
+"heard": "by Harmer's.",
 "score": 0.556
 },
 {
-"f": "x_vfc99b9_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "tune easier.",
+"f": "x_v909bf9_XRN",
+"c": "XRN",
+"want": "Rapa Nui",
+"heard": "Ruppernoui.",
 "score": 0.556
 },
 {
@@ -5579,10 +3850,10 @@
 "score": 0.556
 },
 {
-"f": "x_v0fd01a_CI",
-"c": "CI",
-"want": "Côte d'Ivoire",
-"heard": "Coach Devoir",
+"f": "x_ve09473_AQ",
+"c": "AQ",
+"want": "Antarctica",
+"heard": "and talk ticker.",
 "score": 0.56
 },
 {
@@ -5593,31 +3864,10 @@
 "score": 0.562
 },
 {
-"f": "x_v4afa6e_MG",
-"c": "MG",
-"want": "Madagascar",
-"heard": "metagassure.",
-"score": 0.571
-},
-{
-"f": "x_ve09473_SD",
-"c": "SD",
-"want": "Sudan",
-"heard": "suit down.",
-"score": 0.571
-},
-{
 "f": "x_v86bfc9_TR",
 "c": "TR",
 "want": "Türkiye",
 "heard": "Tokiyai!",
-"score": 0.571
-},
-{
-"f": "x_vfc99b9_MV",
-"c": "MV",
-"want": "Maldives",
-"heard": "Motive",
 "score": 0.571
 },
 {
@@ -5638,14 +3888,7 @@
 "f": "x_v7c5e32_MG",
 "c": "MG",
 "want": "Madagascar",
-"heard": "Magic Asker",
-"score": 0.571
-},
-{
-"f": "x_v4afa6e_KW",
-"c": "KW",
-"want": "Kuwait",
-"heard": "Who wait?",
+"heard": "Magic Asker.",
 "score": 0.571
 },
 {
@@ -5653,27 +3896,6 @@
 "c": "XAB",
 "want": "Abkhazia",
 "heard": "Acacia",
-"score": 0.571
-},
-{
-"f": "x_ve09473_NG",
-"c": "NG",
-"want": "Nigeria",
-"heard": "night cheerier.",
-"score": 0.571
-},
-{
-"f": "x_v076e94_XMD",
-"c": "XMD",
-"want": "Madeira",
-"heard": "Meteral.",
-"score": 0.571
-},
-{
-"f": "x_vc3c100_SD",
-"c": "SD",
-"want": "Sudan",
-"heard": "Sweet Dan.",
 "score": 0.571
 },
 {
@@ -5687,7 +3909,7 @@
 "f": "x_ve09473_NA",
 "c": "NA",
 "want": "Namibia",
-"heard": "Namaste!",
+"heard": "Namaste.",
 "score": 0.571
 },
 {
@@ -5705,20 +3927,6 @@
 "score": 0.571
 },
 {
-"f": "x_v909bf9_NA",
-"c": "NA",
-"want": "Namibia",
-"heard": "NAMEDAR",
-"score": 0.571
-},
-{
-"f": "x_vc3c100_IM",
-"c": "IM",
-"want": "Isle of Man",
-"heard": "I love men.",
-"score": 0.571
-},
-{
 "f": "x_va6910d_NU",
 "c": "NU",
 "want": "Niue",
@@ -5733,10 +3941,10 @@
 "score": 0.571
 },
 {
-"f": "x_vd8f2ec_IE",
-"c": "IE",
-"want": "Ireland",
-"heard": "Holland.",
+"f": "x_v909bf9_AM",
+"c": "AM",
+"want": "Armenia",
+"heard": "Arminer.",
 "score": 0.571
 },
 {
@@ -5775,24 +3983,10 @@
 "score": 0.571
 },
 {
-"f": "x_vc3c100_BF",
-"c": "BF",
-"want": "Burkina Faso",
-"heard": "working a fossil.",
-"score": 0.571
-},
-{
-"f": "x_vc3c100_IR",
-"c": "IR",
-"want": "Iran",
-"heard": "and",
-"score": 0.571
-},
-{
-"f": "x_v909bf9_TN",
-"c": "TN",
-"want": "Tunisia",
-"heard": "tune this year.",
+"f": "x_vfc99b9_MG",
+"c": "MG",
+"want": "Madagascar",
+"heard": "Mattogastra.",
 "score": 0.571
 },
 {
@@ -5806,28 +4000,21 @@
 "f": "x_v7c5e32_NU",
 "c": "NU",
 "want": "Niue",
-"heard": "Neu",
-"score": 0.571
-},
-{
-"f": "x_v63ec26_XMD",
-"c": "XMD",
-"want": "Madeira",
-"heard": "Mattara",
+"heard": "Neu.",
 "score": 0.571
 },
 {
 "f": "x_vfc99b9_NU",
 "c": "NU",
 "want": "Niue",
-"heard": "Neu.",
+"heard": "new.",
 "score": 0.571
 },
 {
-"f": "x_v076e94_IM",
-"c": "IM",
-"want": "Isle of Man",
-"heard": "I love men.",
+"f": "x_vb205f7_TR",
+"c": "TR",
+"want": "Türkiye",
+"heard": "to a KI.",
 "score": 0.571
 },
 {
@@ -5848,7 +4035,7 @@
 "f": "x_vc3c100_MQ",
 "c": "MQ",
 "want": "Martinique",
-"heard": "Mark in the",
+"heard": "mark in the",
 "score": 0.571
 },
 {
@@ -5873,17 +4060,10 @@
 "score": 0.571
 },
 {
-"f": "x_ve09473_ID",
-"c": "ID",
-"want": "Indonesia",
-"heard": "in Dermesier.",
-"score": 0.571
-},
-{
-"f": "x_v076e94_TJ",
-"c": "TJ",
-"want": "Tajikistan",
-"heard": "Tejuka Stan.",
+"f": "x_ve09473_AW",
+"c": "AW",
+"want": "Aruba",
+"heard": "and Ruber.",
 "score": 0.571
 },
 {
@@ -5894,108 +4074,10 @@
 "score": 0.578
 },
 {
-"f": "x_v63ec26_TL",
-"c": "TL",
-"want": "Timor-Leste",
-"heard": "See more last",
-"score": 0.583
-},
-{
-"f": "x_v909bf9_DM",
-"c": "DM",
-"want": "Dominica",
-"heard": "DIMINIKER",
-"score": 0.588
-},
-{
-"f": "x_vb205f7_HN",
-"c": "HN",
-"want": "Honduras",
-"heard": "and Juris.",
-"score": 0.588
-},
-{
-"f": "x_v076e94_HN",
-"c": "HN",
-"want": "Honduras",
-"heard": "and yours.",
-"score": 0.588
-},
-{
-"f": "x_va6910d_SR",
-"c": "SR",
-"want": "Suriname",
-"heard": "Sorry, Nam.",
-"score": 0.588
-},
-{
-"f": "x_vc3c100_MM",
-"c": "MM",
-"want": "Myanmar",
-"heard": "me on mark",
-"score": 0.588
-},
-{
-"f": "x_v909bf9_BS",
-"c": "BS",
-"want": "Bahamas",
-"heard": "by Harmors.",
-"score": 0.588
-},
-{
-"f": "x_va6910d_HN",
-"c": "HN",
-"want": "Honduras",
-"heard": "and juris.",
-"score": 0.588
-},
-{
-"f": "x_vfc99b9_RO",
-"c": "RO",
-"want": "Romania",
-"heard": "Well, mania.",
-"score": 0.588
-},
-{
-"f": "x_v668193_XSR",
-"c": "XSR",
-"want": "Sardinia",
-"heard": "Saldineer.",
-"score": 0.588
-},
-{
-"f": "x_v7c5e32_MD",
-"c": "MD",
-"want": "Moldova",
-"heard": "moved over",
-"score": 0.588
-},
-{
-"f": "x_v668193_ER",
-"c": "ER",
-"want": "Eritrea",
-"heard": "every tree.",
-"score": 0.588
-},
-{
-"f": "x_vd8f2ec_ZW",
-"c": "ZW",
-"want": "Zimbabwe",
-"heard": "Simba boy!",
-"score": 0.588
-},
-{
 "f": "x_v0fd01a_ER",
 "c": "ER",
 "want": "Eritrea",
 "heard": "every tree.",
-"score": 0.588
-},
-{
-"f": "x_v4afa6e_GT",
-"c": "GT",
-"want": "Guatemala",
-"heard": "WADAMALA",
 "score": 0.588
 },
 {
@@ -6010,6 +4092,13 @@
 "c": "GT",
 "want": "Guatemala",
 "heard": "Kewartimala",
+"score": 0.6
+},
+{
+"f": "x_vd8f2ec_LY",
+"c": "LY",
+"want": "Libya",
+"heard": "Lydia.",
 "score": 0.6
 },
 {
@@ -6069,6 +4158,13 @@
 "score": 0.6
 },
 {
+"f": "x_vfc99b9_SC",
+"c": "SC",
+"want": "Seychelles",
+"heard": "The shells.",
+"score": 0.6
+},
+{
 "f": "x_vb205f7_HT",
 "c": "HT",
 "want": "Haiti",
@@ -6097,24 +4193,17 @@
 "score": 0.6
 },
 {
-"f": "x_vc3c100_ME",
-"c": "ME",
-"want": "Montenegro",
-"heard": "I'm on the need, girl.",
-"score": 0.6
-},
-{
-"f": "x_vee0119_GU",
-"c": "GU",
-"want": "Guam",
-"heard": "Goa'am!",
-"score": 0.6
-},
-{
 "f": "x_v86bfc9_GH",
 "c": "GH",
 "want": "Ghana",
 "heard": "gonna",
+"score": 0.6
+},
+{
+"f": "x_v668193_BW",
+"c": "BW",
+"want": "Botswana",
+"heard": "That's wanna.",
 "score": 0.6
 },
 {
@@ -6129,6 +4218,20 @@
 "c": "PW",
 "want": "Palau",
 "heard": "P.A.L.",
+"score": 0.6
+},
+{
+"f": "x_v668193_GH",
+"c": "GH",
+"want": "Ghana",
+"heard": "gunna",
+"score": 0.6
+},
+{
+"f": "x_v909bf9_XSB",
+"c": "XSB",
+"want": "Saba",
+"heard": "Sarber.",
 "score": 0.6
 },
 {
@@ -6177,7 +4280,7 @@
 "f": "x_va6910d_KE",
 "c": "KE",
 "want": "Kenya",
-"heard": "Henna",
+"heard": "Henna.",
 "score": 0.6
 },
 {
@@ -6185,6 +4288,13 @@
 "c": "XWA",
 "want": "Wales",
 "heard": "Wayos!",
+"score": 0.6
+},
+{
+"f": "x_v668193_MS",
+"c": "MS",
+"want": "Montserrat",
+"heard": "sponsor at",
 "score": 0.6
 },
 {
@@ -6251,6 +4361,13 @@
 "score": 0.6
 },
 {
+"f": "x_v668193_NI",
+"c": "NI",
+"want": "Nicaragua",
+"heard": "Nick Raggio.",
+"score": 0.6
+},
+{
 "f": "x_v076e94_ST",
 "c": "ST",
 "want": "São Tomé and Príncipe",
@@ -6265,17 +4382,17 @@
 "score": 0.609
 },
 {
-"f": "x_v63ec26_GW",
-"c": "GW",
-"want": "Guinea-Bissau",
-"heard": "Kini Bessa.",
-"score": 0.609
-},
-{
 "f": "x_v668193_BF",
 "c": "BF",
 "want": "Burkina Faso",
 "heard": "Pacino Faso",
+"score": 0.609
+},
+{
+"f": "x_v668193_UZ",
+"c": "UZ",
+"want": "Uzbekistan",
+"heard": "as the kistan.",
 "score": 0.609
 },
 {
@@ -6314,6 +4431,13 @@
 "score": 0.615
 },
 {
+"f": "x_vc3c100_BH",
+"c": "BH",
+"want": "Bahrain",
+"heard": "boring.",
+"score": 0.615
+},
+{
 "f": "x_vfc99b9_AD",
 "c": "AD",
 "want": "Andorra",
@@ -6328,10 +4452,10 @@
 "score": 0.615
 },
 {
-"f": "x_vd8f2ec_KW",
-"c": "KW",
-"want": "Kuwait",
-"heard": "to wait.",
+"f": "x_v668193_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "Hey Ana.",
 "score": 0.615
 },
 {
@@ -6391,10 +4515,10 @@
 "score": 0.615
 },
 {
-"f": "x_v4afa6e_XAB",
-"c": "XAB",
-"want": "Abkhazia",
-"heard": "Cazia",
+"f": "x_va6910d_NE",
+"c": "NE",
+"want": "Niger",
+"heard": "Nightjar",
 "score": 0.615
 },
 {
@@ -6402,13 +4526,6 @@
 "c": "SE",
 "want": "Sweden",
 "heard": "Sweetie.",
-"score": 0.615
-},
-{
-"f": "x_v63ec26_RW",
-"c": "RW",
-"want": "Rwanda",
-"heard": "grander",
 "score": 0.615
 },
 {
@@ -6440,6 +4557,13 @@
 "score": 0.615
 },
 {
+"f": "x_v909bf9_CI",
+"c": "CI",
+"want": "Côte d'Ivoire",
+"heard": "coat-dye-vore.",
+"score": 0.615
+},
+{
 "f": "x_v0fd01a_BH",
 "c": "BH",
 "want": "Bahrain",
@@ -6447,17 +4571,17 @@
 "score": 0.615
 },
 {
-"f": "x_ve09473_BQ",
-"c": "BQ",
-"want": "Bonaire",
-"heard": "an air.",
-"score": 0.615
-},
-{
 "f": "x_vc3c100_KW",
 "c": "KW",
 "want": "Kuwait",
 "heard": "to wait.",
+"score": 0.615
+},
+{
+"f": "x_va6910d_RW",
+"c": "RW",
+"want": "Rwanda",
+"heard": "Brander",
 "score": 0.615
 },
 {
@@ -6472,6 +4596,13 @@
 "c": "MC",
 "want": "Monaco",
 "heard": "Monocle!",
+"score": 0.615
+},
+{
+"f": "x_ve09473_XMD",
+"c": "XMD",
+"want": "Madeira",
+"heard": "matter.",
 "score": 0.615
 },
 {
@@ -6503,6 +4634,13 @@
 "score": 0.615
 },
 {
+"f": "x_vd8f2ec_MM",
+"c": "MM",
+"want": "Myanmar",
+"heard": "Nodmar.",
+"score": 0.615
+},
+{
 "f": "x_v909bf9_EH",
 "c": "EH",
 "want": "Western Sahara",
@@ -6524,6 +4662,13 @@
 "score": 0.625
 },
 {
+"f": "x_ve09473_HR",
+"c": "HR",
+"want": "Croatia",
+"heard": "probation.",
+"score": 0.625
+},
+{
 "f": "x_vfc99b9_SK",
 "c": "SK",
 "want": "Slovakia",
@@ -6538,13 +4683,6 @@
 "score": 0.625
 },
 {
-"f": "x_vfc99b9_SI",
-"c": "SI",
-"want": "Slovenia",
-"heard": "SOPHINIA",
-"score": 0.625
-},
-{
 "f": "x_vd8f2ec_SB",
 "c": "SB",
 "want": "Solomon Islands",
@@ -6552,10 +4690,17 @@
 "score": 0.625
 },
 {
-"f": "x_v0fd01a_NA",
-"c": "NA",
-"want": "Namibia",
-"heard": "Nami beer.",
+"f": "x_vfc99b9_MW",
+"c": "MW",
+"want": "Malawi",
+"heard": "Malara way",
+"score": 0.625
+},
+{
+"f": "x_v076e94_BM",
+"c": "BM",
+"want": "Bermuda",
+"heard": "from YUDA.",
 "score": 0.625
 },
 {
@@ -6563,6 +4708,13 @@
 "c": "UG",
 "want": "Uganda",
 "heard": "You gander.",
+"score": 0.625
+},
+{
+"f": "x_vfc99b9_XCR",
+"c": "XCR",
+"want": "Crimea",
+"heard": "crime here.",
 "score": 0.625
 },
 {
@@ -6587,10 +4739,10 @@
 "score": 0.625
 },
 {
-"f": "x_vfc99b9_UG",
-"c": "UG",
-"want": "Uganda",
-"heard": "Yup, Gander.",
+"f": "x_vc3c100_BM",
+"c": "BM",
+"want": "Bermuda",
+"heard": "from Yuda.",
 "score": 0.625
 },
 {
@@ -6615,6 +4767,13 @@
 "score": 0.625
 },
 {
+"f": "x_vd8f2ec_TZ",
+"c": "TZ",
+"want": "Tanzania",
+"heard": "Tansaner!",
+"score": 0.625
+},
+{
 "f": "x_v4afa6e_XSE",
 "c": "XSE",
 "want": "Sint Eustatius",
@@ -6636,10 +4795,24 @@
 "score": 0.632
 },
 {
+"f": "x_v909bf9_SO",
+"c": "SO",
+"want": "Somalia",
+"heard": "some earlier.",
+"score": 0.632
+},
+{
 "f": "x_v7c5e32_SO",
 "c": "SO",
 "want": "Somalia",
 "heard": "some earlier.",
+"score": 0.632
+},
+{
+"f": "x_v909bf9_KG",
+"c": "KG",
+"want": "Kyrgyzstan",
+"heard": "Kurdistan.",
 "score": 0.632
 },
 {
@@ -6664,6 +4837,13 @@
 "score": 0.632
 },
 {
+"f": "x_v668193_TV",
+"c": "TV",
+"want": "Tuvalu",
+"heard": "to your value.",
+"score": 0.632
+},
+{
 "f": "x_v7c5e32_TL",
 "c": "TL",
 "want": "Timor-Leste",
@@ -6675,6 +4855,13 @@
 "c": "LK",
 "want": "Sri Lanka",
 "heard": "Sreelanker",
+"score": 0.632
+},
+{
+"f": "x_v668193_SC",
+"c": "SC",
+"want": "Seychelles",
+"heard": "to shells.",
 "score": 0.632
 },
 {
@@ -6692,18 +4879,18 @@
 "score": 0.632
 },
 {
+"f": "x_v909bf9_XSR",
+"c": "XSR",
+"want": "Sardinia",
+"heard": "Soar dinner.",
+"score": 0.632
+},
+{
 "f": "x_v7c5e32_KN",
 "c": "KN",
 "want": "Saint Kitts and Nevis",
 "heard": "Same kids are nevers.",
 "score": 0.632
-},
-{
-"f": "x_vfc99b9_BD",
-"c": "BD",
-"want": "Bangladesh",
-"heard": "Thank-a-desh.",
-"score": 0.636
 },
 {
 "f": "x_v909bf9_TL",
@@ -6751,7 +4938,7 @@
 "f": "x_va6910d_XOS",
 "c": "XOS",
 "want": "South Ossetia",
-"heard": "South our seashore.",
+"heard": "South our seashore",
 "score": 0.645
 },
 {
@@ -6762,18 +4949,18 @@
 "score": 0.65
 },
 {
-"f": "x_va6910d_ST",
-"c": "ST",
-"want": "São Tomé and Príncipe",
-"heard": "Soutime and Prinzepp.",
-"score": 0.65
-},
-{
 "f": "x_v909bf9_ST",
 "c": "ST",
 "want": "São Tomé and Príncipe",
 "heard": "Souto May and Prince It!",
 "score": 0.651
+},
+{
+"f": "x_v0fd01a_TW",
+"c": "TW",
+"want": "Taiwan",
+"heard": "I want.",
+"score": 0.667
 },
 {
 "f": "x_v0fd01a_XRN",
@@ -6808,6 +4995,13 @@
 "c": "RW",
 "want": "Rwanda",
 "heard": "RANDER",
+"score": 0.667
+},
+{
+"f": "x_v909bf9_UG",
+"c": "UG",
+"want": "Uganda",
+"heard": "Yougander.",
 "score": 0.667
 },
 {
@@ -6881,17 +5075,17 @@
 "score": 0.667
 },
 {
+"f": "x_vd8f2ec_XWA",
+"c": "XWA",
+"want": "Wales",
+"heard": "Less.",
+"score": 0.667
+},
+{
 "f": "x_v909bf9_AI",
 "c": "AI",
 "want": "Anguilla",
 "heard": "and Giller.",
-"score": 0.667
-},
-{
-"f": "x_v0fd01a_GH",
-"c": "GH",
-"want": "Ghana",
-"heard": "GAMA",
 "score": 0.667
 },
 {
@@ -6930,10 +5124,31 @@
 "score": 0.667
 },
 {
+"f": "x_vc3c100_BW",
+"c": "BW",
+"want": "Botswana",
+"heard": "the Tswana.",
+"score": 0.667
+},
+{
 "f": "x_v7c5e32_IM",
 "c": "IM",
 "want": "Isle of Man",
 "heard": "I love man.",
+"score": 0.667
+},
+{
+"f": "x_v7c5e32_XSC",
+"c": "XSC",
+"want": "Scotland",
+"heard": "Sutherland",
+"score": 0.667
+},
+{
+"f": "x_vd8f2ec_GM",
+"c": "GM",
+"want": "Gambia",
+"heard": "Dambio",
 "score": 0.667
 },
 {
@@ -6989,14 +5204,7 @@
 "f": "x_v909bf9_OM",
 "c": "OM",
 "want": "Oman",
-"heard": "a man.",
-"score": 0.667
-},
-{
-"f": "x_v076e94_BM",
-"c": "BM",
-"want": "Bermuda",
-"heard": "from UDA.",
+"heard": "A man.",
 "score": 0.667
 },
 {
@@ -7014,6 +5222,13 @@
 "score": 0.667
 },
 {
+"f": "x_vc3c100_IM",
+"c": "IM",
+"want": "Isle of Man",
+"heard": "I love man.",
+"score": 0.667
+},
+{
 "f": "x_vd8f2ec_GY",
 "c": "GY",
 "want": "Guyana",
@@ -7021,10 +5236,31 @@
 "score": 0.667
 },
 {
+"f": "x_vd8f2ec_MV",
+"c": "MV",
+"want": "Maldives",
+"heard": "MALZIEV!",
+"score": 0.667
+},
+{
+"f": "x_v668193_YE",
+"c": "YE",
+"want": "Yemen",
+"heard": "Amen.",
+"score": 0.667
+},
+{
+"f": "x_vee0119_GU",
+"c": "GU",
+"want": "Guam",
+"heard": "Go Am!",
+"score": 0.667
+},
+{
 "f": "x_v63ec26_QA",
 "c": "QA",
 "want": "Qatar",
-"heard": "Kata!",
+"heard": "Kata",
 "score": 0.667
 },
 {
@@ -7035,10 +5271,17 @@
 "score": 0.667
 },
 {
-"f": "x_vfc99b9_TG",
-"c": "TG",
-"want": "Togo",
-"heard": "Tokyo.",
+"f": "x_v7c5e32_SS",
+"c": "SS",
+"want": "South Sudan",
+"heard": "Said Sudan.",
+"score": 0.667
+},
+{
+"f": "x_vd8f2ec_GR",
+"c": "GR",
+"want": "Greece",
+"heard": "Grease.",
 "score": 0.667
 },
 {
@@ -7046,6 +5289,20 @@
 "c": "XSI",
 "want": "Sicily",
 "heard": "Cicely.",
+"score": 0.667
+},
+{
+"f": "x_va6910d_BT",
+"c": "BT",
+"want": "Bhutan",
+"heard": "Bataan.",
+"score": 0.667
+},
+{
+"f": "x_va6910d_DJ",
+"c": "DJ",
+"want": "Djibouti",
+"heard": "Chibuti.",
 "score": 0.667
 },
 {
@@ -7074,6 +5331,13 @@
 "c": "XNT",
 "want": "NATO",
 "heard": "Natal.",
+"score": 0.667
+},
+{
+"f": "x_ve09473_XCR",
+"c": "XCR",
+"want": "Crimea",
+"heard": "a crime near.",
 "score": 0.667
 },
 {
@@ -7126,6 +5390,13 @@
 "score": 0.667
 },
 {
+"f": "x_v7c5e32_GI",
+"c": "GI",
+"want": "Gibraltar",
+"heard": "Jibrelter.",
+"score": 0.667
+},
+{
 "f": "x_v7c5e32_XTB",
 "c": "XTB",
 "want": "Tibet",
@@ -7150,7 +5421,7 @@
 "f": "x_v909bf9_TV",
 "c": "TV",
 "want": "Tuvalu",
-"heard": "to Varlyu.",
+"heard": "to Varliu.",
 "score": 0.667
 },
 {
@@ -7168,10 +5439,10 @@
 "score": 0.667
 },
 {
-"f": "x_ve09473_LY",
-"c": "LY",
-"want": "Libya",
-"heard": "Libator",
+"f": "x_ve09473_BJ",
+"c": "BJ",
+"want": "Benin",
+"heard": "Bennett.",
 "score": 0.667
 },
 {
@@ -7189,10 +5460,10 @@
 "score": 0.667
 },
 {
-"f": "x_v909bf9_IR",
-"c": "IR",
-"want": "Iran",
-"heard": "Doran.",
+"f": "x_vc3c100_LK",
+"c": "LK",
+"want": "Sri Lanka",
+"heard": "Sreelenka.",
 "score": 0.667
 },
 {
@@ -7200,6 +5471,13 @@
 "c": "XSB",
 "want": "Saba",
 "heard": "Subba",
+"score": 0.667
+},
+{
+"f": "x_v63ec26_CD",
+"c": "CD",
+"want": "DR Congo",
+"heard": "See our Congo.",
 "score": 0.667
 },
 {
@@ -7214,6 +5492,20 @@
 "c": "SL",
 "want": "Sierra Leone",
 "heard": "Ciao Leon.",
+"score": 0.667
+},
+{
+"f": "x_vb205f7_AM",
+"c": "AM",
+"want": "Armenia",
+"heard": "Amina.",
+"score": 0.667
+},
+{
+"f": "x_vb205f7_SR",
+"c": "SR",
+"want": "Suriname",
+"heard": "Sorenam.",
 "score": 0.667
 },
 {
@@ -7276,7 +5568,7 @@
 "f": "x_vd8f2ec_ST",
 "c": "ST",
 "want": "São Tomé and Príncipe",
-"heard": "Sal Temay and Princelype",
+"heard": "Sal Temay and Princelype.",
 "score": 0.682
 },
 {
@@ -7325,7 +5617,7 @@
 "f": "x_v076e94_TL",
 "c": "TL",
 "want": "Timor-Leste",
-"heard": "team or last.",
+"heard": "team or list.",
 "score": 0.696
 },
 {
@@ -7336,10 +5628,24 @@
 "score": 0.696
 },
 {
+"f": "x_v63ec26_FM",
+"c": "FM",
+"want": "Micronesia",
+"heard": "make cranesia.",
+"score": 0.696
+},
+{
 "f": "x_vc3c100_ST",
 "c": "ST",
 "want": "São Tomé and Príncipe",
 "heard": "It's up to me and Princess.",
+"score": 0.696
+},
+{
+"f": "x_ve09473_ID",
+"c": "ID",
+"want": "Indonesia",
+"heard": "in down easier.",
 "score": 0.696
 },
 {
@@ -7371,6 +5677,20 @@
 "score": 0.7
 },
 {
+"f": "x_v4afa6e_SC",
+"c": "SC",
+"want": "Seychelles",
+"heard": "Say shells!",
+"score": 0.7
+},
+{
+"f": "x_vfc99b9_MZ",
+"c": "MZ",
+"want": "Mozambique",
+"heard": "Mozindique",
+"score": 0.7
+},
+{
 "f": "x_v076e94_NL",
 "c": "NL",
 "want": "Netherlands",
@@ -7392,6 +5712,13 @@
 "score": 0.703
 },
 {
+"f": "x_v909bf9_DM",
+"c": "DM",
+"want": "Dominica",
+"heard": "Dominator",
+"score": 0.706
+},
+{
 "f": "x_v86bfc9_MV",
 "c": "MV",
 "want": "Maldives",
@@ -7403,6 +5730,13 @@
 "c": "BG",
 "want": "Bulgaria",
 "heard": "bulk area",
+"score": 0.706
+},
+{
+"f": "x_ve09473_MU",
+"c": "MU",
+"want": "Mauritius",
+"heard": "Moratius.",
 "score": 0.706
 },
 {
@@ -7446,6 +5780,13 @@
 "want": "Solomon Islands",
 "heard": "So I'm an island.",
 "score": 0.71
+},
+{
+"f": "x_vee0119_LR",
+"c": "LR",
+"want": "Liberia",
+"heard": "Lebiria.",
+"score": 0.714
 },
 {
 "f": "x_v076e94_TV",
@@ -7497,6 +5838,13 @@
 "score": 0.714
 },
 {
+"f": "x_vfc99b9_DZ",
+"c": "DZ",
+"want": "Algeria",
+"heard": "Arteria.",
+"score": 0.714
+},
+{
 "f": "x_v7c5e32_TH",
 "c": "TH",
 "want": "Thailand",
@@ -7508,13 +5856,6 @@
 "c": "KM",
 "want": "Comoros",
 "heard": "Camaros",
-"score": 0.714
-},
-{
-"f": "x_v4afa6e_MV",
-"c": "MV",
-"want": "Maldives",
-"heard": "Muldiv",
 "score": 0.714
 },
 {
@@ -7532,10 +5873,17 @@
 "score": 0.714
 },
 {
-"f": "x_v668193_TV",
-"c": "TV",
-"want": "Tuvalu",
-"heard": "to value.",
+"f": "x_v668193_XCO",
+"c": "XCO",
+"want": "Corsica",
+"heard": "Kolsica.",
+"score": 0.714
+},
+{
+"f": "x_v909bf9_GG",
+"c": "GG",
+"want": "Guernsey",
+"heard": "Burnsy.",
 "score": 0.714
 },
 {
@@ -7556,7 +5904,7 @@
 "f": "x_vb205f7_AI",
 "c": "AI",
 "want": "Anguilla",
-"heard": "Angela",
+"heard": "Angela.",
 "score": 0.714
 },
 {
@@ -7577,21 +5925,21 @@
 "f": "x_v909bf9_MM",
 "c": "MM",
 "want": "Myanmar",
-"heard": "Narnmar",
+"heard": "Narnmar.",
 "score": 0.714
 },
 {
 "f": "x_v0fd01a_BL",
 "c": "BL",
 "want": "Saint Barthélemy",
-"heard": "Sink Barthilomy.",
+"heard": "Sink Barthilomy",
 "score": 0.714
 },
 {
-"f": "x_ve09473_ST",
-"c": "ST",
-"want": "São Tomé and Príncipe",
-"heard": "Ciao to May and Prince!",
+"f": "x_vc3c100_XCR",
+"c": "XCR",
+"want": "Crimea",
+"heard": "Crime it.",
 "score": 0.714
 },
 {
@@ -7599,13 +5947,6 @@
 "c": "BE",
 "want": "Belgium",
 "heard": "Belgian.",
-"score": 0.714
-},
-{
-"f": "x_vb205f7_BI",
-"c": "BI",
-"want": "Burundi",
-"heard": "Brindie.",
 "score": 0.714
 },
 {
@@ -7672,6 +6013,13 @@
 "score": 0.72
 },
 {
+"f": "x_v909bf9_XSO",
+"c": "XSO",
+"want": "Somaliland",
+"heard": "Some are luland.",
+"score": 0.72
+},
+{
 "f": "x_vb205f7_XSE",
 "c": "XSE",
 "want": "Sint Eustatius",
@@ -7714,10 +6062,24 @@
 "score": 0.727
 },
 {
+"f": "x_va6910d_TL",
+"c": "TL",
+"want": "Timor-Leste",
+"heard": "him or less.",
+"score": 0.727
+},
+{
 "f": "x_v63ec26_JE",
 "c": "JE",
 "want": "Jersey",
 "heard": "Jesse.",
+"score": 0.727
+},
+{
+"f": "x_vfc99b9_AW",
+"c": "AW",
+"want": "Aruba",
+"heard": "Erubar.",
 "score": 0.727
 },
 {
@@ -7763,6 +6125,13 @@
 "score": 0.727
 },
 {
+"f": "x_v909bf9_SY",
+"c": "SY",
+"want": "Syria",
+"heard": "Serial.",
+"score": 0.727
+},
+{
 "f": "x_vee0119_ST",
 "c": "ST",
 "want": "São Tomé and Príncipe",
@@ -7770,10 +6139,10 @@
 "score": 0.727
 },
 {
-"f": "x_v63ec26_WS",
-"c": "WS",
-"want": "Samoa",
-"heard": "Samela.",
+"f": "x_v0fd01a_RS",
+"c": "RS",
+"want": "Serbia",
+"heard": "Sebya",
 "score": 0.727
 },
 {
@@ -7809,6 +6178,13 @@
 "c": "TO",
 "want": "Tonga",
 "heard": "Tongue",
+"score": 0.727
+},
+{
+"f": "x_v63ec26_MM",
+"c": "MM",
+"want": "Myanmar",
+"heard": "Yana!",
 "score": 0.727
 },
 {
@@ -7875,6 +6251,13 @@
 "score": 0.727
 },
 {
+"f": "x_ve09473_XSO",
+"c": "XSO",
+"want": "Somaliland",
+"heard": "Samarolaland.",
+"score": 0.727
+},
+{
 "f": "x_v668193_SX",
 "c": "SX",
 "want": "Sint Maarten",
@@ -7896,11 +6279,39 @@
 "score": 0.727
 },
 {
+"f": "x_ve09473_ST",
+"c": "ST",
+"want": "São Tomé and Príncipe",
+"heard": "Ciao to me and Prince!",
+"score": 0.732
+},
+{
 "f": "x_vee0119_XSE",
 "c": "XSE",
 "want": "Sint Eustatius",
 "heard": "sent you Stadius.",
 "score": 0.733
+},
+{
+"f": "x_v909bf9_LU",
+"c": "LU",
+"want": "Luxembourg",
+"heard": "Luxumberg",
+"score": 0.737
+},
+{
+"f": "x_v0fd01a_SC",
+"c": "SC",
+"want": "Seychelles",
+"heard": "See Hells.",
+"score": 0.737
+},
+{
+"f": "x_ve09473_GT",
+"c": "GT",
+"want": "Guatemala",
+"heard": "Guadamarla.",
+"score": 0.737
 },
 {
 "f": "x_va6910d_CD",
@@ -7917,13 +6328,6 @@
 "score": 0.737
 },
 {
-"f": "x_v7c5e32_SS",
-"c": "SS",
-"want": "South Sudan",
-"heard": "Satsudan.",
-"score": 0.737
-},
-{
 "f": "x_ve09473_CD",
 "c": "CD",
 "want": "DR Congo",
@@ -7934,7 +6338,7 @@
 "f": "x_v668193_SM",
 "c": "SM",
 "want": "San Marino",
-"heard": "Summarino",
+"heard": "Submarino",
 "score": 0.737
 },
 {
@@ -7962,7 +6366,7 @@
 "f": "x_vee0119_BL",
 "c": "BL",
 "want": "Saint Barthélemy",
-"heard": "St. Bartholomew.",
+"heard": "St. Bartholomew",
 "score": 0.741
 },
 {
@@ -7976,7 +6380,7 @@
 "f": "x_va6910d_BL",
 "c": "BL",
 "want": "Saint Barthélemy",
-"heard": "St. Bartholomew.",
+"heard": "Saint Bartholomew.",
 "score": 0.741
 },
 {
@@ -8022,6 +6426,13 @@
 "score": 0.744
 },
 {
+"f": "x_v4afa6e_PK",
+"c": "PK",
+"want": "Pakistan",
+"heard": "Akaestan",
+"score": 0.75
+},
+{
 "f": "x_va6910d_SZ",
 "c": "SZ",
 "want": "Eswatini",
@@ -8033,6 +6444,13 @@
 "c": "PR",
 "want": "Puerto Rico",
 "heard": "Where to Rico?",
+"score": 0.75
+},
+{
+"f": "x_vc3c100_TG",
+"c": "TG",
+"want": "Togo",
+"heard": "Todo.",
 "score": 0.75
 },
 {
@@ -8085,6 +6503,13 @@
 "score": 0.75
 },
 {
+"f": "x_vfc99b9_PY",
+"c": "PY",
+"want": "Paraguay",
+"heard": "Paraquai",
+"score": 0.75
+},
+{
 "f": "x_vb205f7_TD",
 "c": "TD",
 "want": "Chad",
@@ -8099,6 +6524,13 @@
 "score": 0.75
 },
 {
+"f": "x_v86bfc9_CU",
+"c": "CU",
+"want": "Cuba",
+"heard": "Kuba.",
+"score": 0.75
+},
+{
 "f": "x_vb205f7_BY",
 "c": "BY",
 "want": "Belarus",
@@ -8110,6 +6542,20 @@
 "c": "SZ",
 "want": "Eswatini",
 "heard": "S. Wacini.",
+"score": 0.75
+},
+{
+"f": "x_v076e94_LA",
+"c": "LA",
+"want": "Laos",
+"heard": "LOLs.",
+"score": 0.75
+},
+{
+"f": "x_vfc99b9_TG",
+"c": "TG",
+"want": "Togo",
+"heard": "TOCO",
 "score": 0.75
 },
 {
@@ -8134,6 +6580,13 @@
 "score": 0.75
 },
 {
+"f": "x_vfc99b9_TD",
+"c": "TD",
+"want": "Chad",
+"heard": "Chat.",
+"score": 0.75
+},
+{
 "f": "x_v909bf9_CW",
 "c": "CW",
 "want": "Curaçao",
@@ -8151,7 +6604,21 @@
 "f": "x_ve09473_XSR",
 "c": "XSR",
 "want": "Sardinia",
-"heard": "Sartinya.",
+"heard": "Sartinha.",
+"score": 0.75
+},
+{
+"f": "x_v909bf9_XCO",
+"c": "XCO",
+"want": "Corsica",
+"heard": "Corsicker.",
+"score": 0.75
+},
+{
+"f": "x_v86bfc9_TD",
+"c": "TD",
+"want": "Chad",
+"heard": "Chat!",
 "score": 0.75
 },
 {
@@ -8246,6 +6713,13 @@
 "score": 0.762
 },
 {
+"f": "x_v4afa6e_BD",
+"c": "BD",
+"want": "Bangladesh",
+"heard": "Pangla dish",
+"score": 0.762
+},
+{
 "f": "x_ve09473_SX",
 "c": "SX",
 "want": "Sint Maarten",
@@ -8309,6 +6783,13 @@
 "score": 0.769
 },
 {
+"f": "x_v4afa6e_RW",
+"c": "RW",
+"want": "Rwanda",
+"heard": "Miranda.",
+"score": 0.769
+},
+{
 "f": "x_v0fd01a_IE",
 "c": "IE",
 "want": "Ireland",
@@ -8365,13 +6846,6 @@
 "score": 0.769
 },
 {
-"f": "x_v0fd01a_XML",
-"c": "XML",
-"want": "Melilla",
-"heard": "Melela.",
-"score": 0.769
-},
-{
 "f": "x_v86bfc9_CY",
 "c": "CY",
 "want": "Cyprus",
@@ -8421,6 +6895,13 @@
 "score": 0.769
 },
 {
+"f": "x_vc3c100_CY",
+"c": "CY",
+"want": "Cyprus",
+"heard": "Cypress.",
+"score": 0.769
+},
+{
 "f": "x_v668193_IE",
 "c": "IE",
 "want": "Ireland",
@@ -8449,6 +6930,13 @@
 "score": 0.769
 },
 {
+"f": "x_v63ec26_CY",
+"c": "CY",
+"want": "Cyprus",
+"heard": "Cypress.",
+"score": 0.769
+},
+{
 "f": "x_v7c5e32_GM",
 "c": "GM",
 "want": "Gambia",
@@ -8460,6 +6948,13 @@
 "c": "MM",
 "want": "Myanmar",
 "heard": "Nyanma",
+"score": 0.769
+},
+{
+"f": "x_v0fd01a_BZ",
+"c": "BZ",
+"want": "Belize",
+"heard": "beliefs.",
 "score": 0.769
 },
 {
@@ -8480,14 +6975,14 @@
 "f": "x_ve09473_CY",
 "c": "CY",
 "want": "Cyprus",
-"heard": "Cypress",
+"heard": "Cypress.",
 "score": 0.769
 },
 {
 "f": "x_v63ec26_AD",
 "c": "AD",
 "want": "Andorra",
-"heard": "Antora-",
+"heard": "Antora",
 "score": 0.769
 },
 {
@@ -8495,6 +6990,27 @@
 "c": "IE",
 "want": "Ireland",
 "heard": "Island.",
+"score": 0.769
+},
+{
+"f": "x_va6910d_CY",
+"c": "CY",
+"want": "Cyprus",
+"heard": "Cypress",
+"score": 0.769
+},
+{
+"f": "x_ve09473_IE",
+"c": "IE",
+"want": "Ireland",
+"heard": "Island.",
+"score": 0.769
+},
+{
+"f": "x_vc3c100_BF",
+"c": "BF",
+"want": "Burkina Faso",
+"heard": "Burkina Fossil.",
 "score": 0.769
 },
 {
@@ -8530,6 +7046,20 @@
 "c": "AD",
 "want": "Andorra",
 "heard": "and or",
+"score": 0.769
+},
+{
+"f": "x_vb205f7_BI",
+"c": "BI",
+"want": "Burundi",
+"heard": "Brindi.",
+"score": 0.769
+},
+{
+"f": "x_v4afa6e_IL",
+"c": "IL",
+"want": "Israel",
+"heard": "is real.",
 "score": 0.769
 },
 {
@@ -8589,11 +7119,32 @@
 "score": 0.778
 },
 {
+"f": "x_v7c5e32_WF",
+"c": "WF",
+"want": "Wallis and Futuna",
+"heard": "WALL-EZ & FUTUNER",
+"score": 0.778
+},
+{
+"f": "x_vfc99b9_XCA",
+"c": "XCA",
+"want": "Catalonia",
+"heard": "Hetalonia",
+"score": 0.778
+},
+{
 "f": "x_v4afa6e_BW",
 "c": "BW",
 "want": "Botswana",
 "heard": "bits wanna",
 "score": 0.778
+},
+{
+"f": "x_v076e94_IM",
+"c": "IM",
+"want": "Isle of Man",
+"heard": "Style of men.",
+"score": 0.783
 },
 {
 "f": "x_v668193_IM",
@@ -8603,11 +7154,11 @@
 "score": 0.783
 },
 {
-"f": "x_v668193_XOK",
-"c": "XOK",
-"want": "Orkney Islands",
-"heard": "Bookie Islands.",
-"score": 0.786
+"f": "x_vc3c100_XBL",
+"c": "XBL",
+"want": "Balearic Islands",
+"heard": "Valeric Highlands.",
+"score": 0.788
 },
 {
 "f": "x_va6910d_VC",
@@ -8631,6 +7182,13 @@
 "score": 0.8
 },
 {
+"f": "x_vd8f2ec_WS",
+"c": "WS",
+"want": "Samoa",
+"heard": "Samah",
+"score": 0.8
+},
+{
 "f": "x_va6910d_AO",
 "c": "AO",
 "want": "Angola",
@@ -8642,6 +7200,13 @@
 "c": "XGA",
 "want": "Galápagos Islands",
 "heard": "Jalapego's Islands.",
+"score": 0.8
+},
+{
+"f": "x_vfc99b9_QA",
+"c": "QA",
+"want": "Qatar",
+"heard": "Katar.",
 "score": 0.8
 },
 {
@@ -8666,10 +7231,17 @@
 "score": 0.8
 },
 {
+"f": "x_v63ec26_DM",
+"c": "DM",
+"want": "Dominica",
+"heard": "Minnica.",
+"score": 0.8
+},
+{
 "f": "x_vc3c100_MY",
 "c": "MY",
 "want": "Malaysia",
-"heard": "Malaica.",
+"heard": "Malayka.",
 "score": 0.8
 },
 {
@@ -8684,6 +7256,13 @@
 "c": "CG",
 "want": "Congo",
 "heard": "condo.",
+"score": 0.8
+},
+{
+"f": "x_vd8f2ec_KW",
+"c": "KW",
+"want": "Kuwait",
+"heard": "Wait",
 "score": 0.8
 },
 {
@@ -8729,10 +7308,24 @@
 "score": 0.8
 },
 {
+"f": "x_vb205f7_SD",
+"c": "SD",
+"want": "Sudan",
+"heard": "Sutan.",
+"score": 0.8
+},
+{
 "f": "x_vd8f2ec_ES",
 "c": "ES",
 "want": "Spain",
 "heard": "Swain!",
+"score": 0.8
+},
+{
+"f": "x_v909bf9_AO",
+"c": "AO",
+"want": "Angola",
+"heard": "and Golar.",
 "score": 0.8
 },
 {
@@ -8792,6 +7385,27 @@
 "score": 0.8
 },
 {
+"f": "x_v63ec26_JM",
+"c": "JM",
+"want": "Jamaica",
+"heard": "Chamaica.",
+"score": 0.8
+},
+{
+"f": "x_vfc99b9_XRN",
+"c": "XRN",
+"want": "Rapa Nui",
+"heard": "Ravanui.",
+"score": 0.8
+},
+{
+"f": "x_vb205f7_CG",
+"c": "CG",
+"want": "Congo",
+"heard": "conga",
+"score": 0.8
+},
+{
 "f": "x_vc3c100_OM",
 "c": "OM",
 "want": "Oman",
@@ -8809,7 +7423,7 @@
 "f": "x_v668193_KN",
 "c": "KN",
 "want": "Saint Kitts and Nevis",
-"heard": "Cenkits and Nevis",
+"heard": "Cenkits and Nevis.",
 "score": 0.8
 },
 {
@@ -8834,10 +7448,45 @@
 "score": 0.8
 },
 {
+"f": "x_ve09473_CV",
+"c": "CV",
+"want": "Cape Verde",
+"heard": "Kate Verde.",
+"score": 0.8
+},
+{
 "f": "x_v86bfc9_CG",
 "c": "CG",
 "want": "Congo",
 "heard": "Kongo!",
+"score": 0.8
+},
+{
+"f": "x_vb205f7_QA",
+"c": "QA",
+"want": "Qatar",
+"heard": "Katar",
+"score": 0.8
+},
+{
+"f": "x_v7c5e32_MD",
+"c": "MD",
+"want": "Moldova",
+"heard": "Moldover.",
+"score": 0.8
+},
+{
+"f": "x_vd8f2ec_TO",
+"c": "TO",
+"want": "Tonga",
+"heard": "Tonka!",
+"score": 0.8
+},
+{
+"f": "x_v909bf9_SD",
+"c": "SD",
+"want": "Sudan",
+"heard": "Sedan.",
 "score": 0.8
 },
 {
@@ -8883,6 +7532,13 @@
 "score": 0.8
 },
 {
+"f": "x_v63ec26_TL",
+"c": "TL",
+"want": "Timor-Leste",
+"heard": "T-Moleste.",
+"score": 0.8
+},
+{
 "f": "x_v076e94_CG",
 "c": "CG",
 "want": "Congo",
@@ -8908,6 +7564,13 @@
 "c": "AO",
 "want": "Angola",
 "heard": "and Golar.",
+"score": 0.8
+},
+{
+"f": "x_ve09473_TL",
+"c": "TL",
+"want": "Timor-Leste",
+"heard": "Timo List.",
 "score": 0.8
 },
 {
@@ -8998,15 +7661,8 @@
 "f": "x_v7c5e32_CI",
 "c": "CI",
 "want": "Côte d'Ivoire",
-"heard": "Haute d'Ivoire",
+"heard": "Haute D'Ivoire",
 "score": 0.815
-},
-{
-"f": "x_ve09473_NZ",
-"c": "NZ",
-"want": "New Zealand",
-"heard": "New sealant.",
-"score": 0.818
 },
 {
 "f": "x_va6910d_PR",
@@ -9030,17 +7686,10 @@
 "score": 0.824
 },
 {
-"f": "x_v7c5e32_XSC",
-"c": "XSC",
-"want": "Scotland",
-"heard": "Southland.",
-"score": 0.824
-},
-{
 "f": "x_v86bfc9_SZ",
 "c": "SZ",
 "want": "Eswatini",
-"heard": "a Swatini.",
+"heard": "A Swatini",
 "score": 0.824
 },
 {
@@ -9084,6 +7733,13 @@
 "want": "Belgium",
 "heard": "of Belgium.",
 "score": 0.824
+},
+{
+"f": "x_ve09473_XOK",
+"c": "XOK",
+"want": "Orkney Islands",
+"heard": "Hartney Islands.",
+"score": 0.828
 },
 {
 "f": "x_ve09473_PN",
@@ -9135,13 +7791,6 @@
 "score": 0.833
 },
 {
-"f": "x_vd8f2ec_GM",
-"c": "GM",
-"want": "Gambia",
-"heard": "Zambia",
-"score": 0.833
-},
-{
 "f": "x_v668193_NO",
 "c": "NO",
 "want": "Norway",
@@ -9156,10 +7805,10 @@
 "score": 0.833
 },
 {
-"f": "x_v0fd01a_RS",
-"c": "RS",
-"want": "Serbia",
-"heard": "Sebiya",
+"f": "x_v86bfc9_AD",
+"c": "AD",
+"want": "Andorra",
+"heard": "Andra.",
 "score": 0.833
 },
 {
@@ -9180,7 +7829,14 @@
 "f": "x_v909bf9_MW",
 "c": "MW",
 "want": "Malawi",
-"heard": "Malari",
+"heard": "Malari.",
+"score": 0.833
+},
+{
+"f": "x_v63ec26_MA",
+"c": "MA",
+"want": "Morocco",
+"heard": "Rocco.",
 "score": 0.833
 },
 {
@@ -9194,7 +7850,7 @@
 "f": "x_v7c5e32_MW",
 "c": "MW",
 "want": "Malawi",
-"heard": "Malari.",
+"heard": "Malari",
 "score": 0.833
 },
 {
@@ -9222,7 +7878,7 @@
 "f": "x_vc3c100_GM",
 "c": "GM",
 "want": "Gambia",
-"heard": "cambia.",
+"heard": "cambia",
 "score": 0.833
 },
 {
@@ -9275,6 +7931,13 @@
 "score": 0.833
 },
 {
+"f": "x_v0fd01a_NO",
+"c": "NO",
+"want": "Norway",
+"heard": "No way.",
+"score": 0.833
+},
+{
 "f": "x_vb205f7_AD",
 "c": "AD",
 "want": "Andorra",
@@ -9310,13 +7973,6 @@
 "score": 0.839
 },
 {
-"f": "x_v909bf9_NI",
-"c": "NI",
-"want": "Nicaragua",
-"heard": "Nicaraguer.",
-"score": 0.842
-},
-{
 "f": "x_vfc99b9_TT",
 "c": "TT",
 "want": "Trinidad and Tobago",
@@ -9345,6 +8001,13 @@
 "score": 0.846
 },
 {
+"f": "x_vb205f7_AX",
+"c": "AX",
+"want": "Åland Islands",
+"heard": "Allant Islands",
+"score": 0.846
+},
+{
 "f": "x_v668193_AX",
 "c": "AX",
 "want": "Åland Islands",
@@ -9369,7 +8032,7 @@
 "f": "x_v7c5e32_CC",
 "c": "CC",
 "want": "Cocos Islands",
-"heard": "Hokos Islands.",
+"heard": "Hokos Islands",
 "score": 0.846
 },
 {
@@ -9471,6 +8134,20 @@
 "score": 0.857
 },
 {
+"f": "x_v909bf9_NA",
+"c": "NA",
+"want": "Namibia",
+"heard": "Namibir.",
+"score": 0.857
+},
+{
+"f": "x_v4afa6e_MV",
+"c": "MV",
+"want": "Maldives",
+"heard": "Maldiv",
+"score": 0.857
+},
+{
 "f": "x_v63ec26_GD",
 "c": "GD",
 "want": "Grenada",
@@ -9495,14 +8172,14 @@
 "f": "x_v4afa6e_AX",
 "c": "AX",
 "want": "Åland Islands",
-"heard": "the land islands.",
+"heard": "the land islands",
 "score": 0.857
 },
 {
 "f": "x_vee0119_AI",
 "c": "AI",
 "want": "Anguilla",
-"heard": "Angula.",
+"heard": "Angula",
 "score": 0.857
 },
 {
@@ -9523,14 +8200,14 @@
 "f": "x_va6910d_XML",
 "c": "XML",
 "want": "Melilla",
-"heard": "Malilla.",
+"heard": "Malilla",
 "score": 0.857
 },
 {
 "f": "x_vb205f7_WF",
 "c": "WF",
 "want": "Wallis and Futuna",
-"heard": "Wollies & Futena.",
+"heard": "Wollies and Futena.",
 "score": 0.857
 },
 {
@@ -9538,6 +8215,13 @@
 "c": "GG",
 "want": "Guernsey",
 "heard": "gunsey",
+"score": 0.857
+},
+{
+"f": "x_v63ec26_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "Tunesia.",
 "score": 0.857
 },
 {
@@ -9600,7 +8284,7 @@
 "f": "x_v63ec26_LR",
 "c": "LR",
 "want": "Liberia",
-"heard": "Siberia",
+"heard": "Siberia.",
 "score": 0.857
 },
 {
@@ -9623,13 +8307,6 @@
 "want": "Northern Mariana Islands",
 "heard": "rather than Mariana Islands.",
 "score": 0.863
-},
-{
-"f": "x_v7c5e32_WF",
-"c": "WF",
-"want": "Wallis and Futuna",
-"heard": "Wallies and Futuners.",
-"score": 0.865
 },
 {
 "f": "x_va6910d_PN",
@@ -9677,7 +8354,7 @@
 "f": "x_vb205f7_PN",
 "c": "PN",
 "want": "Pitcairn Islands",
-"heard": "Pitkin Islands.",
+"heard": "Pitkin Islands",
 "score": 0.867
 },
 {
@@ -9716,10 +8393,10 @@
 "score": 0.875
 },
 {
-"f": "x_v909bf9_CO",
-"c": "CO",
-"want": "Colombia",
-"heard": "columbia",
+"f": "x_v909bf9_SZ",
+"c": "SZ",
+"want": "Eswatini",
+"heard": "Aswatini.",
 "score": 0.875
 },
 {
@@ -9733,7 +8410,14 @@
 "f": "x_vb205f7_XBL",
 "c": "XBL",
 "want": "Balearic Islands",
-"heard": "Billaric Islands.",
+"heard": "Billaric Islands",
+"score": 0.875
+},
+{
+"f": "x_v076e94_DM",
+"c": "DM",
+"want": "Dominica",
+"heard": "Domenica.",
 "score": 0.875
 },
 {
@@ -9768,7 +8452,7 @@
 "f": "x_vee0119_DM",
 "c": "DM",
 "want": "Dominica",
-"heard": "Domenica",
+"heard": "Domenica.",
 "score": 0.875
 },
 {
@@ -9786,6 +8470,13 @@
 "score": 0.875
 },
 {
+"f": "x_vfc99b9_DM",
+"c": "DM",
+"want": "Dominica",
+"heard": "Domenica.",
+"score": 0.875
+},
+{
 "f": "x_v7c5e32_CD",
 "c": "CD",
 "want": "DR Congo",
@@ -9798,6 +8489,13 @@
 "want": "Cameroon",
 "heard": "Camaroon!",
 "score": 0.875
+},
+{
+"f": "x_vfc99b9_SL",
+"c": "SL",
+"want": "Sierra Leone",
+"heard": "Sierra Livone",
+"score": 0.88
 },
 {
 "f": "x_v86bfc9_PN",
@@ -9828,10 +8526,17 @@
 "score": 0.889
 },
 {
+"f": "x_v0fd01a_XSB",
+"c": "XSB",
+"want": "Saba",
+"heard": "Sabah.",
+"score": 0.889
+},
+{
 "f": "x_va6910d_PS",
 "c": "PS",
 "want": "Palestine",
-"heard": "Halestine.",
+"heard": "Halestine",
 "score": 0.889
 },
 {
@@ -9933,24 +8638,17 @@
 "score": 0.897
 },
 {
-"f": "x_ve09473_XOK",
-"c": "XOK",
-"want": "Orkney Islands",
-"heard": "Harkney Islands.",
-"score": 0.897
+"f": "x_v86bfc9_DO",
+"c": "DO",
+"want": "Dominican Republic",
+"heard": "The Dominican Republic.",
+"score": 0.9
 },
 {
 "f": "x_vb205f7_XNC",
 "c": "XNC",
 "want": "Northern Cyprus",
 "heard": "Northern Cypress.",
-"score": 0.903
-},
-{
-"f": "x_v668193_XBL",
-"c": "XBL",
-"want": "Balearic Islands",
-"heard": "Valaric Islands.",
 "score": 0.903
 },
 {
@@ -10010,10 +8708,17 @@
 "score": 0.909
 },
 {
+"f": "x_v63ec26_RW",
+"c": "RW",
+"want": "Rwanda",
+"heard": "Randa",
+"score": 0.909
+},
+{
 "f": "x_v86bfc9_XWA",
 "c": "XWA",
 "want": "Wales",
-"heard": "Whales!",
+"heard": "Whales",
 "score": 0.909
 },
 {
@@ -10024,10 +8729,17 @@
 "score": 0.909
 },
 {
+"f": "x_v63ec26_XWA",
+"c": "XWA",
+"want": "Wales",
+"heard": "Whales",
+"score": 0.909
+},
+{
 "f": "x_v0fd01a_RW",
 "c": "RW",
 "want": "Rwanda",
-"heard": "RANDA.",
+"heard": "RANDA",
 "score": 0.909
 },
 {
@@ -10056,6 +8768,13 @@
 "c": "PG",
 "want": "Papua New Guinea",
 "heard": "Papiwa, New Guinea.",
+"score": 0.909
+},
+{
+"f": "x_vb205f7_XWA",
+"c": "XWA",
+"want": "Wales",
+"heard": "Whales",
 "score": 0.909
 },
 {
@@ -10090,7 +8809,7 @@
 "f": "x_v076e94_WF",
 "c": "WF",
 "want": "Wallis and Futuna",
-"heard": "Wollies and Futuna.",
+"heard": "Wollies & Futuna",
 "score": 0.914
 },
 {
@@ -10143,6 +8862,13 @@
 "score": 0.923
 },
 {
+"f": "x_v668193_LR",
+"c": "LR",
+"want": "Liberia",
+"heard": "Iberia",
+"score": 0.923
+},
+{
 "f": "x_v668193_XMD",
 "c": "XMD",
 "want": "Madeira",
@@ -10157,17 +8883,17 @@
 "score": 0.923
 },
 {
-"f": "x_v4afa6e_XMD",
+"f": "x_v076e94_XMD",
 "c": "XMD",
 "want": "Madeira",
 "heard": "Madera",
 "score": 0.923
 },
 {
-"f": "x_v86bfc9_AD",
-"c": "AD",
-"want": "Andorra",
-"heard": "ANDORA",
+"f": "x_v4afa6e_XMD",
+"c": "XMD",
+"want": "Madeira",
+"heard": "Madera",
 "score": 0.923
 },
 {
@@ -10258,7 +8984,14 @@
 "f": "x_vd8f2ec_BO",
 "c": "BO",
 "want": "Bolivia",
-"heard": "Olivia.",
+"heard": "Olivia",
+"score": 0.923
+},
+{
+"f": "x_v63ec26_XMD",
+"c": "XMD",
+"want": "Madeira",
+"heard": "Madera",
 "score": 0.923
 },
 {
@@ -10283,6 +9016,13 @@
 "score": 0.923
 },
 {
+"f": "x_v668193_BO",
+"c": "BO",
+"want": "Bolivia",
+"heard": "Olivia.",
+"score": 0.923
+},
+{
 "f": "x_v909bf9_AE",
 "c": "AE",
 "want": "United Arab Emirates",
@@ -10297,18 +9037,18 @@
 "score": 0.929
 },
 {
+"f": "x_v668193_XOK",
+"c": "XOK",
+"want": "Orkney Islands",
+"heard": "or key islands.",
+"score": 0.929
+},
+{
 "f": "x_vb205f7_XOK",
 "c": "XOK",
 "want": "Orkney Islands",
 "heard": "Ockney Islands.",
 "score": 0.929
-},
-{
-"f": "x_v4afa6e_PK",
-"c": "PK",
-"want": "Pakistan",
-"heard": "Akistan.",
-"score": 0.933
 },
 {
 "f": "x_v0fd01a_CM",
@@ -10335,7 +9075,7 @@
 "f": "x_vfc99b9_SB",
 "c": "SB",
 "want": "Solomon Islands",
-"heard": "Salomon Islands.",
+"heard": "Salomon Islands",
 "score": 0.933
 },
 {
@@ -10346,10 +9086,38 @@
 "score": 0.933
 },
 {
+"f": "x_vc3c100_BO",
+"c": "BO",
+"want": "Bolivia",
+"heard": "Bolivian.",
+"score": 0.933
+},
+{
+"f": "x_v909bf9_BS",
+"c": "BS",
+"want": "Bahamas",
+"heard": "Baharmas.",
+"score": 0.933
+},
+{
 "f": "x_v668193_CM",
 "c": "CM",
 "want": "Cameroon",
 "heard": "Cameron.",
+"score": 0.933
+},
+{
+"f": "x_v668193_XBL",
+"c": "XBL",
+"want": "Balearic Islands",
+"heard": "Alaric Islands.",
+"score": 0.933
+},
+{
+"f": "x_ve09473_PK",
+"c": "PK",
+"want": "Pakistan",
+"heard": "Akistan.",
 "score": 0.933
 },
 {
@@ -10388,10 +9156,24 @@
 "score": 0.933
 },
 {
+"f": "x_v668193_XSC",
+"c": "XSC",
+"want": "Scotland",
+"heard": "Sotland.",
+"score": 0.933
+},
+{
+"f": "x_v0fd01a_CD",
+"c": "CD",
+"want": "DR Congo",
+"heard": "D.R. Congo.",
+"score": 0.941
+},
+{
 "f": "x_v63ec26_XGA",
 "c": "XGA",
 "want": "Galápagos Islands",
-"heard": "Galapagos Islands.",
+"heard": "Galapagos Islands",
 "score": 0.941
 },
 {
@@ -10521,13 +9303,6 @@
 "score": 0.96
 },
 {
-"f": "x_vb205f7_AX",
-"c": "AX",
-"want": "Åland Islands",
-"heard": "Aland Islands.",
-"score": 0.96
-},
-{
 "f": "x_ve09473_LI",
 "c": "LI",
 "want": "Liechtenstein",
@@ -10605,6 +9380,13 @@
 "score": 0.97
 },
 {
+"f": "x_va6910d_GQ",
+"c": "GQ",
+"want": "Equatorial Guinea",
+"heard": "Quatorial Guinea",
+"score": 0.97
+},
+{
 "f": "x_v63ec26_WF",
 "c": "WF",
 "want": "Wallis and Futuna",
@@ -10616,13 +9398,6 @@
 "c": "VI",
 "want": "US Virgin Islands",
 "heard": "U.S. Virgin Islands",
-"score": 0.971
-},
-{
-"f": "x_vee0119_VI",
-"c": "VI",
-"want": "US Virgin Islands",
-"heard": "U.S. Virgin Islands.",
 "score": 0.971
 },
 {
@@ -10640,7 +9415,14 @@
 "score": 0.971
 },
 {
-"f": "x_v668193_VI",
+"f": "x_v63ec26_VI",
+"c": "VI",
+"want": "US Virgin Islands",
+"heard": "U.S. Virgin Islands",
+"score": 0.971
+},
+{
+"f": "x_v4afa6e_VI",
 "c": "VI",
 "want": "US Virgin Islands",
 "heard": "U.S. Virgin Islands",
@@ -10692,7 +9474,7 @@
 "f": "x_v909bf9_BY",
 "c": "BY",
 "want": "Belarus",
-"heard": "Belarus.",
+"heard": "Belarus",
 "score": 1.0
 },
 {
@@ -10706,14 +9488,14 @@
 "f": "x_v909bf9_FJ",
 "c": "FJ",
 "want": "Fiji",
-"heard": "Fiji.",
+"heard": "Fiji",
 "score": 1.0
 },
 {
 "f": "x_v909bf9_GL",
 "c": "GL",
 "want": "Greenland",
-"heard": "Greenland",
+"heard": "Greenland.",
 "score": 1.0
 },
 {
@@ -10801,6 +9583,13 @@
 "score": 1.0
 },
 {
+"f": "x_v4afa6e_BB",
+"c": "BB",
+"want": "Barbados",
+"heard": "Barbados.",
+"score": 1.0
+},
+{
 "f": "x_v4afa6e_CH",
 "c": "CH",
 "want": "Switzerland",
@@ -10819,6 +9608,20 @@
 "c": "KH",
 "want": "Cambodia",
 "heard": "Cambodia",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_MG",
+"c": "MG",
+"want": "Madagascar",
+"heard": "Madagascar",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_MU",
+"c": "MU",
+"want": "Mauritius",
+"heard": "Mauritius",
 "score": 1.0
 },
 {
@@ -10895,7 +9698,7 @@
 "f": "x_va6910d_FM",
 "c": "FM",
 "want": "Micronesia",
-"heard": "Micronesia",
+"heard": "Micronesia.",
 "score": 1.0
 },
 {
@@ -10924,6 +9727,13 @@
 "c": "KY",
 "want": "Cayman Islands",
 "heard": "Cayman Islands.",
+"score": 1.0
+},
+{
+"f": "x_va6910d_LY",
+"c": "LY",
+"want": "Libya",
+"heard": "Libya",
 "score": 1.0
 },
 {
@@ -11007,7 +9817,7 @@
 "f": "x_vee0119_ET",
 "c": "ET",
 "want": "Ethiopia",
-"heard": "Ethiopia",
+"heard": "Ethiopia.",
 "score": 1.0
 },
 {
@@ -11029,13 +9839,6 @@
 "c": "KM",
 "want": "Comoros",
 "heard": "Comoros.",
-"score": 1.0
-},
-{
-"f": "x_vee0119_LR",
-"c": "LR",
-"want": "Liberia",
-"heard": "Liberia",
 "score": 1.0
 },
 {
@@ -11077,14 +9880,14 @@
 "f": "x_vee0119_SS",
 "c": "SS",
 "want": "South Sudan",
-"heard": "South Sudan",
+"heard": "South Sudan.",
 "score": 1.0
 },
 {
 "f": "x_vee0119_XSO",
 "c": "XSO",
 "want": "Somaliland",
-"heard": "Somaliland",
+"heard": "Somaliland.",
 "score": 1.0
 },
 {
@@ -11242,6 +10045,13 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_FI",
+"c": "FI",
+"want": "Finland",
+"heard": "Finland.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_GI",
 "c": "GI",
 "want": "Gibraltar",
@@ -11249,10 +10059,24 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_IS",
+"c": "IS",
+"want": "Iceland",
+"heard": "Iceland.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_KP",
 "c": "KP",
 "want": "North Korea",
 "heard": "North Korea.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_LT",
+"c": "LT",
+"want": "Lithuania",
+"heard": "Lithuania.",
 "score": 1.0
 },
 {
@@ -11266,7 +10090,7 @@
 "f": "x_ve09473_MY",
 "c": "MY",
 "want": "Malaysia",
-"heard": "Malaysia",
+"heard": "Malaysia!",
 "score": 1.0
 },
 {
@@ -11274,6 +10098,13 @@
 "c": "PS",
 "want": "Palestine",
 "heard": "Palestine.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_SD",
+"c": "SD",
+"want": "Sudan",
+"heard": "Sudan",
 "score": 1.0
 },
 {
@@ -11309,6 +10140,13 @@
 "c": "BA",
 "want": "Bosnia & Herzegovina",
 "heard": "Bosnia and Herzegovina.",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_BO",
+"c": "BO",
+"want": "Bolivia",
+"heard": "Bolivia.",
 "score": 1.0
 },
 {
@@ -11371,7 +10209,7 @@
 "f": "x_v63ec26_ME",
 "c": "ME",
 "want": "Montenegro",
-"heard": "Montenegro.",
+"heard": "Montenegro",
 "score": 1.0
 },
 {
@@ -11379,6 +10217,13 @@
 "c": "MT",
 "want": "Malta",
 "heard": "Malta.",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_NI",
+"c": "NI",
+"want": "Nicaragua",
+"heard": "Nicaragua.",
 "score": 1.0
 },
 {
@@ -11434,7 +10279,7 @@
 "f": "x_v86bfc9_BZ",
 "c": "BZ",
 "want": "Belize",
-"heard": "Belize.",
+"heard": "Belize!",
 "score": 1.0
 },
 {
@@ -11442,13 +10287,6 @@
 "c": "CO",
 "want": "Colombia",
 "heard": "Colombia.",
-"score": 1.0
-},
-{
-"f": "x_v86bfc9_DO",
-"c": "DO",
-"want": "Dominican Republic",
-"heard": "Dominican Republic.",
 "score": 1.0
 },
 {
@@ -11470,6 +10308,13 @@
 "c": "JE",
 "want": "Jersey",
 "heard": "Jersey",
+"score": 1.0
+},
+{
+"f": "x_v86bfc9_LV",
+"c": "LV",
+"want": "Latvia",
+"heard": "Latvia",
 "score": 1.0
 },
 {
@@ -11522,6 +10367,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_BD",
+"c": "BD",
+"want": "Bangladesh",
+"heard": "Bangladesh.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_BR",
 "c": "BR",
 "want": "Brazil",
@@ -11571,6 +10423,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_SR",
+"c": "SR",
+"want": "Suriname",
+"heard": "Suriname.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_US",
 "c": "US",
 "want": "United States",
@@ -11613,10 +10472,17 @@
 "score": 1.0
 },
 {
+"f": "x_v076e94_CU",
+"c": "CU",
+"want": "Cuba",
+"heard": "Cuba.",
+"score": 1.0
+},
+{
 "f": "x_v076e94_EC",
 "c": "EC",
 "want": "Ecuador",
-"heard": "Ecuador.",
+"heard": "Ecuador",
 "score": 1.0
 },
 {
@@ -11711,6 +10577,13 @@
 "score": 1.0
 },
 {
+"f": "x_v076e94_YE",
+"c": "YE",
+"want": "Yemen",
+"heard": "Yemen.",
+"score": 1.0
+},
+{
 "f": "x_vb205f7_AQ",
 "c": "AQ",
 "want": "Antarctica",
@@ -11721,7 +10594,7 @@
 "f": "x_vb205f7_BF",
 "c": "BF",
 "want": "Burkina Faso",
-"heard": "Burkina Faso.",
+"heard": "Burkina Faso",
 "score": 1.0
 },
 {
@@ -11750,6 +10623,13 @@
 "c": "GH",
 "want": "Ghana",
 "heard": "Ghana.",
+"score": 1.0
+},
+{
+"f": "x_vb205f7_HN",
+"c": "HN",
+"want": "Honduras",
+"heard": "Honduras",
 "score": 1.0
 },
 {
@@ -11805,7 +10685,7 @@
 "f": "x_vb205f7_XBC",
 "c": "XBC",
 "want": "British Columbia",
-"heard": "British Columbia.",
+"heard": "British Columbia",
 "score": 1.0
 },
 {
@@ -11813,6 +10693,13 @@
 "c": "XML",
 "want": "Melilla",
 "heard": "Melilla",
+"score": 1.0
+},
+{
+"f": "x_vb205f7_XSR",
+"c": "XSR",
+"want": "Sardinia",
+"heard": "Sardinia",
 "score": 1.0
 },
 {
@@ -11904,6 +10791,13 @@
 "c": "ZM",
 "want": "Zambia",
 "heard": "Zambia.",
+"score": 1.0
+},
+{
+"f": "x_v7c5e32_BH",
+"c": "BH",
+"want": "Bahrain",
+"heard": "Bahrain",
 "score": 1.0
 },
 {
@@ -12029,7 +10923,7 @@
 "f": "x_vd8f2ec_CH",
 "c": "CH",
 "want": "Switzerland",
-"heard": "Switzerland!",
+"heard": "Switzerland.",
 "score": 1.0
 },
 {
@@ -12068,6 +10962,13 @@
 "score": 1.0
 },
 {
+"f": "x_vd8f2ec_MU",
+"c": "MU",
+"want": "Mauritius",
+"heard": "Mauritius!",
+"score": 1.0
+},
+{
 "f": "x_vd8f2ec_NL",
 "c": "NL",
 "want": "Netherlands",
@@ -12089,6 +10990,13 @@
 "score": 1.0
 },
 {
+"f": "x_vd8f2ec_UG",
+"c": "UG",
+"want": "Uganda",
+"heard": "Uganda",
+"score": 1.0
+},
+{
 "f": "x_vd8f2ec_XHI",
 "c": "XHI",
 "want": "Hawaii",
@@ -12103,10 +11011,17 @@
 "score": 1.0
 },
 {
+"f": "x_v668193_CA",
+"c": "CA",
+"want": "Canada",
+"heard": "Canada.",
+"score": 1.0
+},
+{
 "f": "x_v668193_CR",
 "c": "CR",
 "want": "Costa Rica",
-"heard": "Costa Rica.",
+"heard": "Costa Rica",
 "score": 1.0
 },
 {
@@ -12138,6 +11053,13 @@
 "score": 1.0
 },
 {
+"f": "x_v668193_LY",
+"c": "LY",
+"want": "Libya",
+"heard": "Libya",
+"score": 1.0
+},
+{
 "f": "x_v668193_MP",
 "c": "MP",
 "want": "Northern Mariana Islands",
@@ -12152,6 +11074,20 @@
 "score": 1.0
 },
 {
+"f": "x_v668193_PA",
+"c": "PA",
+"want": "Panama",
+"heard": "Panama.",
+"score": 1.0
+},
+{
+"f": "x_v668193_PY",
+"c": "PY",
+"want": "Paraguay",
+"heard": "Paraguay.",
+"score": 1.0
+},
+{
 "f": "x_v668193_TT",
 "c": "TT",
 "want": "Trinidad and Tobago",
@@ -12162,7 +11098,21 @@
 "f": "x_v668193_VG",
 "c": "VG",
 "want": "British Virgin Islands",
-"heard": "British Virgin Islands",
+"heard": "British Virgin Islands.",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_AL",
+"c": "AL",
+"want": "Albania",
+"heard": "Albania",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_BB",
+"c": "BB",
+"want": "Barbados",
+"heard": "Barbados.",
 "score": 1.0
 },
 {
@@ -12180,10 +11130,31 @@
 "score": 1.0
 },
 {
+"f": "x_v909bf9_CY",
+"c": "CY",
+"want": "Cyprus",
+"heard": "Cyprus",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_ER",
+"c": "ER",
+"want": "Eritrea",
+"heard": "Eritrea.",
+"score": 1.0
+},
+{
 "f": "x_v909bf9_GW",
 "c": "GW",
 "want": "Guinea-Bissau",
 "heard": "Guinea Bissau!",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_IN",
+"c": "IN",
+"want": "India",
+"heard": "India",
 "score": 1.0
 },
 {
@@ -12226,6 +11197,13 @@
 "c": "AU",
 "want": "Australia",
 "heard": "Australia",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_BJ",
+"c": "BJ",
+"want": "Benin",
+"heard": "Benin.",
 "score": 1.0
 },
 {
@@ -12397,13 +11375,6 @@
 "score": 1.0
 },
 {
-"f": "x_va6910d_TL",
-"c": "TL",
-"want": "Timor-Leste",
-"heard": "Timor-Leste.",
-"score": 1.0
-},
-{
 "f": "x_vee0119_AF",
 "c": "AF",
 "want": "Afghanistan",
@@ -12439,6 +11410,13 @@
 "score": 1.0
 },
 {
+"f": "x_vee0119_FR",
+"c": "FR",
+"want": "France",
+"heard": "France",
+"score": 1.0
+},
+{
 "f": "x_vee0119_GR",
 "c": "GR",
 "want": "Greece",
@@ -12450,6 +11428,13 @@
 "c": "JP",
 "want": "Japan",
 "heard": "Japan",
+"score": 1.0
+},
+{
+"f": "x_vee0119_LA",
+"c": "LA",
+"want": "Laos",
+"heard": "Laos",
 "score": 1.0
 },
 {
@@ -12506,6 +11491,13 @@
 "c": "XCR",
 "want": "Crimea",
 "heard": "Crimea",
+"score": 1.0
+},
+{
+"f": "x_vee0119_XRN",
+"c": "XRN",
+"want": "Rapa Nui",
+"heard": "Rapa Nui.",
 "score": 1.0
 },
 {
@@ -12635,6 +11627,13 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_BO",
+"c": "BO",
+"want": "Bolivia",
+"heard": "Bolivia.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_CG",
 "c": "CG",
 "want": "Congo",
@@ -12677,6 +11676,20 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_MT",
+"c": "MT",
+"want": "Malta",
+"heard": "Malta",
+"score": 1.0
+},
+{
+"f": "x_ve09473_NI",
+"c": "NI",
+"want": "Nicaragua",
+"heard": "Nicaragua.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_PH",
 "c": "PH",
 "want": "Philippines",
@@ -12698,10 +11711,24 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_TH",
+"c": "TH",
+"want": "Thailand",
+"heard": "Thailand.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_UA",
 "c": "UA",
 "want": "Ukraine",
 "heard": "Ukraine.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_XSC",
+"c": "XSC",
+"want": "Scotland",
+"heard": "Scotland.",
 "score": 1.0
 },
 {
@@ -12758,6 +11785,13 @@
 "c": "SG",
 "want": "Singapore",
 "heard": "Singapore",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_SY",
+"c": "SY",
+"want": "Syria",
+"heard": "Syria",
 "score": 1.0
 },
 {
@@ -12835,6 +11869,13 @@
 "c": "IO",
 "want": "British Indian Ocean Territory",
 "heard": "British Indian Ocean Territory�",
+"score": 1.0
+},
+{
+"f": "x_v86bfc9_KI",
+"c": "KI",
+"want": "Kiribati",
+"heard": "Kiribati.",
 "score": 1.0
 },
 {
@@ -12971,6 +12012,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_PE",
+"c": "PE",
+"want": "Peru",
+"heard": "Peru.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_TC",
 "c": "TC",
 "want": "Turks and Caicos Islands",
@@ -13006,6 +12054,13 @@
 "score": 1.0
 },
 {
+"f": "x_v076e94_BT",
+"c": "BT",
+"want": "Bhutan",
+"heard": "Bhutan.",
+"score": 1.0
+},
+{
 "f": "x_v076e94_DJ",
 "c": "DJ",
 "want": "Djibouti",
@@ -13017,6 +12072,13 @@
 "c": "EU",
 "want": "European Union",
 "heard": "European Union",
+"score": 1.0
+},
+{
+"f": "x_v076e94_HN",
+"c": "HN",
+"want": "Honduras",
+"heard": "Honduras",
 "score": 1.0
 },
 {
@@ -13097,10 +12159,24 @@
 "score": 1.0
 },
 {
+"f": "x_vb205f7_BN",
+"c": "BN",
+"want": "Brunei",
+"heard": "Brunei.",
+"score": 1.0
+},
+{
 "f": "x_vb205f7_CF",
 "c": "CF",
 "want": "Central African Republic",
 "heard": "Central African Republic.",
+"score": 1.0
+},
+{
+"f": "x_vb205f7_EG",
+"c": "EG",
+"want": "Egypt",
+"heard": "Egypt.",
 "score": 1.0
 },
 {
@@ -13213,6 +12289,13 @@
 "c": "DM",
 "want": "Dominica",
 "heard": "Dominica.",
+"score": 1.0
+},
+{
+"f": "x_vc3c100_FJ",
+"c": "FJ",
+"want": "Fiji",
+"heard": "Fiji.",
 "score": 1.0
 },
 {
@@ -13349,6 +12432,13 @@
 "score": 1.0
 },
 {
+"f": "x_v7c5e32_MU",
+"c": "MU",
+"want": "Mauritius",
+"heard": "Mauritius",
+"score": 1.0
+},
+{
 "f": "x_v7c5e32_NL",
 "c": "NL",
 "want": "Netherlands",
@@ -13360,6 +12450,13 @@
 "c": "PK",
 "want": "Pakistan",
 "heard": "Pakistan",
+"score": 1.0
+},
+{
+"f": "x_v7c5e32_TJ",
+"c": "TJ",
+"want": "Tajikistan",
+"heard": "Tajikistan.",
 "score": 1.0
 },
 {
@@ -13576,7 +12673,7 @@
 "f": "x_v909bf9_ME",
 "c": "ME",
 "want": "Montenegro",
-"heard": "Montenegro.",
+"heard": "Montenegro",
 "score": 1.0
 },
 {
@@ -13584,6 +12681,13 @@
 "c": "PH",
 "want": "Philippines",
 "heard": "Philippines",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_RU",
+"c": "RU",
+"want": "Russia",
+"heard": "Russia",
 "score": 1.0
 },
 {
@@ -13611,7 +12715,7 @@
 "f": "x_v909bf9_XSC",
 "c": "XSC",
 "want": "Scotland",
-"heard": "Scotland.",
+"heard": "Scotland",
 "score": 1.0
 },
 {
@@ -13660,14 +12764,21 @@
 "f": "x_v4afa6e_HU",
 "c": "HU",
 "want": "Hungary",
-"heard": "Hungary.",
+"heard": "Hungary",
 "score": 1.0
 },
 {
 "f": "x_v4afa6e_JE",
 "c": "JE",
 "want": "Jersey",
-"heard": "Jersey.",
+"heard": "Jersey",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_KW",
+"c": "KW",
+"want": "Kuwait",
+"heard": "Kuwait.",
 "score": 1.0
 },
 {
@@ -13751,7 +12862,7 @@
 "f": "x_va6910d_GE",
 "c": "GE",
 "want": "Georgia",
-"heard": "Georgia.",
+"heard": "Georgia",
 "score": 1.0
 },
 {
@@ -13759,6 +12870,13 @@
 "c": "IO",
 "want": "British Indian Ocean Territory",
 "heard": "British Indian Ocean Territory.",
+"score": 1.0
+},
+{
+"f": "x_va6910d_KI",
+"c": "KI",
+"want": "Kiribati",
+"heard": "Kiribati",
 "score": 1.0
 },
 {
@@ -13786,7 +12904,7 @@
 "f": "x_va6910d_PL",
 "c": "PL",
 "want": "Poland",
-"heard": "Poland.",
+"heard": "Poland",
 "score": 1.0
 },
 {
@@ -13794,6 +12912,13 @@
 "c": "SA",
 "want": "Saudi Arabia",
 "heard": "Saudi Arabia",
+"score": 1.0
+},
+{
+"f": "x_va6910d_SR",
+"c": "SR",
+"want": "Suriname",
+"heard": "Suriname.",
 "score": 1.0
 },
 {
@@ -13828,7 +12953,7 @@
 "f": "x_vee0119_AW",
 "c": "AW",
 "want": "Aruba",
-"heard": "Aruba.",
+"heard": "Aruba",
 "score": 1.0
 },
 {
@@ -13849,7 +12974,7 @@
 "f": "x_vee0119_EC",
 "c": "EC",
 "want": "Ecuador",
-"heard": "Ecuador.",
+"heard": "Ecuador",
 "score": 1.0
 },
 {
@@ -13888,6 +13013,13 @@
 "score": 1.0
 },
 {
+"f": "x_vee0119_MQ",
+"c": "MQ",
+"want": "Martinique",
+"heard": "Martinique",
+"score": 1.0
+},
+{
 "f": "x_vee0119_NE",
 "c": "NE",
 "want": "Niger",
@@ -13920,6 +13052,13 @@
 "c": "TC",
 "want": "Turks and Caicos Islands",
 "heard": "Turks and Caicos Islands.",
+"score": 1.0
+},
+{
+"f": "x_vee0119_VI",
+"c": "VI",
+"want": "US Virgin Islands",
+"heard": "US Virgin Islands",
 "score": 1.0
 },
 {
@@ -13976,6 +13115,13 @@
 "c": "EU",
 "want": "European Union",
 "heard": "European Union.",
+"score": 1.0
+},
+{
+"f": "x_v0fd01a_GH",
+"c": "GH",
+"want": "Ghana",
+"heard": "Ghana.",
 "score": 1.0
 },
 {
@@ -14049,6 +13195,13 @@
 "score": 1.0
 },
 {
+"f": "x_v0fd01a_XML",
+"c": "XML",
+"want": "Melilla",
+"heard": "Melilla.",
+"score": 1.0
+},
+{
 "f": "x_v0fd01a_XSR",
 "c": "XSR",
 "want": "Sardinia",
@@ -14060,6 +13213,13 @@
 "c": "AZ",
 "want": "Azerbaijan",
 "heard": "Azerbaijan.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_BN",
+"c": "BN",
+"want": "Brunei",
+"heard": "Brunei.",
 "score": 1.0
 },
 {
@@ -14094,7 +13254,14 @@
 "f": "x_ve09473_MS",
 "c": "MS",
 "want": "Montserrat",
-"heard": "Montserrat.",
+"heard": "Montserrat",
+"score": 1.0
+},
+{
+"f": "x_ve09473_NG",
+"c": "NG",
+"want": "Nigeria",
+"heard": "Nigeria",
 "score": 1.0
 },
 {
@@ -14108,7 +13275,7 @@
 "f": "x_ve09473_SM",
 "c": "SM",
 "want": "San Marino",
-"heard": "San Marino.",
+"heard": "San Marino",
 "score": 1.0
 },
 {
@@ -14119,10 +13286,24 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_ZM",
+"c": "ZM",
+"want": "Zambia",
+"heard": "Zambia",
+"score": 1.0
+},
+{
 "f": "x_v63ec26_AS",
 "c": "AS",
 "want": "American Samoa",
 "heard": "American Samoa",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_BH",
+"c": "BH",
+"want": "Bahrain",
+"heard": "Bahrain.",
 "score": 1.0
 },
 {
@@ -14182,6 +13363,13 @@
 "score": 1.0
 },
 {
+"f": "x_v63ec26_MZ",
+"c": "MZ",
+"want": "Mozambique",
+"heard": "Mozambique.",
+"score": 1.0
+},
+{
 "f": "x_v63ec26_NZ",
 "c": "NZ",
 "want": "New Zealand",
@@ -14220,7 +13408,7 @@
 "f": "x_v63ec26_XBQ",
 "c": "XBQ",
 "want": "Basque Country",
-"heard": "Basque Country.",
+"heard": "Basque Country",
 "score": 1.0
 },
 {
@@ -14234,7 +13422,7 @@
 "f": "x_v63ec26_XTR",
 "c": "XTR",
 "want": "Transnistria",
-"heard": "Transnistria.",
+"heard": "Transnistria",
 "score": 1.0
 },
 {
@@ -14311,7 +13499,7 @@
 "f": "x_v86bfc9_PK",
 "c": "PK",
 "want": "Pakistan",
-"heard": "Pakistan.",
+"heard": "Pakistan",
 "score": 1.0
 },
 {
@@ -14325,7 +13513,7 @@
 "f": "x_v86bfc9_TJ",
 "c": "TJ",
 "want": "Tajikistan",
-"heard": "Tajikistan.",
+"heard": "Tajikistan",
 "score": 1.0
 },
 {
@@ -14382,6 +13570,13 @@
 "c": "IC",
 "want": "Canary Islands",
 "heard": "Canary Islands.",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_JM",
+"c": "JM",
+"want": "Jamaica",
+"heard": "Jamaica",
 "score": 1.0
 },
 {
@@ -14444,7 +13639,7 @@
 "f": "x_v076e94_ET",
 "c": "ET",
 "want": "Ethiopia",
-"heard": "Ethiopia",
+"heard": "Ethiopia.",
 "score": 1.0
 },
 {
@@ -14542,7 +13737,7 @@
 "f": "x_vb205f7_CV",
 "c": "CV",
 "want": "Cape Verde",
-"heard": "Cape Verde.",
+"heard": "Cape Verde",
 "score": 1.0
 },
 {
@@ -14591,7 +13786,7 @@
 "f": "x_vb205f7_RO",
 "c": "RO",
 "want": "Romania",
-"heard": "Romania.",
+"heard": "Romania",
 "score": 1.0
 },
 {
@@ -14606,6 +13801,13 @@
 "c": "VN",
 "want": "Vietnam",
 "heard": "Vietnam",
+"score": 1.0
+},
+{
+"f": "x_vb205f7_XCR",
+"c": "XCR",
+"want": "Crimea",
+"heard": "Crimea.",
 "score": 1.0
 },
 {
@@ -14630,10 +13832,10 @@
 "score": 1.0
 },
 {
-"f": "x_vc3c100_BW",
-"c": "BW",
-"want": "Botswana",
-"heard": "Botswana.",
+"f": "x_vc3c100_BG",
+"c": "BG",
+"want": "Bulgaria",
+"heard": "Bulgaria.",
 "score": 1.0
 },
 {
@@ -14644,17 +13846,10 @@
 "score": 1.0
 },
 {
-"f": "x_vc3c100_FI",
-"c": "FI",
-"want": "Finland",
-"heard": "Finland.",
-"score": 1.0
-},
-{
 "f": "x_vc3c100_KP",
 "c": "KP",
 "want": "North Korea",
-"heard": "North Korea.",
+"heard": "NORTH KOREA",
 "score": 1.0
 },
 {
@@ -14669,6 +13864,13 @@
 "c": "PS",
 "want": "Palestine",
 "heard": "Palestine",
+"score": 1.0
+},
+{
+"f": "x_vc3c100_SD",
+"c": "SD",
+"want": "Sudan",
+"heard": "Sudan.",
 "score": 1.0
 },
 {
@@ -14700,6 +13902,13 @@
 "score": 1.0
 },
 {
+"f": "x_v7c5e32_BO",
+"c": "BO",
+"want": "Bolivia",
+"heard": "Bolivia",
+"score": 1.0
+},
+{
 "f": "x_v7c5e32_CX",
 "c": "CX",
 "want": "Christmas Island",
@@ -14717,7 +13926,7 @@
 "f": "x_v7c5e32_GB",
 "c": "GB",
 "want": "United Kingdom",
-"heard": "United Kingdom.",
+"heard": "United Kingdom",
 "score": 1.0
 },
 {
@@ -14738,7 +13947,7 @@
 "f": "x_v7c5e32_NI",
 "c": "NI",
 "want": "Nicaragua",
-"heard": "Nicaragua.",
+"heard": "Nicaragua",
 "score": 1.0
 },
 {
@@ -14753,6 +13962,13 @@
 "c": "RU",
 "want": "Russia",
 "heard": "Russia.",
+"score": 1.0
+},
+{
+"f": "x_v7c5e32_SN",
+"c": "SN",
+"want": "Senegal",
+"heard": "Senegal.",
 "score": 1.0
 },
 {
@@ -14801,7 +14017,7 @@
 "f": "x_vd8f2ec_HU",
 "c": "HU",
 "want": "Hungary",
-"heard": "Hungary.",
+"heard": "Hungary",
 "score": 1.0
 },
 {
@@ -14816,6 +14032,13 @@
 "c": "SG",
 "want": "Singapore",
 "heard": "Singapore",
+"score": 1.0
+},
+{
+"f": "x_vd8f2ec_SY",
+"c": "SY",
+"want": "Syria",
+"heard": "Syria.",
 "score": 1.0
 },
 {
@@ -14913,7 +14136,7 @@
 "f": "x_v668193_SR",
 "c": "SR",
 "want": "Suriname",
-"heard": "Suriname.",
+"heard": "Suriname",
 "score": 1.0
 },
 {
@@ -14934,7 +14157,7 @@
 "f": "x_v668193_XSI",
 "c": "XSI",
 "want": "Sicily",
-"heard": "Sicily",
+"heard": "Sicily.",
 "score": 1.0
 },
 {
@@ -14980,17 +14203,17 @@
 "score": 1.0
 },
 {
+"f": "x_v909bf9_LY",
+"c": "LY",
+"want": "Libya",
+"heard": "Libya",
+"score": 1.0
+},
+{
 "f": "x_v909bf9_PY",
 "c": "PY",
 "want": "Paraguay",
 "heard": "Paraguay",
-"score": 1.0
-},
-{
-"f": "x_v909bf9_SZ",
-"c": "SZ",
-"want": "Eswatini",
-"heard": "Eswatini.",
 "score": 1.0
 },
 {
@@ -15344,6 +14567,13 @@
 "score": 1.0
 },
 {
+"f": "x_vee0119_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "Tunisia",
+"score": 1.0
+},
+{
 "f": "x_vee0119_VA",
 "c": "VA",
 "want": "Vatican City",
@@ -15449,6 +14679,13 @@
 "score": 1.0
 },
 {
+"f": "x_v0fd01a_NI",
+"c": "NI",
+"want": "Nicaragua",
+"heard": "Nicaragua.",
+"score": 1.0
+},
+{
 "f": "x_v0fd01a_PH",
 "c": "PH",
 "want": "Philippines",
@@ -15547,10 +14784,24 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_LV",
+"c": "LV",
+"want": "Latvia",
+"heard": "Latvia",
+"score": 1.0
+},
+{
 "f": "x_ve09473_SG",
 "c": "SG",
 "want": "Singapore",
 "heard": "Singapore.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_SY",
+"c": "SY",
+"want": "Syria",
+"heard": "Syria.",
 "score": 1.0
 },
 {
@@ -15565,6 +14816,13 @@
 "c": "XCA",
 "want": "Catalonia",
 "heard": "Catalonia.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_XNT",
+"c": "XNT",
+"want": "NATO",
+"heard": "NATO.",
 "score": 1.0
 },
 {
@@ -15764,13 +15022,6 @@
 "score": 1.0
 },
 {
-"f": "x_v86bfc9_MQ",
-"c": "MQ",
-"want": "Martinique",
-"heard": "Martinique",
-"score": 1.0
-},
-{
 "f": "x_v86bfc9_NE",
 "c": "NE",
 "want": "Niger",
@@ -15827,10 +15078,24 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_BF",
+"c": "BF",
+"want": "Burkina Faso",
+"heard": "Burkina Faso.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_BT",
 "c": "BT",
 "want": "Bhutan",
 "heard": "Bhutan.",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_DJ",
+"c": "DJ",
+"want": "Djibouti",
+"heard": "Djibouti.",
 "score": 1.0
 },
 {
@@ -15908,6 +15173,13 @@
 "c": "AG",
 "want": "Antigua and Barbuda",
 "heard": "Antigua and Barbuda.",
+"score": 1.0
+},
+{
+"f": "x_v076e94_AZ",
+"c": "AZ",
+"want": "Azerbaijan",
+"heard": "Azerbaijan.",
 "score": 1.0
 },
 {
@@ -15999,6 +15271,13 @@
 "c": "SM",
 "want": "San Marino",
 "heard": "San Marino.",
+"score": 1.0
+},
+{
+"f": "x_v076e94_TG",
+"c": "TG",
+"want": "Togo",
+"heard": "Togo!",
 "score": 1.0
 },
 {
@@ -16170,6 +15449,13 @@
 "score": 1.0
 },
 {
+"f": "x_vc3c100_ER",
+"c": "ER",
+"want": "Eritrea",
+"heard": "Eritrea.",
+"score": 1.0
+},
+{
 "f": "x_vc3c100_IN",
 "c": "IN",
 "want": "India",
@@ -16195,6 +15481,13 @@
 "c": "MG",
 "want": "Madagascar",
 "heard": "Madagascar.",
+"score": 1.0
+},
+{
+"f": "x_vc3c100_NL",
+"c": "NL",
+"want": "Netherlands",
+"heard": "Netherlands.",
 "score": 1.0
 },
 {
@@ -16331,6 +15624,13 @@
 "score": 1.0
 },
 {
+"f": "x_vd8f2ec_BS",
+"c": "BS",
+"want": "Bahamas",
+"heard": "Bahamas",
+"score": 1.0
+},
+{
 "f": "x_vd8f2ec_CK",
 "c": "CK",
 "want": "Cook Islands",
@@ -16356,6 +15656,13 @@
 "c": "MK",
 "want": "North Macedonia",
 "heard": "North Macedonia",
+"score": 1.0
+},
+{
+"f": "x_vd8f2ec_MW",
+"c": "MW",
+"want": "Malawi",
+"heard": "Malawi.",
 "score": 1.0
 },
 {
@@ -16453,7 +15760,7 @@
 "f": "x_v909bf9_AT",
 "c": "AT",
 "want": "Austria",
-"heard": "Austria!",
+"heard": "Austria",
 "score": 1.0
 },
 {
@@ -16468,6 +15775,13 @@
 "c": "BZ",
 "want": "Belize",
 "heard": "Belize!",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_CO",
+"c": "CO",
+"want": "Colombia",
+"heard": "Colombia.",
 "score": 1.0
 },
 {
@@ -16541,13 +15855,6 @@
 "score": 1.0
 },
 {
-"f": "x_v4afa6e_BD",
-"c": "BD",
-"want": "Bangladesh",
-"heard": "Bangladesh",
-"score": 1.0
-},
-{
 "f": "x_v4afa6e_BR",
 "c": "BR",
 "want": "Brazil",
@@ -16573,6 +15880,13 @@
 "c": "GE",
 "want": "Georgia",
 "heard": "Georgia.",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "Guyana",
 "score": 1.0
 },
 {
@@ -16621,7 +15935,7 @@
 "f": "x_v4afa6e_SR",
 "c": "SR",
 "want": "Suriname",
-"heard": "Suriname.",
+"heard": "Suriname",
 "score": 1.0
 },
 {
@@ -16681,13 +15995,6 @@
 "score": 1.0
 },
 {
-"f": "x_va6910d_GQ",
-"c": "GQ",
-"want": "Equatorial Guinea",
-"heard": "Equatorial Guinea.",
-"score": 1.0
-},
-{
 "f": "x_va6910d_ID",
 "c": "ID",
 "want": "Indonesia",
@@ -16712,7 +16019,7 @@
 "f": "x_va6910d_MA",
 "c": "MA",
 "want": "Morocco",
-"heard": "Morocco.",
+"heard": "Morocco",
 "score": 1.0
 },
 {
@@ -16793,13 +16100,6 @@
 "score": 1.0
 },
 {
-"f": "x_vee0119_IR",
-"c": "IR",
-"want": "Iran",
-"heard": "Iran.",
-"score": 1.0
-},
-{
 "f": "x_vee0119_KN",
 "c": "KN",
 "want": "Saint Kitts and Nevis",
@@ -16845,7 +16145,7 @@
 "f": "x_vee0119_UZ",
 "c": "UZ",
 "want": "Uzbekistan",
-"heard": "Uzbekistan.",
+"heard": "Uzbekistan",
 "score": 1.0
 },
 {
@@ -16870,6 +16170,13 @@
 "score": 1.0
 },
 {
+"f": "x_v0fd01a_AZ",
+"c": "AZ",
+"want": "Azerbaijan",
+"heard": "Azerbaijan.",
+"score": 1.0
+},
+{
 "f": "x_v0fd01a_BN",
 "c": "BN",
 "want": "Brunei",
@@ -16880,7 +16187,7 @@
 "f": "x_v0fd01a_CF",
 "c": "CF",
 "want": "Central African Republic",
-"heard": "Central African Republic.",
+"heard": "Central African Republic",
 "score": 1.0
 },
 {
@@ -16915,7 +16222,7 @@
 "f": "x_v0fd01a_LB",
 "c": "LB",
 "want": "Lebanon",
-"heard": "Lebanon.",
+"heard": "Lebanon",
 "score": 1.0
 },
 {
@@ -16950,14 +16257,7 @@
 "f": "x_v0fd01a_XEN",
 "c": "XEN",
 "want": "England",
-"heard": "England.",
-"score": 1.0
-},
-{
-"f": "x_v0fd01a_XSB",
-"c": "XSB",
-"want": "Saba",
-"heard": "Saba.",
+"heard": "England",
 "score": 1.0
 },
 {
@@ -16979,6 +16279,13 @@
 "c": "BY",
 "want": "Belarus",
 "heard": "Belarus.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_CN",
+"c": "CN",
+"want": "China",
+"heard": "China.",
 "score": 1.0
 },
 {
@@ -17010,6 +16317,20 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_LU",
+"c": "LU",
+"want": "Luxembourg",
+"heard": "Luxembourg.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_MN",
+"c": "MN",
+"want": "Mongolia",
+"heard": "Mongolia.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_PT",
 "c": "PT",
 "want": "Portugal",
@@ -17027,7 +16348,7 @@
 "f": "x_ve09473_XNI",
 "c": "XNI",
 "want": "Northern Ireland",
-"heard": "Northern Ireland.",
+"heard": "Northern Ireland",
 "score": 1.0
 },
 {
@@ -17048,7 +16369,7 @@
 "f": "x_v63ec26_BB",
 "c": "BB",
 "want": "Barbados",
-"heard": "Barbados",
+"heard": "Barbados.",
 "score": 1.0
 },
 {
@@ -17069,7 +16390,7 @@
 "f": "x_v63ec26_KH",
 "c": "KH",
 "want": "Cambodia",
-"heard": "Cambodia.",
+"heard": "Cambodia",
 "score": 1.0
 },
 {
@@ -17090,7 +16411,7 @@
 "f": "x_v63ec26_MU",
 "c": "MU",
 "want": "Mauritius",
-"heard": "Mauritius",
+"heard": "Mauritius.",
 "score": 1.0
 },
 {
@@ -17125,14 +16446,14 @@
 "f": "x_v63ec26_UG",
 "c": "UG",
 "want": "Uganda",
-"heard": "Uganda!",
+"heard": "Uganda",
 "score": 1.0
 },
 {
 "f": "x_v63ec26_XHI",
 "c": "XHI",
 "want": "Hawaii",
-"heard": "Hawaii.",
+"heard": "Hawaii",
 "score": 1.0
 },
 {
@@ -17262,6 +16583,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_BE",
+"c": "BE",
+"want": "Belgium",
+"heard": "Belgium.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_BS",
 "c": "BS",
 "want": "Bahamas",
@@ -17280,6 +16608,13 @@
 "c": "DE",
 "want": "Germany",
 "heard": "Germany.",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_ET",
+"c": "ET",
+"want": "Ethiopia",
+"heard": "Ethiopia.",
 "score": 1.0
 },
 {
@@ -17304,6 +16639,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_LR",
+"c": "LR",
+"want": "Liberia",
+"heard": "Liberia.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_MK",
 "c": "MK",
 "want": "North Macedonia",
@@ -17314,7 +16656,7 @@
 "f": "x_vfc99b9_NP",
 "c": "NP",
 "want": "Nepal",
-"heard": "Nepal.",
+"heard": "Nepal",
 "score": 1.0
 },
 {
@@ -17363,7 +16705,7 @@
 "f": "x_v076e94_JP",
 "c": "JP",
 "want": "Japan",
-"heard": "Japan.",
+"heard": "Japan",
 "score": 1.0
 },
 {
@@ -17391,7 +16733,7 @@
 "f": "x_v076e94_PF",
 "c": "PF",
 "want": "French Polynesia",
-"heard": "French Polynesia.",
+"heard": "French Polynesia",
 "score": 1.0
 },
 {
@@ -17500,6 +16842,13 @@
 "score": 1.0
 },
 {
+"f": "x_vb205f7_LT",
+"c": "LT",
+"want": "Lithuania",
+"heard": "Lithuania",
+"score": 1.0
+},
+{
 "f": "x_vb205f7_MY",
 "c": "MY",
 "want": "Malaysia",
@@ -17524,7 +16873,7 @@
 "f": "x_vc3c100_BA",
 "c": "BA",
 "want": "Bosnia & Herzegovina",
-"heard": "Bosnia and Herzegovina.",
+"heard": "Bosnia and Herzegovina",
 "score": 1.0
 },
 {
@@ -17545,7 +16894,7 @@
 "f": "x_vc3c100_EH",
 "c": "EH",
 "want": "Western Sahara",
-"heard": "Western Sahara.",
+"heard": "Western Sahara",
 "score": 1.0
 },
 {
@@ -17566,7 +16915,7 @@
 "f": "x_vc3c100_LC",
 "c": "LC",
 "want": "Saint Lucia",
-"heard": "St. Lucia.",
+"heard": "St Lucia",
 "score": 1.0
 },
 {
@@ -17574,13 +16923,6 @@
 "c": "MT",
 "want": "Malta",
 "heard": "Malta.",
-"score": 1.0
-},
-{
-"f": "x_vc3c100_NI",
-"c": "NI",
-"want": "Nicaragua",
-"heard": "Nicaragua.",
 "score": 1.0
 },
 {
@@ -17615,7 +16957,7 @@
 "f": "x_vc3c100_UA",
 "c": "UA",
 "want": "Ukraine",
-"heard": "Ukraine.",
+"heard": "Ukraine",
 "score": 1.0
 },
 {
@@ -17685,7 +17027,7 @@
 "f": "x_v7c5e32_NA",
 "c": "NA",
 "want": "Namibia",
-"heard": "Namibia.",
+"heard": "Namibia",
 "score": 1.0
 },
 {
@@ -17693,6 +17035,13 @@
 "c": "SG",
 "want": "Singapore",
 "heard": "Singapore.",
+"score": 1.0
+},
+{
+"f": "x_v7c5e32_SY",
+"c": "SY",
+"want": "Syria",
+"heard": "Syria.",
 "score": 1.0
 },
 {
@@ -17762,7 +17111,7 @@
 "f": "x_vd8f2ec_LK",
 "c": "LK",
 "want": "Sri Lanka",
-"heard": "Sri Lanka.",
+"heard": "Sri Lanka",
 "score": 1.0
 },
 {
@@ -17822,6 +17171,13 @@
 "score": 1.0
 },
 {
+"f": "x_v668193_AW",
+"c": "AW",
+"want": "Aruba",
+"heard": "Aruba.",
+"score": 1.0
+},
+{
 "f": "x_v668193_CC",
 "c": "CC",
 "want": "Cocos Islands",
@@ -17839,7 +17195,7 @@
 "f": "x_v668193_EC",
 "c": "EC",
 "want": "Ecuador",
-"heard": "Ecuador.",
+"heard": "Ecuador",
 "score": 1.0
 },
 {
@@ -17867,7 +17223,7 @@
 "f": "x_v668193_KZ",
 "c": "KZ",
 "want": "Kazakhstan",
-"heard": "Kazakhstan.",
+"heard": "Kazakhstan",
 "score": 1.0
 },
 {
@@ -17885,10 +17241,24 @@
 "score": 1.0
 },
 {
+"f": "x_v668193_NE",
+"c": "NE",
+"want": "Niger",
+"heard": "Niger",
+"score": 1.0
+},
+{
 "f": "x_v668193_TC",
 "c": "TC",
 "want": "Turks and Caicos Islands",
 "heard": "Turks and Caicos Islands.",
+"score": 1.0
+},
+{
+"f": "x_v668193_VI",
+"c": "VI",
+"want": "US Virgin Islands",
+"heard": "US Virgin Islands",
 "score": 1.0
 },
 {
@@ -17934,10 +17304,17 @@
 "score": 1.0
 },
 {
+"f": "x_v909bf9_LR",
+"c": "LR",
+"want": "Liberia",
+"heard": "Liberia",
+"score": 1.0
+},
+{
 "f": "x_v909bf9_NP",
 "c": "NP",
 "want": "Nepal",
-"heard": "Nepal.",
+"heard": "Nepal",
 "score": 1.0
 },
 {
@@ -17962,10 +17339,24 @@
 "score": 1.0
 },
 {
+"f": "x_v4afa6e_BM",
+"c": "BM",
+"want": "Bermuda",
+"heard": "Bermuda.",
+"score": 1.0
+},
+{
 "f": "x_v4afa6e_CD",
 "c": "CD",
 "want": "DR Congo",
 "heard": "DR Congo",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_CV",
+"c": "CV",
+"want": "Cape Verde",
+"heard": "Cape Verde",
 "score": 1.0
 },
 {
@@ -18046,6 +17437,13 @@
 "score": 1.0
 },
 {
+"f": "x_v4afa6e_SL",
+"c": "SL",
+"want": "Sierra Leone",
+"heard": "Sierra Leone",
+"score": 1.0
+},
+{
 "f": "x_v4afa6e_TD",
 "c": "TD",
 "want": "Chad",
@@ -18070,7 +17468,7 @@
 "f": "x_v4afa6e_XCR",
 "c": "XCR",
 "want": "Crimea",
-"heard": "Crimea.",
+"heard": "Crimea",
 "score": 1.0
 },
 {
@@ -18091,7 +17489,7 @@
 "f": "x_va6910d_AR",
 "c": "AR",
 "want": "Argentina",
-"heard": "Argentina.",
+"heard": "Argentina",
 "score": 1.0
 },
 {
@@ -18112,7 +17510,7 @@
 "f": "x_va6910d_CM",
 "c": "CM",
 "want": "Cameroon",
-"heard": "Cameroon.",
+"heard": "Cameroon",
 "score": 1.0
 },
 {
@@ -18147,14 +17545,14 @@
 "f": "x_va6910d_KP",
 "c": "KP",
 "want": "North Korea",
-"heard": "North Korea.",
+"heard": "North Korea",
 "score": 1.0
 },
 {
 "f": "x_va6910d_LT",
 "c": "LT",
 "want": "Lithuania",
-"heard": "Lithuania.",
+"heard": "Lithuania",
 "score": 1.0
 },
 {
@@ -18200,6 +17598,13 @@
 "score": 1.0
 },
 {
+"f": "x_va6910d_XTB",
+"c": "XTB",
+"want": "Tibet",
+"heard": "Tibet.",
+"score": 1.0
+},
+{
 "f": "x_vee0119_BA",
 "c": "BA",
 "want": "Bosnia & Herzegovina",
@@ -18217,7 +17622,7 @@
 "f": "x_vee0119_CG",
 "c": "CG",
 "want": "Congo",
-"heard": "Congo.",
+"heard": "Congo",
 "score": 1.0
 },
 {
@@ -18238,7 +17643,7 @@
 "f": "x_vee0119_GB",
 "c": "GB",
 "want": "United Kingdom",
-"heard": "United Kingdom.",
+"heard": "United Kingdom",
 "score": 1.0
 },
 {
@@ -18252,7 +17657,7 @@
 "f": "x_vee0119_KG",
 "c": "KG",
 "want": "Kyrgyzstan",
-"heard": "Kyrgyzstan.",
+"heard": "Kyrgyzstan",
 "score": 1.0
 },
 {
@@ -18280,7 +17685,7 @@
 "f": "x_vee0119_NI",
 "c": "NI",
 "want": "Nicaragua",
-"heard": "Nicaragua.",
+"heard": "Nicaragua",
 "score": 1.0
 },
 {
@@ -18294,7 +17699,7 @@
 "f": "x_vee0119_RU",
 "c": "RU",
 "want": "Russia",
-"heard": "Russia.",
+"heard": "Russia",
 "score": 1.0
 },
 {
@@ -18336,14 +17741,7 @@
 "f": "x_v0fd01a_AT",
 "c": "AT",
 "want": "Austria",
-"heard": "Austria.",
-"score": 1.0
-},
-{
-"f": "x_v0fd01a_BZ",
-"c": "BZ",
-"want": "Belize",
-"heard": "Belize.",
+"heard": "Austria",
 "score": 1.0
 },
 {
@@ -18389,6 +17787,13 @@
 "score": 1.0
 },
 {
+"f": "x_v0fd01a_KW",
+"c": "KW",
+"want": "Kuwait",
+"heard": "Kuwait.",
+"score": 1.0
+},
+{
 "f": "x_v0fd01a_LV",
 "c": "LV",
 "want": "Latvia",
@@ -18407,6 +17812,13 @@
 "c": "SY",
 "want": "Syria",
 "heard": "Syria.",
+"score": 1.0
+},
+{
+"f": "x_v0fd01a_VE",
+"c": "VE",
+"want": "Venezuela",
+"heard": "Venezuela",
 "score": 1.0
 },
 {
@@ -18431,10 +17843,31 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_AM",
+"c": "AM",
+"want": "Armenia",
+"heard": "Armenia.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_BD",
 "c": "BD",
 "want": "Bangladesh",
-"heard": "Bangladesh.",
+"heard": "Bangladesh",
+"score": 1.0
+},
+{
+"f": "x_ve09473_BR",
+"c": "BR",
+"want": "Brazil",
+"heard": "Brazil.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_ES",
+"c": "ES",
+"want": "Spain",
+"heard": "Spain.",
 "score": 1.0
 },
 {
@@ -18462,7 +17895,7 @@
 "f": "x_ve09473_MH",
 "c": "MH",
 "want": "Marshall Islands",
-"heard": "Marshall Islands.",
+"heard": "Marshall Islands",
 "score": 1.0
 },
 {
@@ -18473,10 +17906,24 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_PL",
+"c": "PL",
+"want": "Poland",
+"heard": "Poland.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_SA",
 "c": "SA",
 "want": "Saudi Arabia",
-"heard": "Saudi Arabia.",
+"heard": "Saudi Arabia",
+"score": 1.0
+},
+{
+"f": "x_ve09473_SR",
+"c": "SR",
+"want": "Suriname",
+"heard": "Suriname",
 "score": 1.0
 },
 {
@@ -18512,6 +17959,13 @@
 "c": "CC",
 "want": "Cocos Islands",
 "heard": "Cocos Islands",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_CU",
+"c": "CU",
+"want": "Cuba",
+"heard": "Cuba.",
 "score": 1.0
 },
 {
@@ -18553,7 +18007,7 @@
 "f": "x_v63ec26_KZ",
 "c": "KZ",
 "want": "Kazakhstan",
-"heard": "Kazakhstan.",
+"heard": "Kazakhstan",
 "score": 1.0
 },
 {
@@ -18564,24 +18018,10 @@
 "score": 1.0
 },
 {
-"f": "x_v63ec26_NE",
-"c": "NE",
-"want": "Niger",
-"heard": "Niger.",
-"score": 1.0
-},
-{
 "f": "x_v63ec26_SK",
 "c": "SK",
 "want": "Slovakia",
 "heard": "Slovakia.",
-"score": 1.0
-},
-{
-"f": "x_v63ec26_VI",
-"c": "VI",
-"want": "US Virgin Islands",
-"heard": "US Virgin Islands",
 "score": 1.0
 },
 {
@@ -18595,7 +18035,7 @@
 "f": "x_v63ec26_XOS",
 "c": "XOS",
 "want": "South Ossetia",
-"heard": "South Ossetia",
+"heard": "South Ossetia.",
 "score": 1.0
 },
 {
@@ -18609,7 +18049,7 @@
 "f": "x_v86bfc9_AQ",
 "c": "AQ",
 "want": "Antarctica",
-"heard": "Antarctica.",
+"heard": "Antarctica",
 "score": 1.0
 },
 {
@@ -18630,7 +18070,7 @@
 "f": "x_v86bfc9_DJ",
 "c": "DJ",
 "want": "Djibouti",
-"heard": "Djibouti.",
+"heard": "Djibouti!",
 "score": 1.0
 },
 {
@@ -18651,7 +18091,7 @@
 "f": "x_v86bfc9_IR",
 "c": "IR",
 "want": "Iran",
-"heard": "Iran.",
+"heard": "Iran!",
 "score": 1.0
 },
 {
@@ -18672,7 +18112,7 @@
 "f": "x_v86bfc9_NR",
 "c": "NR",
 "want": "Nauru",
-"heard": "Nauru.",
+"heard": "Nauru",
 "score": 1.0
 },
 {
@@ -18739,6 +18179,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_LB",
+"c": "LB",
+"want": "Lebanon",
+"heard": "Lebanon.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_MS",
 "c": "MS",
 "want": "Montserrat",
@@ -18784,7 +18231,14 @@
 "f": "x_vfc99b9_XEN",
 "c": "XEN",
 "want": "England",
-"heard": "England.",
+"heard": "England",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_ZM",
+"c": "ZM",
+"want": "Zambia",
+"heard": "Zambia",
 "score": 1.0
 },
 {
@@ -18805,14 +18259,7 @@
 "f": "x_v076e94_CN",
 "c": "CN",
 "want": "China",
-"heard": "China.",
-"score": 1.0
-},
-{
-"f": "x_v076e94_DM",
-"c": "DM",
-"want": "Dominica",
-"heard": "Dominica.",
+"heard": "China",
 "score": 1.0
 },
 {
@@ -18861,7 +18308,7 @@
 "f": "x_v076e94_MN",
 "c": "MN",
 "want": "Mongolia",
-"heard": "Mongolia.",
+"heard": "Mongolia",
 "score": 1.0
 },
 {
@@ -18896,7 +18343,7 @@
 "f": "x_v076e94_VC",
 "c": "VC",
 "want": "Saint Vincent and the Grenadines",
-"heard": "St. Vincent and the Grenadines.",
+"heard": "St Vincent and the Grenadines",
 "score": 1.0
 },
 {
@@ -18911,6 +18358,13 @@
 "c": "XTR",
 "want": "Transnistria",
 "heard": "Transnistria",
+"score": 1.0
+},
+{
+"f": "x_vb205f7_BB",
+"c": "BB",
+"want": "Barbados",
+"heard": "Barbados",
 "score": 1.0
 },
 {
@@ -18938,14 +18392,14 @@
 "f": "x_vb205f7_KH",
 "c": "KH",
 "want": "Cambodia",
-"heard": "Cambodia.",
+"heard": "Cambodia",
 "score": 1.0
 },
 {
 "f": "x_vb205f7_MG",
 "c": "MG",
 "want": "Madagascar",
-"heard": "Madagascar.",
+"heard": "Madagascar",
 "score": 1.0
 },
 {
@@ -18959,7 +18413,7 @@
 "f": "x_vb205f7_NL",
 "c": "NL",
 "want": "Netherlands",
-"heard": "Netherlands.",
+"heard": "Netherlands",
 "score": 1.0
 },
 {
@@ -18994,7 +18448,7 @@
 "f": "x_vb205f7_WS",
 "c": "WS",
 "want": "Samoa",
-"heard": "Samoa.",
+"heard": "Samoa",
 "score": 1.0
 },
 {
@@ -19079,6 +18533,13 @@
 "c": "NC",
 "want": "New Caledonia",
 "heard": "New Caledonia",
+"score": 1.0
+},
+{
+"f": "x_vc3c100_PY",
+"c": "PY",
+"want": "Paraguay",
+"heard": "Paraguay.",
 "score": 1.0
 },
 {
@@ -19190,7 +18651,7 @@
 "f": "x_vd8f2ec_AF",
 "c": "AF",
 "want": "Afghanistan",
-"heard": "Afghanistan",
+"heard": "Afghanistan.",
 "score": 1.0
 },
 {
@@ -19253,7 +18714,7 @@
 "f": "x_vd8f2ec_RO",
 "c": "RO",
 "want": "Romania",
-"heard": "Romania!",
+"heard": "Romania",
 "score": 1.0
 },
 {
@@ -19274,7 +18735,14 @@
 "f": "x_vd8f2ec_VN",
 "c": "VN",
 "want": "Vietnam",
-"heard": "Vietnam.",
+"heard": "Vietnam",
+"score": 1.0
+},
+{
+"f": "x_vd8f2ec_XCR",
+"c": "XCR",
+"want": "Crimea",
+"heard": "Crimea",
 "score": 1.0
 },
 {
@@ -19330,7 +18798,7 @@
 "f": "x_v668193_KP",
 "c": "KP",
 "want": "North Korea",
-"heard": "North Korea.",
+"heard": "North Korea",
 "score": 1.0
 },
 {
@@ -19358,7 +18826,7 @@
 "f": "x_v668193_SD",
 "c": "SD",
 "want": "Sudan",
-"heard": "Sudan.",
+"heard": "Sudan",
 "score": 1.0
 },
 {
@@ -19366,6 +18834,13 @@
 "c": "VA",
 "want": "Vatican City",
 "heard": "Vatican City.",
+"score": 1.0
+},
+{
+"f": "x_v668193_XNC",
+"c": "XNC",
+"want": "Northern Cyprus",
+"heard": "Northern Cyprus.",
 "score": 1.0
 },
 {
@@ -19401,6 +18876,13 @@
 "c": "IO",
 "want": "British Indian Ocean Territory",
 "heard": "British Indian Ocean Territory.",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_KI",
+"c": "KI",
+"want": "Kiribati",
+"heard": "Kiribati.",
 "score": 1.0
 },
 {
@@ -19516,13 +18998,6 @@
 "score": 1.0
 },
 {
-"f": "x_v4afa6e_MQ",
-"c": "MQ",
-"want": "Martinique",
-"heard": "Martinique.",
-"score": 1.0
-},
-{
 "f": "x_v4afa6e_NE",
 "c": "NE",
 "want": "Niger",
@@ -19558,13 +19033,6 @@
 "score": 1.0
 },
 {
-"f": "x_v4afa6e_VI",
-"c": "VI",
-"want": "US Virgin Islands",
-"heard": "US Virgin Islands",
-"score": 1.0
-},
-{
 "f": "x_v4afa6e_XCO",
 "c": "XCO",
 "want": "Corsica",
@@ -19582,7 +19050,7 @@
 "f": "x_v4afa6e_YE",
 "c": "YE",
 "want": "Yemen",
-"heard": "Yemen.",
+"heard": "Yemen",
 "score": 1.0
 },
 {
@@ -19590,6 +19058,13 @@
 "c": "AQ",
 "want": "Antarctica",
 "heard": "Antarctica.",
+"score": 1.0
+},
+{
+"f": "x_va6910d_BF",
+"c": "BF",
+"want": "Burkina Faso",
+"heard": "Burkina Faso",
 "score": 1.0
 },
 {
@@ -19624,7 +19099,7 @@
 "f": "x_va6910d_LS",
 "c": "LS",
 "want": "Lesotho",
-"heard": "Lesotho",
+"heard": "Lesotho.",
 "score": 1.0
 },
 {
@@ -19674,6 +19149,13 @@
 "c": "AG",
 "want": "Antigua and Barbuda",
 "heard": "Antigua and Barbuda.",
+"score": 1.0
+},
+{
+"f": "x_vee0119_BN",
+"c": "BN",
+"want": "Brunei",
+"heard": "Brunei.",
 "score": 1.0
 },
 {
@@ -19820,7 +19302,7 @@
 "f": "x_v0fd01a_GL",
 "c": "GL",
 "want": "Greenland",
-"heard": "Greenland",
+"heard": "Greenland.",
 "score": 1.0
 },
 {
@@ -19841,7 +19323,7 @@
 "f": "x_v0fd01a_KR",
 "c": "KR",
 "want": "South Korea",
-"heard": "South Korea.",
+"heard": "South Korea",
 "score": 1.0
 },
 {
@@ -19933,6 +19415,13 @@
 "c": "BB",
 "want": "Barbados",
 "heard": "Barbados.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_CH",
+"c": "CH",
+"want": "Switzerland",
+"heard": "Switzerland.",
 "score": 1.0
 },
 {
@@ -20083,13 +19572,6 @@
 "score": 1.0
 },
 {
-"f": "x_v63ec26_XWA",
-"c": "XWA",
-"want": "Wales",
-"heard": "Wales",
-"score": 1.0
-},
-{
 "f": "x_v86bfc9_AO",
 "c": "AO",
 "want": "Angola",
@@ -20100,7 +19582,7 @@
 "f": "x_v86bfc9_BE",
 "c": "BE",
 "want": "Belgium",
-"heard": "Belgium.",
+"heard": "Belgium",
 "score": 1.0
 },
 {
@@ -20129,6 +19611,20 @@
 "c": "ET",
 "want": "Ethiopia",
 "heard": "Ethiopia",
+"score": 1.0
+},
+{
+"f": "x_v86bfc9_HK",
+"c": "HK",
+"want": "Hong Kong",
+"heard": "Hong Kong.",
+"score": 1.0
+},
+{
+"f": "x_v86bfc9_IQ",
+"c": "IQ",
+"want": "Iraq",
+"heard": "Iraq.",
 "score": 1.0
 },
 {
@@ -20223,6 +19719,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_FR",
+"c": "FR",
+"want": "France",
+"heard": "France.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_GR",
 "c": "GR",
 "want": "Greece",
@@ -20262,6 +19765,13 @@
 "c": "PF",
 "want": "French Polynesia",
 "heard": "French Polynesia",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_RO",
+"c": "RO",
+"want": "Romania",
+"heard": "Romania",
 "score": 1.0
 },
 {
@@ -20321,6 +19831,13 @@
 "score": 1.0
 },
 {
+"f": "x_v076e94_GI",
+"c": "GI",
+"want": "Gibraltar",
+"heard": "Gibraltar.",
+"score": 1.0
+},
+{
 "f": "x_v076e94_HR",
 "c": "HR",
 "want": "Croatia",
@@ -20352,7 +19869,7 @@
 "f": "x_v076e94_MM",
 "c": "MM",
 "want": "Myanmar",
-"heard": "Myanmar.",
+"heard": "Myanmar",
 "score": 1.0
 },
 {
@@ -20388,6 +19905,13 @@
 "c": "TN",
 "want": "Tunisia",
 "heard": "Tunisia.",
+"score": 1.0
+},
+{
+"f": "x_v076e94_VA",
+"c": "VA",
+"want": "Vatican City",
+"heard": "Vatican City.",
 "score": 1.0
 },
 {
@@ -20450,7 +19974,7 @@
 "f": "x_vb205f7_KG",
 "c": "KG",
 "want": "Kyrgyzstan",
-"heard": "Kyrgyzstan",
+"heard": "Kyrgyzstan.",
 "score": 1.0
 },
 {
@@ -20538,6 +20062,13 @@
 "score": 1.0
 },
 {
+"f": "x_vc3c100_BZ",
+"c": "BZ",
+"want": "Belize",
+"heard": "Belize.",
+"score": 1.0
+},
+{
 "f": "x_vc3c100_CO",
 "c": "CO",
 "want": "Colombia",
@@ -20622,6 +20153,13 @@
 "score": 1.0
 },
 {
+"f": "x_v7c5e32_ES",
+"c": "ES",
+"want": "Spain",
+"heard": "Spain.",
+"score": 1.0
+},
+{
 "f": "x_v7c5e32_GE",
 "c": "GE",
 "want": "Georgia",
@@ -20660,7 +20198,7 @@
 "f": "x_v7c5e32_PL",
 "c": "PL",
 "want": "Poland",
-"heard": "Poland.",
+"heard": "Poland",
 "score": 1.0
 },
 {
@@ -20678,6 +20216,13 @@
 "score": 1.0
 },
 {
+"f": "x_v7c5e32_XAB",
+"c": "XAB",
+"want": "Abkhazia",
+"heard": "Abkhazia",
+"score": 1.0
+},
+{
 "f": "x_v7c5e32_XSI",
 "c": "XSI",
 "want": "Sicily",
@@ -20689,6 +20234,13 @@
 "c": "AE",
 "want": "United Arab Emirates",
 "heard": "United Arab Emirates",
+"score": 1.0
+},
+{
+"f": "x_vd8f2ec_AW",
+"c": "AW",
+"want": "Aruba",
+"heard": "Aruba!",
 "score": 1.0
 },
 {
@@ -20874,6 +20426,13 @@
 "score": 1.0
 },
 {
+"f": "x_v909bf9_EG",
+"c": "EG",
+"want": "Egypt",
+"heard": "Egypt.",
+"score": 1.0
+},
+{
 "f": "x_v909bf9_GA",
 "c": "GA",
 "want": "Gabon",
@@ -20902,6 +20461,20 @@
 "score": 1.0
 },
 {
+"f": "x_v909bf9_NG",
+"c": "NG",
+"want": "Nigeria",
+"heard": "Nigeria",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_RS",
+"c": "RS",
+"want": "Serbia",
+"heard": "Serbia",
+"score": 1.0
+},
+{
 "f": "x_v909bf9_SM",
 "c": "SM",
 "want": "San Marino",
@@ -20920,6 +20493,13 @@
 "c": "TZ",
 "want": "Tanzania",
 "heard": "Tanzania.",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_XEN",
+"c": "XEN",
+"want": "England",
+"heard": "England.",
 "score": 1.0
 },
 {
@@ -20969,6 +20549,13 @@
 "c": "GL",
 "want": "Greenland",
 "heard": "Greenland",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_HT",
+"c": "HT",
+"want": "Haiti",
+"heard": "Haiti.",
 "score": 1.0
 },
 {
@@ -21137,6 +20724,13 @@
 "c": "UG",
 "want": "Uganda",
 "heard": "Uganda.",
+"score": 1.0
+},
+{
+"f": "x_va6910d_WS",
+"c": "WS",
+"want": "Samoa",
+"heard": "Samoa",
 "score": 1.0
 },
 {
@@ -21448,10 +21042,10 @@
 "score": 1.0
 },
 {
-"f": "x_ve09473_XCR",
-"c": "XCR",
-"want": "Crimea",
-"heard": "Crimea.",
+"f": "x_ve09473_VN",
+"c": "VN",
+"want": "Vietnam",
+"heard": "Vietnam.",
 "score": 1.0
 },
 {
@@ -21735,6 +21329,20 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_LV",
+"c": "LV",
+"want": "Latvia",
+"heard": "Latvia",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_NA",
+"c": "NA",
+"want": "Namibia",
+"heard": "Namibia.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_SG",
 "c": "SG",
 "want": "Singapore",
@@ -21781,6 +21389,13 @@
 "c": "BR",
 "want": "Brazil",
 "heard": "Brazil.",
+"score": 1.0
+},
+{
+"f": "x_v076e94_CI",
+"c": "CI",
+"want": "Côte d'Ivoire",
+"heard": "Côte d'Ivoire",
 "score": 1.0
 },
 {
@@ -22050,6 +21665,13 @@
 "score": 1.0
 },
 {
+"f": "x_vc3c100_XSR",
+"c": "XSR",
+"want": "Sardinia",
+"heard": "Sardinia.",
+"score": 1.0
+},
+{
 "f": "x_v7c5e32_AZ",
 "c": "AZ",
 "want": "Azerbaijan",
@@ -22274,6 +21896,13 @@
 "score": 1.0
 },
 {
+"f": "x_v668193_BB",
+"c": "BB",
+"want": "Barbados",
+"heard": "Barbados.",
+"score": 1.0
+},
+{
 "f": "x_v668193_CH",
 "c": "CH",
 "want": "Switzerland",
@@ -22285,6 +21914,13 @@
 "c": "CY",
 "want": "Cyprus",
 "heard": "Cyprus.",
+"score": 1.0
+},
+{
+"f": "x_v668193_KH",
+"c": "KH",
+"want": "Cambodia",
+"heard": "Cambodia",
 "score": 1.0
 },
 {
@@ -22414,6 +22050,13 @@
 "score": 1.0
 },
 {
+"f": "x_v909bf9_SV",
+"c": "SV",
+"want": "El Salvador",
+"heard": "El Salvador",
+"score": 1.0
+},
+{
 "f": "x_v909bf9_VA",
 "c": "VA",
 "want": "Vatican City",
@@ -22446,6 +22089,13 @@
 "c": "BO",
 "want": "Bolivia",
 "heard": "Bolivia",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_CG",
+"c": "CG",
+"want": "Congo",
+"heard": "congo",
 "score": 1.0
 },
 {
@@ -22529,7 +22179,7 @@
 "f": "x_v4afa6e_SN",
 "c": "SN",
 "want": "Senegal",
-"heard": "Senegal",
+"heard": "Senegal.",
 "score": 1.0
 },
 {
@@ -22655,7 +22305,7 @@
 "f": "x_va6910d_XCA",
 "c": "XCA",
 "want": "Catalonia",
-"heard": "Catalonia.",
+"heard": "Catalonia",
 "score": 1.0
 },
 {
@@ -22760,7 +22410,7 @@
 "f": "x_vee0119_SR",
 "c": "SR",
 "want": "Suriname",
-"heard": "Suriname",
+"heard": "Suriname.",
 "score": 1.0
 },
 {
@@ -22774,7 +22424,7 @@
 "f": "x_vee0119_XAB",
 "c": "XAB",
 "want": "Abkhazia",
-"heard": "Abkhazia",
+"heard": "Abkhazia.",
 "score": 1.0
 },
 {
@@ -22932,6 +22582,20 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_NR",
+"c": "NR",
+"want": "Nauru",
+"heard": "Nauru.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_PR",
+"c": "PR",
+"want": "Puerto Rico",
+"heard": "Puerto Rico.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_UZ",
 "c": "UZ",
 "want": "Uzbekistan",
@@ -22977,7 +22641,7 @@
 "f": "x_v63ec26_IL",
 "c": "IL",
 "want": "Israel",
-"heard": "Israel",
+"heard": "Israel.",
 "score": 1.0
 },
 {
@@ -22985,6 +22649,13 @@
 "c": "KE",
 "want": "Kenya",
 "heard": "Kenya.",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_LB",
+"c": "LB",
+"want": "Lebanon",
+"heard": "Lebanon.",
 "score": 1.0
 },
 {
@@ -23005,7 +22676,7 @@
 "f": "x_v63ec26_NG",
 "c": "NG",
 "want": "Nigeria",
-"heard": "Nigeria",
+"heard": "Nigeria.",
 "score": 1.0
 },
 {
@@ -23013,6 +22684,13 @@
 "c": "RS",
 "want": "Serbia",
 "heard": "Serbia",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_TZ",
+"c": "TZ",
+"want": "Tanzania",
+"heard": "Tanzania.",
 "score": 1.0
 },
 {
@@ -23047,7 +22725,7 @@
 "f": "x_v86bfc9_AS",
 "c": "AS",
 "want": "American Samoa",
-"heard": "American Samoa",
+"heard": "American Samoa.",
 "score": 1.0
 },
 {
@@ -23103,7 +22781,7 @@
 "f": "x_v86bfc9_IT",
 "c": "IT",
 "want": "Italy",
-"heard": "Italy",
+"heard": "Italy.",
 "score": 1.0
 },
 {
@@ -23152,7 +22830,7 @@
 "f": "x_v86bfc9_SE",
 "c": "SE",
 "want": "Sweden",
-"heard": "Sweden.",
+"heard": "Sweden",
 "score": 1.0
 },
 {
@@ -23194,7 +22872,7 @@
 "f": "x_vfc99b9_CY",
 "c": "CY",
 "want": "Cyprus",
-"heard": "Cyprus",
+"heard": "Cyprus.",
 "score": 1.0
 },
 {
@@ -23212,6 +22890,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_MU",
+"c": "MU",
+"want": "Mauritius",
+"heard": "Mauritius",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_PK",
 "c": "PK",
 "want": "Pakistan",
@@ -23226,6 +22911,20 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_TJ",
+"c": "TJ",
+"want": "Tajikistan",
+"heard": "Tajikistan.",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_WS",
+"c": "WS",
+"want": "Samoa",
+"heard": "Samoa.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_XHI",
 "c": "XHI",
 "want": "Hawaii",
@@ -23237,6 +22936,13 @@
 "c": "AU",
 "want": "Australia",
 "heard": "Australia.",
+"score": 1.0
+},
+{
+"f": "x_v076e94_BJ",
+"c": "BJ",
+"want": "Benin",
+"heard": "Benin.",
 "score": 1.0
 },
 {
@@ -23264,7 +22970,7 @@
 "f": "x_v076e94_FM",
 "c": "FM",
 "want": "Micronesia",
-"heard": "Micronesia",
+"heard": "Micronesia.",
 "score": 1.0
 },
 {
@@ -23285,7 +22991,7 @@
 "f": "x_v076e94_KY",
 "c": "KY",
 "want": "Cayman Islands",
-"heard": "Cayman Islands.",
+"heard": "Cayman Islands",
 "score": 1.0
 },
 {
@@ -23355,7 +23061,7 @@
 "f": "x_vb205f7_AO",
 "c": "AO",
 "want": "Angola",
-"heard": "Angola.",
+"heard": "Angola",
 "score": 1.0
 },
 {
@@ -23432,7 +23138,7 @@
 "f": "x_vb205f7_SB",
 "c": "SB",
 "want": "Solomon Islands",
-"heard": "Solomon Islands",
+"heard": "Solomon Islands.",
 "score": 1.0
 },
 {
@@ -23453,7 +23159,7 @@
 "f": "x_vb205f7_XSO",
 "c": "XSO",
 "want": "Somaliland",
-"heard": "Somaliland.",
+"heard": "Somaliland",
 "score": 1.0
 },
 {
@@ -23475,6 +23181,13 @@
 "c": "EE",
 "want": "Estonia",
 "heard": "Estonia",
+"score": 1.0
+},
+{
+"f": "x_vc3c100_FR",
+"c": "FR",
+"want": "France",
+"heard": "France.",
 "score": 1.0
 },
 {
@@ -23527,6 +23240,13 @@
 "score": 1.0
 },
 {
+"f": "x_vc3c100_TW",
+"c": "TW",
+"want": "Taiwan",
+"heard": "Taiwan.",
+"score": 1.0
+},
+{
 "f": "x_vc3c100_VN",
 "c": "VN",
 "want": "Vietnam",
@@ -23559,13 +23279,6 @@
 "c": "BG",
 "want": "Bulgaria",
 "heard": "Bulgaria",
-"score": 1.0
-},
-{
-"f": "x_v7c5e32_BW",
-"c": "BW",
-"want": "Botswana",
-"heard": "Botswana.",
 "score": 1.0
 },
 {
@@ -23705,7 +23418,7 @@
 "f": "x_vd8f2ec_LC",
 "c": "LC",
 "want": "Saint Lucia",
-"heard": "Saint Lucia",
+"heard": "St. Lucia",
 "score": 1.0
 },
 {
@@ -23730,6 +23443,13 @@
 "score": 1.0
 },
 {
+"f": "x_vd8f2ec_RU",
+"c": "RU",
+"want": "Russia",
+"heard": "Russia",
+"score": 1.0
+},
+{
 "f": "x_vd8f2ec_SN",
 "c": "SN",
 "want": "Senegal",
@@ -23747,7 +23467,7 @@
 "f": "x_vd8f2ec_UA",
 "c": "UA",
 "want": "Ukraine",
-"heard": "Ukraine!",
+"heard": "Ukraine.",
 "score": 1.0
 },
 {
@@ -23758,10 +23478,17 @@
 "score": 1.0
 },
 {
+"f": "x_vd8f2ec_ZW",
+"c": "ZW",
+"want": "Zimbabwe",
+"heard": "Zimbabwe.",
+"score": 1.0
+},
+{
 "f": "x_v668193_AT",
 "c": "AT",
 "want": "Austria",
-"heard": "Austria",
+"heard": "Austria.",
 "score": 1.0
 },
 {
@@ -23803,7 +23530,7 @@
 "f": "x_v668193_SG",
 "c": "SG",
 "want": "Singapore",
-"heard": "Singapore",
+"heard": "Singapore.",
 "score": 1.0
 },
 {
@@ -23818,6 +23545,13 @@
 "c": "XCA",
 "want": "Catalonia",
 "heard": "Catalonia.",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_AW",
+"c": "AW",
+"want": "Aruba",
+"heard": "Aruba.",
 "score": 1.0
 },
 {
@@ -23894,7 +23628,7 @@
 "f": "x_v909bf9_QA",
 "c": "QA",
 "want": "Qatar",
-"heard": "Qatar",
+"heard": "Qatar.",
 "score": 1.0
 },
 {
@@ -23922,7 +23656,7 @@
 "f": "x_v909bf9_YE",
 "c": "YE",
 "want": "Yemen",
-"heard": "Yemen",
+"heard": "Yemen.",
 "score": 1.0
 },
 {
@@ -23950,7 +23684,7 @@
 "f": "x_v4afa6e_DJ",
 "c": "DJ",
 "want": "Djibouti",
-"heard": "Djibouti.",
+"heard": "Djibouti",
 "score": 1.0
 },
 {
@@ -23985,7 +23719,7 @@
 "f": "x_v4afa6e_NR",
 "c": "NR",
 "want": "Nauru",
-"heard": "Nauru!",
+"heard": "Nauru.",
 "score": 1.0
 },
 {
@@ -23993,13 +23727,6 @@
 "c": "PR",
 "want": "Puerto Rico",
 "heard": "Puerto Rico",
-"score": 1.0
-},
-{
-"f": "x_v4afa6e_SC",
-"c": "SC",
-"want": "Seychelles",
-"heard": "Seychelles",
 "score": 1.0
 },
 {
@@ -24031,10 +23758,17 @@
 "score": 1.0
 },
 {
+"f": "x_va6910d_BN",
+"c": "BN",
+"want": "Brunei",
+"heard": "Brunei.",
+"score": 1.0
+},
+{
 "f": "x_va6910d_CF",
 "c": "CF",
 "want": "Central African Republic",
-"heard": "Central African Republic",
+"heard": "Central African Republic.",
 "score": 1.0
 },
 {
@@ -24111,7 +23845,7 @@
 "f": "x_va6910d_XEN",
 "c": "XEN",
 "want": "England",
-"heard": "England",
+"heard": "England.",
 "score": 1.0
 },
 {
@@ -24209,7 +23943,7 @@
 "f": "x_vee0119_MZ",
 "c": "MZ",
 "want": "Mozambique",
-"heard": "Mozambique",
+"heard": "Mozambique.",
 "score": 1.0
 },
 {
@@ -24300,7 +24034,7 @@
 "f": "x_v0fd01a_IN",
 "c": "IN",
 "want": "India",
-"heard": "India",
+"heard": "India.",
 "score": 1.0
 },
 {
@@ -24321,7 +24055,7 @@
 "f": "x_v0fd01a_MU",
 "c": "MU",
 "want": "Mauritius",
-"heard": "Mauritius",
+"heard": "Mauritius.",
 "score": 1.0
 },
 {
@@ -24335,7 +24069,7 @@
 "f": "x_v0fd01a_PK",
 "c": "PK",
 "want": "Pakistan",
-"heard": "Pakistan.",
+"heard": "Pakistan",
 "score": 1.0
 },
 {
@@ -24356,7 +24090,7 @@
 "f": "x_v0fd01a_UG",
 "c": "UG",
 "want": "Uganda",
-"heard": "Uganda",
+"heard": "Uganda.",
 "score": 1.0
 },
 {
@@ -24399,13 +24133,6 @@
 "c": "IC",
 "want": "Canary Islands",
 "heard": "Canary Islands.",
-"score": 1.0
-},
-{
-"f": "x_ve09473_JM",
-"c": "JM",
-"want": "Jamaica",
-"heard": "Jamaica.",
 "score": 1.0
 },
 {
@@ -24475,7 +24202,7 @@
 "f": "x_v63ec26_CK",
 "c": "CK",
 "want": "Cook Islands",
-"heard": "Cook Islands",
+"heard": "Cook Islands.",
 "score": 1.0
 },
 {
@@ -24503,7 +24230,7 @@
 "f": "x_v63ec26_MK",
 "c": "MK",
 "want": "North Macedonia",
-"heard": "North Macedonia",
+"heard": "North Macedonia.",
 "score": 1.0
 },
 {
@@ -24511,6 +24238,13 @@
 "c": "MW",
 "want": "Malawi",
 "heard": "Malawi",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_NP",
+"c": "NP",
+"want": "Nepal",
+"heard": "Nepal.",
 "score": 1.0
 },
 {
@@ -24538,7 +24272,7 @@
 "f": "x_v86bfc9_AF",
 "c": "AF",
 "want": "Afghanistan",
-"heard": "Afghanistan",
+"heard": "Afghanistan.",
 "score": 1.0
 },
 {
@@ -24559,7 +24293,7 @@
 "f": "x_v86bfc9_EE",
 "c": "EE",
 "want": "Estonia",
-"heard": "Estonia",
+"heard": "Estonia.",
 "score": 1.0
 },
 {
@@ -24636,7 +24370,7 @@
 "f": "x_v86bfc9_VN",
 "c": "VN",
 "want": "Vietnam",
-"heard": "Vietnam",
+"heard": "Vietnam.",
 "score": 1.0
 },
 {
@@ -24657,7 +24391,7 @@
 "f": "x_v86bfc9_ZA",
 "c": "ZA",
 "want": "South Africa",
-"heard": "South Africa.",
+"heard": "South Africa",
 "score": 1.0
 },
 {
@@ -24706,7 +24440,7 @@
 "f": "x_vfc99b9_IS",
 "c": "IS",
 "want": "Iceland",
-"heard": "Iceland",
+"heard": "Iceland.",
 "score": 1.0
 },
 {
@@ -24714,6 +24448,20 @@
 "c": "KP",
 "want": "North Korea",
 "heard": "North Korea",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_LT",
+"c": "LT",
+"want": "Lithuania",
+"heard": "Lithuania.",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_MM",
+"c": "MM",
+"want": "Myanmar",
+"heard": "Myanmar",
 "score": 1.0
 },
 {
@@ -24735,6 +24483,13 @@
 "c": "SD",
 "want": "Sudan",
 "heard": "Sudan",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "Tunisia.",
 "score": 1.0
 },
 {
@@ -24776,7 +24531,7 @@
 "f": "x_v076e94_CX",
 "c": "CX",
 "want": "Christmas Island",
-"heard": "Christmas Island.",
+"heard": "Christmas Island",
 "score": 1.0
 },
 {
@@ -24790,7 +24545,7 @@
 "f": "x_v076e94_GB",
 "c": "GB",
 "want": "United Kingdom",
-"heard": "United Kingdom",
+"heard": "United Kingdom.",
 "score": 1.0
 },
 {
@@ -24804,7 +24559,7 @@
 "f": "x_v076e94_LC",
 "c": "LC",
 "want": "Saint Lucia",
-"heard": "St. Lucia",
+"heard": "St Lucia",
 "score": 1.0
 },
 {
@@ -24812,6 +24567,13 @@
 "c": "ME",
 "want": "Montenegro",
 "heard": "Montenegro.",
+"score": 1.0
+},
+{
+"f": "x_v076e94_MT",
+"c": "MT",
+"want": "Malta",
+"heard": "Malta.",
 "score": 1.0
 },
 {
@@ -24839,7 +24601,7 @@
 "f": "x_v076e94_TH",
 "c": "TH",
 "want": "Thailand",
-"heard": "Thailand",
+"heard": "Thailand.",
 "score": 1.0
 },
 {
@@ -24874,7 +24636,7 @@
 "f": "x_vb205f7_CO",
 "c": "CO",
 "want": "Colombia",
-"heard": "Colombia",
+"heard": "Colombia.",
 "score": 1.0
 },
 {
@@ -24944,21 +24706,21 @@
 "f": "x_vb205f7_SY",
 "c": "SY",
 "want": "Syria",
-"heard": "Syria.",
+"heard": "Syria",
 "score": 1.0
 },
 {
 "f": "x_vb205f7_VE",
 "c": "VE",
 "want": "Venezuela",
-"heard": "Venezuela",
+"heard": "Venezuela.",
 "score": 1.0
 },
 {
 "f": "x_vb205f7_XCA",
 "c": "XCA",
 "want": "Catalonia",
-"heard": "Catalonia",
+"heard": "Catalonia.",
 "score": 1.0
 },
 {
@@ -25008,13 +24770,6 @@
 "c": "IO",
 "want": "British Indian Ocean Territory",
 "heard": "British Indian Ocean Territory.",
-"score": 1.0
-},
-{
-"f": "x_vc3c100_LK",
-"c": "LK",
-"want": "Sri Lanka",
-"heard": "Sri Lanka.",
 "score": 1.0
 },
 {
@@ -25070,7 +24825,7 @@
 "f": "x_v7c5e32_EC",
 "c": "EC",
 "want": "Ecuador",
-"heard": "Ecuador",
+"heard": "Ecuador.",
 "score": 1.0
 },
 {
@@ -25091,7 +24846,7 @@
 "f": "x_v7c5e32_ID",
 "c": "ID",
 "want": "Indonesia",
-"heard": "Indonesia",
+"heard": "Indonesia.",
 "score": 1.0
 },
 {
@@ -25119,7 +24874,7 @@
 "f": "x_v7c5e32_NE",
 "c": "NE",
 "want": "Niger",
-"heard": "Niger",
+"heard": "Niger.",
 "score": 1.0
 },
 {
@@ -25155,6 +24910,13 @@
 "c": "XCO",
 "want": "Corsica",
 "heard": "Corsica.",
+"score": 1.0
+},
+{
+"f": "x_v7c5e32_XOS",
+"c": "XOS",
+"want": "South Ossetia",
+"heard": "South Ossetia.",
 "score": 1.0
 },
 {
@@ -25224,7 +24986,7 @@
 "f": "x_vd8f2ec_PR",
 "c": "PR",
 "want": "Puerto Rico",
-"heard": "Puerto Rico",
+"heard": "Puerto Rico!",
 "score": 1.0
 },
 {
@@ -25252,7 +25014,7 @@
 "f": "x_v668193_BN",
 "c": "BN",
 "want": "Brunei",
-"heard": "Brunei",
+"heard": "Brunei.",
 "score": 1.0
 },
 {
@@ -25273,7 +25035,7 @@
 "f": "x_v668193_GT",
 "c": "GT",
 "want": "Guatemala",
-"heard": "Guatemala",
+"heard": "Guatemala.",
 "score": 1.0
 },
 {
@@ -25294,7 +25056,7 @@
 "f": "x_v668193_NG",
 "c": "NG",
 "want": "Nigeria",
-"heard": "Nigeria",
+"heard": "Nigeria.",
 "score": 1.0
 },
 {
@@ -25400,6 +25162,13 @@
 "c": "AZ",
 "want": "Azerbaijan",
 "heard": "Azerbaijan",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_BN",
+"c": "BN",
+"want": "Brunei",
+"heard": "Brunei.",
 "score": 1.0
 },
 {
@@ -25529,6 +25298,13 @@
 "score": 1.0
 },
 {
+"f": "x_va6910d_FJ",
+"c": "FJ",
+"want": "Fiji",
+"heard": "Fiji",
+"score": 1.0
+},
+{
 "f": "x_va6910d_GL",
 "c": "GL",
 "want": "Greenland",
@@ -25568,6 +25344,13 @@
 "c": "MN",
 "want": "Mongolia",
 "heard": "Mongolia",
+"score": 1.0
+},
+{
+"f": "x_va6910d_MZ",
+"c": "MZ",
+"want": "Mozambique",
+"heard": "Mozambique.",
 "score": 1.0
 },
 {
@@ -25879,6 +25662,13 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_ET",
+"c": "ET",
+"want": "Ethiopia",
+"heard": "Ethiopia.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_IQ",
 "c": "IQ",
 "want": "Iraq",
@@ -25890,6 +25680,13 @@
 "c": "KM",
 "want": "Comoros",
 "heard": "Comoros.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_LR",
+"c": "LR",
+"want": "Liberia",
+"heard": "Liberia",
 "score": 1.0
 },
 {
@@ -26215,6 +26012,13 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_ME",
+"c": "ME",
+"want": "Montenegro",
+"heard": "Montenegro.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_MT",
 "c": "MT",
 "want": "Malta",
@@ -26254,6 +26058,13 @@
 "c": "XSC",
 "want": "Scotland",
 "heard": "Scotland",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_ZW",
+"c": "ZW",
+"want": "Zimbabwe",
+"heard": "Zimbabwe.",
 "score": 1.0
 },
 {
@@ -26380,6 +26191,13 @@
 "c": "GE",
 "want": "Georgia",
 "heard": "Georgia.",
+"score": 1.0
+},
+{
+"f": "x_vb205f7_GY",
+"c": "GY",
+"want": "Guyana",
+"heard": "Guyana",
 "score": 1.0
 },
 {
@@ -26516,10 +26334,24 @@
 "score": 1.0
 },
 {
+"f": "x_vc3c100_KZ",
+"c": "KZ",
+"want": "Kazakhstan",
+"heard": "Kazakhstan.",
+"score": 1.0
+},
+{
 "f": "x_vc3c100_MA",
 "c": "MA",
 "want": "Morocco",
 "heard": "Morocco.",
+"score": 1.0
+},
+{
+"f": "x_vc3c100_PE",
+"c": "PE",
+"want": "Peru",
+"heard": "Peru.",
 "score": 1.0
 },
 {
@@ -26719,6 +26551,13 @@
 "score": 1.0
 },
 {
+"f": "x_vd8f2ec_XEN",
+"c": "XEN",
+"want": "England",
+"heard": "England.",
+"score": 1.0
+},
+{
 "f": "x_v668193_AS",
 "c": "AS",
 "want": "American Samoa",
@@ -26775,6 +26614,13 @@
 "score": 1.0
 },
 {
+"f": "x_v668193_LU",
+"c": "LU",
+"want": "Luxembourg",
+"heard": "Luxembourg.",
+"score": 1.0
+},
+{
 "f": "x_v668193_MZ",
 "c": "MZ",
 "want": "Mozambique",
@@ -26821,6 +26667,13 @@
 "c": "AF",
 "want": "Afghanistan",
 "heard": "Afghanistan.",
+"score": 1.0
+},
+{
+"f": "x_v909bf9_BM",
+"c": "BM",
+"want": "Bermuda",
+"heard": "Bermuda.",
 "score": 1.0
 },
 {
@@ -26912,6 +26765,13 @@
 "c": "FI",
 "want": "Finland",
 "heard": "Finland.",
+"score": 1.0
+},
+{
+"f": "x_v4afa6e_GI",
+"c": "GI",
+"want": "Gibraltar",
+"heard": "Gibraltar.",
 "score": 1.0
 },
 {
@@ -27038,6 +26898,13 @@
 "c": "IM",
 "want": "Isle of Man",
 "heard": "Isle of Man",
+"score": 1.0
+},
+{
+"f": "x_va6910d_KG",
+"c": "KG",
+"want": "Kyrgyzstan",
+"heard": "Kyrgyzstan.",
 "score": 1.0
 },
 {
@@ -27230,6 +27097,13 @@
 "score": 1.0
 },
 {
+"f": "x_v0fd01a_CI",
+"c": "CI",
+"want": "Côte d'Ivoire",
+"heard": "Côte d'Ivoire.",
+"score": 1.0
+},
+{
 "f": "x_v0fd01a_ES",
 "c": "ES",
 "want": "Spain",
@@ -27304,6 +27178,13 @@
 "c": "US",
 "want": "United States",
 "heard": "United States.",
+"score": 1.0
+},
+{
+"f": "x_v0fd01a_XAB",
+"c": "XAB",
+"want": "Abkhazia",
+"heard": "Abkhazia.",
 "score": 1.0
 },
 {
@@ -27398,6 +27279,20 @@
 "score": 1.0
 },
 {
+"f": "x_ve09473_QA",
+"c": "QA",
+"want": "Qatar",
+"heard": "Qatar.",
+"score": 1.0
+},
+{
+"f": "x_ve09473_SK",
+"c": "SK",
+"want": "Slovakia",
+"heard": "Slovakia.",
+"score": 1.0
+},
+{
 "f": "x_ve09473_TC",
 "c": "TC",
 "want": "Turks and Caicos Islands",
@@ -27461,6 +27356,13 @@
 "score": 1.0
 },
 {
+"f": "x_v63ec26_IR",
+"c": "IR",
+"want": "Iran",
+"heard": "Iran.",
+"score": 1.0
+},
+{
 "f": "x_v63ec26_KN",
 "c": "KN",
 "want": "Saint Kitts and Nevis",
@@ -27489,10 +27391,24 @@
 "score": 1.0
 },
 {
+"f": "x_v63ec26_UZ",
+"c": "UZ",
+"want": "Uzbekistan",
+"heard": "Uzbekistan.",
+"score": 1.0
+},
+{
 "f": "x_v63ec26_XBC",
 "c": "XBC",
 "want": "British Columbia",
 "heard": "British Columbia.",
+"score": 1.0
+},
+{
+"f": "x_v63ec26_XSR",
+"c": "XSR",
+"want": "Sardinia",
+"heard": "Sardinia.",
 "score": 1.0
 },
 {
@@ -27643,10 +27559,24 @@
 "score": 1.0
 },
 {
+"f": "x_vfc99b9_FJ",
+"c": "FJ",
+"want": "Fiji",
+"heard": "Fiji.",
+"score": 1.0
+},
+{
 "f": "x_vfc99b9_GL",
 "c": "GL",
 "want": "Greenland",
 "heard": "Greenland.",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_HT",
+"c": "HT",
+"want": "Haiti",
+"heard": "Haiti.",
 "score": 1.0
 },
 {
@@ -27668,6 +27598,13 @@
 "c": "LU",
 "want": "Luxembourg",
 "heard": "Luxembourg.",
+"score": 1.0
+},
+{
+"f": "x_vfc99b9_MN",
+"c": "MN",
+"want": "Mongolia",
+"heard": "Mongolia",
 "score": 1.0
 },
 {
@@ -27797,6 +27734,13 @@
 "score": 1.0
 },
 {
+"f": "x_v076e94_TJ",
+"c": "TJ",
+"want": "Tajikistan",
+"heard": "Tajikistan.",
+"score": 1.0
+},
+{
 "f": "x_v076e94_UG",
 "c": "UG",
 "want": "Uganda",
@@ -27902,6 +27846,13 @@
 "score": 1.0
 },
 {
+"f": "x_vb205f7_PY",
+"c": "PY",
+"want": "Paraguay",
+"heard": "Paraguay.",
+"score": 1.0
+},
+{
 "f": "x_vb205f7_SI",
 "c": "SI",
 "want": "Slovenia",
@@ -27944,6 +27895,13 @@
 "score": 1.0
 },
 {
+"f": "x_vc3c100_CK",
+"c": "CK",
+"want": "Cook Islands",
+"heard": "Cook Islands.",
+"score": 1.0
+},
+{
 "f": "x_vc3c100_DE",
 "c": "DE",
 "want": "Germany",
@@ -27983,6 +27941,20 @@
 "c": "MW",
 "want": "Malawi",
 "heard": "Malawi.",
+"score": 1.0
+},
+{
+"f": "x_vc3c100_NP",
+"c": "NP",
+"want": "Nepal",
+"heard": "Nepal.",
+"score": 1.0
+},
+{
+"f": "x_vc3c100_PN",
+"c": "PN",
+"want": "Pitcairn Islands",
+"heard": "Pitcairn Islands",
 "score": 1.0
 },
 {
@@ -28112,6 +28084,13 @@
 "score": 1.0
 },
 {
+"f": "x_vd8f2ec_BW",
+"c": "BW",
+"want": "Botswana",
+"heard": "Botswana!",
+"score": 1.0
+},
+{
 "f": "x_vd8f2ec_DK",
 "c": "DK",
 "want": "Denmark",
@@ -28154,10 +28133,24 @@
 "score": 1.0
 },
 {
+"f": "x_vd8f2ec_PS",
+"c": "PS",
+"want": "Palestine",
+"heard": "Palestine.",
+"score": 1.0
+},
+{
 "f": "x_vd8f2ec_SV",
 "c": "SV",
 "want": "El Salvador",
 "heard": "El Salvador",
+"score": 1.0
+},
+{
+"f": "x_vd8f2ec_TN",
+"c": "TN",
+"want": "Tunisia",
+"heard": "Tunisia!",
 "score": 1.0
 },
 {
@@ -28221,6 +28214,13 @@
 "c": "ME",
 "want": "Montenegro",
 "heard": "Montenegro.",
+"score": 1.0
+},
+{
+"f": "x_v668193_PH",
+"c": "PH",
+"want": "Philippines",
+"heard": "Philippines",
 "score": 1.0
 },
 {
