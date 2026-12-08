@@ -1980,7 +1980,7 @@ function simStep(){if(!sim)return;const a=sim.plan[sim.i++];if(!a){simStop(true)
   sim.timer=setTimeout(()=>{if(sim!==me||sim.paused)return;let fired=false;const go=()=>{if(fired||sim!==me||sim.paused||sim.manual)return;fired=true;clearTimeout(sim.timer);simStep()};
    sayTwelvePhrase(vv,go);sim.timer=setTimeout(go,6000)},Math.max(1200,(S.cfg.pause12||4)*1000-1600)/sim.speed);return}
  simSched(a.pre12?Math.max(2400,(S.cfg.pause12||4)*1000):a.d)}
-function simStop(done){if(!sim)return;clearTimeout(sim.timer);sim=null;renderPanel();if(done)toast('The show has finished.')}
+function simStop(done){if(!sim)return;clearTimeout(sim.timer);sim=null;renderPanel();if(expo){expEnd(done);if(done)toast('The show has finished – the video is being saved…');return}if(done)toast('The show has finished.')}
 const simOpt={manual:false,split:false,speed:1,own:false};const SPD=[.25,.5,.75,1,1.25,1.5,2,3,4];
 
 /* ---- panel rendering ---- */
@@ -2025,7 +2025,7 @@ function pSetup(){const lock=lockParts();
   <label class="lbl">Pause before the 12 points</label><div class="rng"><input type="range" id="p12" min="2" max="12" step="0.5" value="${S.cfg.pause12||4}"><output>${S.cfg.pause12||4} s</output></div>
   <label class="lbl">Time per televote country</label><div class="rng"><input type="range" id="tvsec" min="3" max="15" step="1" value="${S.cfg.tvSec||5}"><output>${S.cfg.tvSec||5} s</output></div>
   <label class="lbl">Time per televote country – last 8</label><div class="rng"><input type="range" id="tvend" min="3" max="40" step="1" value="${S.cfg.tvEnd||25}"><output>${S.cfg.tvEnd||25} s</output></div>
-  <div class="row2" style="margin-top:10px">${sim?`<button class="btn warn" data-a="simStop">${ICON.stop}Stop the show</button>`:`<button class="btn pri" data-a="simStart">${ICON.play}${simOpt.own?'Run with my jury votes':'Generate points & run'}</button>`}</div>`}`,true);
+  <div class="row2" style="margin-top:10px">${sim?`<button class="btn warn" data-a="simStop">${ICON.stop}Stop the show</button>`:`<button class="btn pri" data-a="simStart">${ICON.play}${simOpt.own?'Run with my jury votes':'Generate points & run'}</button>`}</div>${DESK&&!sim&&!rec?`<div class="row2" style="margin-top:8px"><button class="btn" data-a="simExport" title="Runs the show on a hidden Full HD scoreboard and saves it as an MP4 video">${ICON.play}Export as video (Full HD MP4)</button></div>`:''}${expo?'<p class="note" style="margin:8px 0 0">🎬 Exporting the video – it is saved when the show ends. Stopping the show saves what has been recorded so far.</p>':''}`}`,true);
  h+=sec('parts','Participants',`${S.parts.length} on the scoreboard · ${S.extras.length} voter only`,`${lock?'<p class="note" style="margin:0 0 8px">🔒 Locked during the show. Click <b>Clear all points</b> if you want to change the participants.</p>':''}
   <div class="row2"><input class="inp" id="filter" placeholder="Filter countries…" value="${esc(filter)}"><select class="inp" id="packsel" style="flex:0 0 auto;width:auto" aria-label="Country group">${CONT.map(([v,t])=>`<option value="${v}" ${(S.cfg.packs||'e')===v?'selected':''}>${t}</option>`).join('')}</select></div>
   <div class="list" id="clist">${countryList()}</div>
@@ -2151,7 +2151,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec)openSec[d.dataset.sec]=d.open},true);
 $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,d=t.dataset;ac();
  switch(a){
- case 'rec':recToggle();break;
+ case 'rec':recToggle();break;case 'simExport':expStart();break;
  case 'intro':toggleIntro();break;
  case 'logoPick':$('#logofile').click();break;
  case 'logoDel':commit(()=>{S.cfg.logo=null},false);IDB.del('logo').catch(()=>{});break;
@@ -2237,21 +2237,37 @@ if(DESK){
 let deskDisp=1,rec=null,recT0=0,recTick=0,recQ=Promise.resolve();
 function recUI(){const b=$('#recbtn');if(!b)return;b.hidden=!(rec||(DESK&&deskBoard&&deskDisp>=2));b.classList.toggle('on',!!rec);
  const t=rec?Math.floor((Date.now()-recT0)/1000):0;b.querySelector('.rt').textContent=rec?`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`:'';b.title=rec?'Stop recording':'Record the scoreboard (second screen)'}
+const REC_MIME=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1,opus','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+let expo=null;
+async function recBegin(video,msg){let st;try{st=await navigator.mediaDevices.getDisplayMedia({video,audio:true})}catch(e){toast('The recording could not start.');return false}
+ const mime=REC_MIME.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+ if(!mime){st.getTracks().forEach(t=>t.stop());toast('Recording is not supported here.');return false}
+ const ext=mime.startsWith('video/mp4')?'mp4':'webm';
+ await DESK.recStart(ext);const r=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:16e6,audioBitsPerSecond:192e3});
+ r.ondataavailable=e=>{if(e.data&&e.data.size){const d=e.data;recQ=recQ.then(()=>d.arrayBuffer()).then(b=>DESK.recChunk(new Uint8Array(b))).catch(()=>{})}};
+ r.onstop=()=>{st.getTracks().forEach(t=>t.stop());rec=null;clearInterval(recTick);const wasExp=!!expo;if(expo){clearTimeout(expo.t);simOpt.manual=expo.manual;simOpt.split=expo.split;expo=null;DESK.expClose()}recUI();renderPanel();
+  recQ.then(()=>DESK.recEnd(S.name)).then(f=>{if(f){toast(wasExp?'Video exported.':'Recording saved.');DESK.recShow(f)}})};
+ st.getVideoTracks()[0].addEventListener('ended',()=>{if(r.state!=='inactive')r.stop()});
+ r.start(1000);rec=r;recT0=Date.now();recTick=setInterval(recUI,1000);recUI();if(msg)toast(msg);return true}
 async function recToggle(){if(!DESK)return;if(rec){rec.stop();return}
  if(!(deskBoard&&deskDisp>=2)){toast('Recording works when the scoreboard is open on a second screen.');return}
- let st;try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60}},audio:true})}catch(e){toast('The recording could not start.');return}
- const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
- if(!mime){st.getTracks().forEach(t=>t.stop());toast('Recording is not supported here.');return}
- await DESK.recStart();const r=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:10e6,audioBitsPerSecond:192e3});
- r.ondataavailable=e=>{if(e.data&&e.data.size){const d=e.data;recQ=recQ.then(()=>d.arrayBuffer()).then(b=>DESK.recChunk(new Uint8Array(b))).catch(()=>{})}};
- r.onstop=()=>{st.getTracks().forEach(t=>t.stop());rec=null;clearInterval(recTick);recUI();recQ.then(()=>DESK.recEnd(S.name)).then(f=>{if(f){toast('Recording saved.');DESK.recShow(f)}})};
- st.getVideoTracks()[0].addEventListener('ended',()=>{if(r.state!=='inactive')r.stop()});
- r.start(1000);rec=r;recT0=Date.now();recTick=setInterval(recUI,1000);recUI();toast('Recording the scoreboard… click the red button again to stop.')}
+ await recBegin({height:{ideal:1080},frameRate:{ideal:60}},'Recording the scoreboard… click the red button again to stop.')}
+/* export the whole computer show as a Full HD MP4 – a hidden 1920×1080 scoreboard is recorded while the show runs */
+async function expStart(){if(!DESK||rec||sim)return;
+ if(S.parts.length<2||!S.order.length){toast('Add at least 2 countries first.');return}
+ if(!await ask('Export the show as a video?','The show runs on its own on a hidden Full HD (1920×1080) scoreboard and is saved as an MP4 video when it ends. It takes as long as the show itself – keep the app open (you can use other programs meanwhile). The speed and “Use the jury votes I set” options are used. Points already given will be replaced.','Export video'))return;
+ autoStop();toast('Preparing the video export…');await DESK.expOpen();
+ expo={manual:simOpt.manual,split:simOpt.split,t:0};simOpt.manual=false;simOpt.split=false;
+ const ok=await recBegin({width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:60}},'Exporting the video… the show is running, you can stop it any time.');
+ if(!ok){simOpt.manual=expo.manual;simOpt.split=expo.split;expo=null;DESK.expClose();return}
+ setTimeout(()=>{if(expo&&rec)simStart()},800)}
+function expEnd(done){if(!expo||!rec)return;clearTimeout(expo.t);expo.t=setTimeout(()=>{if(rec)rec.stop()},done?9000:300)}
 function updText(){const u=updState;if(!u)return 'Updates are checked automatically.';return u.state==='checking'?'Checking for updates…':u.state==='latest'?'You have the latest version.':u.state==='downloading'?`Downloading version ${u.version||''}${u.percent?' · '+u.percent+' %':''}…`:u.state==='ready'?`Version ${u.version} is ready.`:u.state==='off'?'Automatic updates are not set up in this version yet.':u.state==='error'?'Couldn’t check for updates. Check your internet connection.':''}
 function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&&!updLater){b.hidden=false;b.innerHTML=`<span>Version ${esc(u.version)} is ready.${sim||(S.phase==='tele')?' A show is running – restarting interrupts it.':''}</span><button class="btn pri" data-a="updNow">Restart now</button><button class="btn gh" data-a="updLater">Later</button>`}else b.hidden=true;if($('#modal .stabs'))settings()}
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.2','8 Dec 2026',['New: Export as video (Simulation section, desktop app) – runs the whole show on a hidden Full HD 1920×1080 scoreboard and saves it as an MP4 video; no second screen needed','Recording the second screen now saves an MP4 video in Full HD quality instead of WebM']],
 ['1.3.1','8 Dec 2026',['New button Clear all juries (Jury vote tab and Jury votes editor) removes the points of every jury at once; it asks first and can be undone with Undo','New scoreboard design Starlight Square (Settings → Visual): like Starlight, but with square flags and the points in a white square instead of a circle; comes with the orange colour theme Sunrise Orange']],
 ['1.3.0','8 Dec 2026',['New scoreboard design Velvet (Settings → Visual): slim dark rows with capital names; a row lights up crimson when it gets points and the points show where the flag was, 12 points turn the row white; voting country is dimmed. Comes with the colour theme Velvet Crimson']],
 ['1.2.9','8 Dec 2026',['Profile: sign in with your Google account (Profile in the main menu or the person button at the top) and your progress saves automatically – the contest you are working on, for example jury votes you set only halfway, your saved contests and your settings','Sign in with the same account on another computer or phone and carry on where you left off','In the Windows app the sign-in opens in your web browser']],
