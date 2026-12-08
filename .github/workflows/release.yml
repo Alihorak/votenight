@@ -27,7 +27,8 @@ jobs:
         shell: bash
         env:
           GSECRET: ${{ secrets.GOOGLE_DESKTOP_SECRET }}
-        run: node -e "require('fs').writeFileSync('app/gauth.json', JSON.stringify({secret: process.env.GSECRET || ''}))"
+        run: |
+          node -e "require('fs').writeFileSync('app/gauth.json', JSON.stringify({secret: process.env.GSECRET || ''}))"
       - run: npx electron-builder --win nsis --x64 --publish never
       - name: Publish one release with the installer, latest.yml and blockmap
         shell: bash
