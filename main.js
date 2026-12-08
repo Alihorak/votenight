@@ -101,6 +101,49 @@ ipcMain.handle('rec:end', async (_e, name) => {
 });
 ipcMain.on('rec:show', (_e, f) => { if (f) shell.showItemInFolder(f); });
 
+/* ---------- profile: Google sign-in in the real browser (Google does not allow it inside apps) ---------- */
+// the client secret is added when the installer is built (GitHub secret GOOGLE_DESKTOP_SECRET -> app/gauth.json)
+const GOOGLE_DESKTOP = { id: '512127773800-npoo87i6np9k2g6dennsr8smkmqm674r.apps.googleusercontent.com', secret: (() => { try { return require('./app/gauth.json').secret || ''; } catch (e) { return ''; } })() };
+let authSrv = null;
+ipcMain.handle('auth:google', () => new Promise((resolve) => {
+  const http = require('http'), crypto = require('crypto');
+  if (authSrv) { try { authSrv.close(); } catch (e) {} authSrv = null; }
+  const b64 = b => b.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const verifier = b64(crypto.randomBytes(32)), state = b64(crypto.randomBytes(16));
+  const challenge = b64(crypto.createHash('sha256').update(verifier).digest());
+  let done = false, timer = null, redirect = '';
+  const finish = v => { if (done) return; done = true; clearTimeout(timer); setTimeout(() => { try { srv.close(); } catch (e) {} if (authSrv === srv) authSrv = null; }, 500); if (ctl && !ctl.isDestroyed()) { if (ctl.isMinimized()) ctl.restore(); ctl.show(); ctl.focus(); } resolve(v); };
+  const page = (title, text) => `<!doctype html><meta charset="utf-8"><title>${title}</title><body style="font-family:system-ui,sans-serif;background:#12103a;color:#fff;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><div><div style="font-size:54px;font-weight:800;color:#ffb400">12</div><h1 style="font-size:24px">${title}</h1><p style="opacity:.8">${text}</p></div>`;
+  const srv = http.createServer(async (req, res) => {
+    const u = new URL(req.url, 'http://127.0.0.1');
+    if (u.pathname !== '/') { res.writeHead(404); res.end(); return; }
+    const code = u.searchParams.get('code');
+    if (u.searchParams.get('state') !== state || !code) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(page('Sign-in cancelled', 'You can close this tab and go back to Douze Punkte Simulator.'));
+      finish({ error: u.searchParams.get('error') || 'cancelled' }); return;
+    }
+    try {
+      const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ code, client_id: GOOGLE_DESKTOP.id, client_secret: GOOGLE_DESKTOP.secret, redirect_uri: redirect, grant_type: 'authorization_code', code_verifier: verifier }) });
+      const j = await r.json();
+      if (!j.id_token) throw new Error(j.error_description || j.error || 'no token');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(page('You are signed in', 'You can close this tab and go back to Douze Punkte Simulator.'));
+      finish({ idToken: j.id_token });
+    } catch (e) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(page('Sign-in failed', 'Please go back to Douze Punkte Simulator and try again.'));
+      finish({ error: String(e.message || e) });
+    }
+  });
+  authSrv = srv;
+  srv.on('error', e => finish({ error: String(e.message || e) }));
+  srv.listen(0, '127.0.0.1', () => {
+    redirect = 'http://127.0.0.1:' + srv.address().port;
+    const q = new URLSearchParams({ client_id: GOOGLE_DESKTOP.id, redirect_uri: redirect, response_type: 'code', scope: 'openid email profile', code_challenge: challenge, code_challenge_method: 'S256', state, prompt: 'select_account' });
+    shell.openExternal('https://accounts.google.com/o/oauth2/v2/auth?' + q);
+    timer = setTimeout(() => finish({ error: 'timeout' }), 5 * 60 * 1000);
+  });
+}));
+ipcMain.on('auth:cancel', () => { if (authSrv) { try { authSrv.close(); } catch (e) {} authSrv = null; } });
+
 ipcMain.handle('board:toggle', () => { toggleBoard(); return !!board; });
 ipcMain.handle('board:isOpen', () => !!(board && !board.isDestroyed()));
 ipcMain.handle('app:version', () => app.getVersion());
