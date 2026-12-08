@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signing in – Douze Punkte Simulator</title>
+<style>body{font-family:system-ui,sans-serif;background:#12103a;color:#fff;display:grid;place-items:center;height:100vh;margin:0;text-align:center}b{font-size:54px;color:#ffb400}</style>
+</head>
+<body>
+<div><b>12</b><p id="t">Signing you in…</p></div>
+<script>
+// Google sends the sign-in result here. Hand it to the app (same-origin storage event) and close.
+(function(){
+  var h = location.hash.slice(1), mode = '';
+  try { mode = localStorage.getItem('votenight.authmode') || ''; localStorage.setItem('votenight.authret', h + '&ts=' + Date.now()); } catch (e) {}
+  if (mode === 'redirect') { location.replace('./'); return; }
+  document.getElementById('t').textContent = 'You are signed in. You can close this window.';
+  setTimeout(function(){ try { window.close(); } catch (e) {} }, 300);
+})();
+</script>
+</body>
+</html>
