@@ -21,6 +21,7 @@
 [data-pal=emerald]{--bg0:2,18,11;--bg1:5,40,25;--bg2:10,72,44;--panel:3,24,15;--a1:32,180,110;--a2:120,220,150;--row1:30,140,90;--row2:16,96,60;--row3:10,60,38;--ink:8,80,48;--text:238,255,246;--muted:150,205,180;--rt:238,255,246;--scb:rgba(2,18,11,.42);--dbg:linear-gradient(90deg,#fff,#d6f7e6);--dink:#07502f}
 [data-pal=sunset]{--bg0:22,4,24;--bg1:52,8,48;--bg2:100,14,84;--panel:30,5,30;--a1:226,56,150;--a2:255,140,90;--row1:190,50,130;--row2:128,28,96;--row3:74,16,62;--ink:120,14,80;--text:255,240,248;--muted:220,160,196;--rt:255,240,248;--scb:rgba(22,4,24,.42);--dbg:linear-gradient(90deg,#fff,#ffdbee);--dink:#780e50}
 [data-pal=velvet]{--bg0:14,4,9;--bg1:42,8,22;--bg2:96,16,42;--panel:24,6,14;--a1:184,24,62;--a2:232,72,104;--row1:40,10,22;--row2:30,8,17;--row3:22,6,13;--ink:110,14,40;--text:255,244,247;--muted:206,156,172;--rt:255,255,255;--scb:rgba(0,0,0,0);--dbg:linear-gradient(90deg,#fff,#f6dfe6);--dink:#6e0e28}
+[data-pal=sunrise]{--bg0:22,6,4;--bg1:122,32,14;--bg2:170,52,24;--panel:36,10,6;--a1:242,86,44;--a2:255,150,70;--row1:236,80,42;--row2:200,60,30;--row3:120,32,14;--ink:90,20,6;--text:255,246,240;--muted:236,184,160;--rt:255,255,255;--scb:rgba(40,8,4,.4);--dbg:linear-gradient(90deg,#fff,#ffe3d6);--dink:#7a2008}
 [data-pal=blood]{--bg0:26,8,4;--bg1:60,18,8;--bg2:151,45,21;--panel:34,10,5;--a1:255,108,52;--a2:255,170,80;--row1:200,70,34;--row2:140,44,20;--row3:84,26,12;--ink:140,40,10;--text:255,244,238;--muted:225,170,150;--rt:255,244,238;--scb:rgba(26,8,4,.42);--dbg:linear-gradient(90deg,#fff,#ffe1d2);--dink:#7c2408}
 [data-pal=midnight]{--bg0:3,8,34;--bg1:8,26,74;--bg2:18,56,132;--panel:5,14,46;--a1:64,140,255;--a2:120,200,255;--row1:34,86,170;--row2:22,62,138;--row3:14,40,104;--ink:10,40,110;--text:236,246,255;--muted:150,186,232;--rt:186,224,255;--scb:rgba(0,0,0,0);--dbg:linear-gradient(90deg,#eaf4ff,#bfdcff);--dink:#0a2a6e}
 [data-pal=lagoon]{--bg0:2,28,30;--bg1:6,58,60;--bg2:12,98,96;--panel:4,38,40;--a1:30,200,170;--a2:120,240,210;--row1:42,150,136;--row2:28,120,110;--row3:18,90,84;--ink:6,70,64;--text:236,255,250;--muted:150,215,205;--rt:236,255,250;--scb:rgba(0,40,40,.42);--dbg:linear-gradient(90deg,#fff,#d4fff4);--dink:#064640}
@@ -1199,6 +1200,19 @@ select.inp{padding-right:30px}
 [data-skin=velvet] .sp{border-radius:0}
 [data-skin=velvet] .sp .snm{text-transform:uppercase;font-weight:800}
 [data-skin=velvet] .aw i,[data-skin=velvet] .sp .spaw i{border-radius:0}
+
+/* ===== Starlight Square: Starlight with squares instead of circles ===== */
+.stsq[data-skin=starlight] .row .pp,.stsq[data-skin=starlight] .fly,.stsq[data-skin=starlight] .fly.t12,.stsq[data-skin=starlight] .aw i,.stsq[data-skin=starlight] .sp .spaw i,.stsq[data-skin=starlight] .row .pp.tv,.stsq[data-skin=starlight] .fly.tvc{border-radius:calc(var(--rh)*.05)!important}
+.stsq[data-skin=starlight] .sp .spaw i{width:calc(var(--rh)*.5)}
+.stsq[data-skin=starlight] .row .fl{border-radius:calc(var(--rh)*.04)!important}
+.stsq[data-skin=starlight] .row{background:linear-gradient(90deg,rgba(var(--row2),calc(var(--ra) * .95)) 0%,rgba(var(--row1),calc(var(--ra) * .92)) 55%,rgba(var(--row3),calc(var(--ra) * .8)) 100%)!important}
+.stsq[data-skin=starlight] .row.got,.stsq[data-skin=starlight] .row.nowin{background:linear-gradient(90deg,#ffb24c 0%,#ff8f3e 45%,rgba(var(--row1),.92) 100%)!important}
+.stsq[data-skin=starlight] .row.tw,.stsq[data-skin=starlight] .row.tvx{background:linear-gradient(90deg,#fff4cc 0%,#ffd36b 45%,#ffa040 100%)!important;color:#3a0e04}
+.stsq[data-skin=starlight] .row.tw .nm,.stsq[data-skin=starlight] .row.tw .sc,.stsq[data-skin=starlight] .row.tvx .nm,.stsq[data-skin=starlight] .row.tvx .sc{color:#3a0e04!important;text-shadow:none}
+.stsq[data-skin=starlight] .row.got .nm,.stsq[data-skin=starlight] .row.got .sc,.stsq[data-skin=starlight] .row.nowin .nm,.stsq[data-skin=starlight] .row.nowin .sc{color:#3a0e04!important;text-shadow:none}
+.stsq[data-skin=starlight] .row.dn{background:linear-gradient(90deg,rgba(var(--row3),.95) 0%,rgba(var(--row2),.7) 45%,rgba(var(--bg1),.85) 100%)!important}
+.stsq[data-skin=starlight] .row.t6{background:linear-gradient(90deg,#ff9c42 0%,rgba(var(--row1),.95) 45%,rgba(var(--row2),.9) 100%)!important}
+.stsq[data-skin=starlight] .row.vt{opacity:.55}
 </style>
 </head>
 <body data-pal="purple">
@@ -1243,8 +1257,8 @@ const SAMPLE={name:'Grand Final',entries:[['NO','Kyle Alessandro','Lighter'],['L
 /* friendly neighbours for the computer show (a simple model, not real data) */
 const BLOCS=[['SE','NO','DK','FI','IS'],['EE','LV','LT','FI'],['HR','RS','BA','SI','ME','MK','AT'],['RU','UA','BY','AM','GE','MD','AZ','KZ'],['GR','CY'],['RO','MD'],['ES','PT','AD','FR'],['DE','AT','CH','NL'],['NL','BE','LU','FR'],['IT','SM','MT','AL','CH'],['AL','MK','XK','IT','GR'],['TR','AZ'],['GB','IE','AU','MT'],['IL','CY'],['PL','UA','LT','IE','GB'],['CZ','SK','PL','UA']];
 const BL_SET=new Set();BLOCS.forEach(g=>g.forEach(a=>g.forEach(b=>{if(a!==b)BL_SET.add(a+'>'+b)})));
-const THEMES=[['purple','Violet Stage','#7B5CFF','#1D1570'],['midnight','Arena Blue','#408CFF','#081A4A'],['lagoon','Aurora Teal','#1EC8AA','#063A3C'],['red','Ruby Spotlight','#E8243E','#5C0816'],['ocean','Baltic Wave','#14A0DC','#064062'],['emerald','Emerald Isle','#20B46E','#0A482C'],['sunset','Flamingo','#E23896','#640E54'],['blood','Ember','#FF6C34','#972D15'],['navy','Royal Navy (light rows)','#4862FF','#0B0B45'],['velvet','Velvet Crimson','#B8183E','#1E0610']];
-const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the right','purple','rect'],['pill','Pill','Score outside, round flags, lowercase names','midnight','circle'],['block','Block','Square flags, score right next to the flag','lagoon','square'],['bubble','Bubble','Score bubble, dark name tag on a light row','navy','circle'],['starlight','Starlight','Flat navy bars, points pop up in a white disc over the flag','navy','circle'],['velvet','Velvet','Slim dark rows, capital names, rows light up crimson when they get points','velvet','rect']];
+const THEMES=[['purple','Violet Stage','#7B5CFF','#1D1570'],['midnight','Arena Blue','#408CFF','#081A4A'],['lagoon','Aurora Teal','#1EC8AA','#063A3C'],['red','Ruby Spotlight','#E8243E','#5C0816'],['ocean','Baltic Wave','#14A0DC','#064062'],['emerald','Emerald Isle','#20B46E','#0A482C'],['sunset','Flamingo','#E23896','#640E54'],['blood','Ember','#FF6C34','#972D15'],['navy','Royal Navy (light rows)','#4862FF','#0B0B45'],['velvet','Velvet Crimson','#B8183E','#1E0610'],['sunrise','Sunrise Orange','#F2552C','#4A1209']];
+const SKINS=[['classic','Classic','Gradient rows, flag at the left, score at the right','purple','rect'],['pill','Pill','Score outside, round flags, lowercase names','midnight','circle'],['block','Block','Square flags, score right next to the flag','lagoon','square'],['bubble','Bubble','Score bubble, dark name tag on a light row','navy','circle'],['starlight','Starlight','Flat navy bars, points pop up in a white disc over the flag','navy','circle'],['velvet','Velvet','Slim dark rows, capital names, rows light up crimson when they get points','velvet','rect'],['starsq','Starlight Square','Like Starlight, with square flags and points in a white square','sunrise','square']];
 const BGS=[['classic','Classic'],['aurora','Aurora'],['silk','Silk Lines'],['stars','Stars'],['grid','Grid']];
 const SCALE_DEF=[12,10,8,7,6,5,4,3,2,1];
 const BL={
@@ -1587,8 +1601,8 @@ function makeBoard(host){
  }
  function fitAll(){stage.querySelectorAll('.fit').forEach(sp=>{const box=sp.parentElement;if(!box)return;sp.style.transform='';if(box.classList.contains('n')&&box.closest('.sl')){sp.style.fontSize='';const w=sp.scrollWidth,av=box.clientWidth;if(w>av&&av>0)sp.style.fontSize=Math.max(55,Math.floor(av/w*100))+'%';return}const w=sp.scrollWidth,avail=box.clientWidth-(box.classList.contains('nm')?parseFloat(getComputedStyle(box).paddingLeft)+parseFloat(getComputedStyle(box).paddingRight):0);if(w>avail&&avail>0){sp.style.transform=`scaleX(${Math.max(.45,avail/w).toFixed(3)})`}})}
  function render(s,quiet){ST=s;if(!s)return;const c=s.cfg,L=BL[c.boardLang]||BL.en,lang=c.boardLang;
-  applyTheme(stage,c);stage.dataset.skin=c.skin||'classic';stage.dataset.fs=c.flagShape||'rect';
-  {const shp=c.flagShape||'rect',star=c.skin==='starlight',round=!star&&(c.skin==='pill'||c.skin==='bubble'),full=!star&&((c.skin==='block')||(c.flagStyle==='edge'&&shp!=='circle'&&!round));const st=stage.style,u=x=>`calc(var(--rh)*${x})`;
+  applyTheme(stage,c);stage.dataset.skin=c.skin==='starsq'?'starlight':(c.skin||'classic');stage.classList.toggle('stsq',c.skin==='starsq');stage.dataset.fs=c.flagShape||'rect';
+  {const shp=c.flagShape||'rect',star=c.skin==='starlight'||c.skin==='starsq',round=!star&&(c.skin==='pill'||c.skin==='bubble'),full=!star&&((c.skin==='block')||(c.flagStyle==='edge'&&shp!=='circle'&&!round));const st=stage.style,u=x=>`calc(var(--rh)*${x})`;
    if(full){st.setProperty('--fw',u(shp==='rect'?1.5:1));st.setProperty('--fh','100%');st.setProperty('--fml','0px');st.setProperty('--frad','0px')}
    else{st.setProperty('--fw',u(shp==='rect'?1:.76));st.setProperty('--fh',u(shp==='rect'?.66:.76));st.setProperty('--fml',u(.16));st.setProperty('--frad',shp==='circle'?'50%':u(.1));
     if(c.skin==='velvet'){const r=shp==='rect';st.setProperty('--fw',u(r?.62:.46));st.setProperty('--fh',u(r?.42:.46));st.setProperty('--fml',u(.22));st.setProperty('--frad',shp==='circle'?'50%':u(.03))}
@@ -1938,7 +1952,7 @@ function pOwn(){if(!S.order.length)return '';const v=S.order.includes(ownV)?ownV
  return `<div class="ownbox"><div class="ownh"><b>Jury votes</b><span>${done} of ${S.order.length} complete${done<S.order.length?' – the rest will be generated':''}</span></div>
  <div class="row2"><select class="inp" id="ownv" aria-label="Jury">${S.order.map((o,i)=>`<option value="${o}" ${o===v?'selected':''}>${i+1}. ${esc(nameOf(o))}${juryDone(o)?' ✓':''}</option>`).join('')}</select></div>
  <div class="owng">${vals.map(x=>`<label><b>${x}</b><select class="inp" data-ownx="${x}"><option value="">—</option>${opts.map(p=>{const used=Object.entries(g).some(([k,c])=>c===p&&+k!==x&&vals.includes(+k));return `<option value="${p}" ${g[x]===p?'selected':''} ${used?'disabled':''}>${esc(nameOf(p))}</option>`}).join('')}</select></label>`).join('')}</div>
- <div class="row2"><button class="btn gh sm" data-a="ownRand">${ICON.dice}Random</button><button class="btn gh sm" data-a="ownClr">Clear</button><button class="btn sm" data-a="ownNext">Next jury${ICON.next}</button></div></div>`}
+ <div class="row2"><button class="btn gh sm" data-a="ownRand">${ICON.dice}Random</button><button class="btn gh sm" data-a="ownClr">Clear</button><button class="btn gh sm" data-a="ownClrAll" ${done||Object.keys(S.jury||{}).length?'':'disabled'}>Clear all juries</button><button class="btn sm" data-a="ownNext">Next jury${ICON.next}</button></div></div>`}
 function juryDone(v){const g=S.jury[v]||{},vals=voterVals(v);const got=vals.map(x=>g[x]).filter(p=>p&&p!==v&&S.parts.includes(p));return got.length===vals.length&&new Set(got).size===got.length}
 function simStart(){if(S.parts.length<2||!S.order.length){toast('Add at least 2 countries first.');return}
  if(simOpt.own){const keepJ=S.jury,keepT=S.tele,keepB=S.teleB,hasT=Object.values(S.tele||{}).some(x=>+x>0);const mine=S.order.filter(juryDone);
@@ -2041,7 +2055,7 @@ function pJury0(){
  ${S.cfg.greet!==false&&spkName(S,v)?`<div class="spkrow2"><span>Spokesperson</span><b>${esc(spkName(S,v))}</b><button class="btn gh sm" data-a="spkSay" title="Play the greeting again">${ICON.play||'▶'}</button></div>`:''}
  <div class="pills">${rowsP.map(r=>`<div>${r.map(pill).join('')}</div>`).join('')}</div>
  <p class="hint">${armed!=null?`Giving <b>${pe(armed)}</b> – pick a country below or click its row on the scoreboard.`:`All scores given. Click a score to change who gets it.`}${note?'<br>'+note:''}</p>
- <div class="row2"><button class="btn gh" data-a="prev" ${S.cur===0?'disabled':''}>${ICON.prev}Previous</button><button class="btn" data-a="undo">${ICON.undo}Undo</button><button class="btn" data-a="rand">${ICON.dice}Fill randomly</button><button class="btn gh" data-a="clearJ">Clear jury</button></div>
+ <div class="row2"><button class="btn gh" data-a="prev" ${S.cur===0?'disabled':''}>${ICON.prev}Previous</button><button class="btn" data-a="undo">${ICON.undo}Undo</button><button class="btn" data-a="rand">${ICON.dice}Fill randomly</button><button class="btn gh" data-a="clearJ">Clear jury</button><button class="btn gh" data-a="clearAllJ" ${Object.keys(S.jury||{}).length?'':'disabled'}>Clear all juries</button></div>
  ${S.cfg.low!=='all'?`<div class="row2" style="margin-top:8px"><button class="btn" data-a="reveal" ${pend.length?'':'disabled'}>${ICON.eye}Reveal on scoreboard${pend.length?' ('+pend[0]+')':''}</button><button class="btn gh" data-a="showAll" ${allG&&pend.length?'':'disabled'}>Show all points now</button></div>`:''}
  <div class="row2" style="margin-top:8px"><button class="btn pri" data-a="next">${S.cur+1<S.order.length?'Next jury':'Show jury results'}${ICON.next}</button></div>
  <h3 style="margin:16px 2px 4px;font-size:14px">Give to</h3>
@@ -2149,7 +2163,7 @@ $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]'
  case 'mode':commit(()=>{S.mode=d.v},false);break;
  case 'simo':simOpt[d.k]=!simOpt[d.k];renderPanel();break;case 'speed':simOpt.speed=+d.v;if(sim)sim.speed=+d.v;renderPanel();break;
  case 'simStart':if(simOpt.own?Object.keys(S.shown||{}).some(k=>(S.shown[k]||[]).length)&&!await ask('Run the computer show?','The points already revealed will start again from the first jury.','Run'):anyPoints()&&!await ask('Run the computer show?','The points already given will be replaced by new ones.','Run'))break;autoStop();simStart();break;
- case 'ownRand':if(ownV)commit(()=>{fillJury(ownV)},false);break;case 'ownClr':if(ownV)commit(()=>{delete S.jury[ownV]},false);break;case 'ownNext':{const i=S.order.indexOf(ownV);ownV=S.order[(i+1)%S.order.length];renderPanel()}break;
+ case 'ownRand':if(ownV)commit(()=>{fillJury(ownV)},false);break;case 'ownClr':if(ownV)commit(()=>{delete S.jury[ownV]},false);break;case 'ownClrAll':if(await ask('Clear the points of all juries?','Every jury\u2019s votes you set will be removed. You can undo it with Undo.','Clear all'))commit(()=>{S.jury={}});break;case 'ownNext':{const i=S.order.indexOf(ownV);ownV=S.order[(i+1)%S.order.length];renderPanel()}break;
  case 'simStop':simStop();break;case 'simPause':if(sim){sim.paused=!sim.paused;if(!sim.paused)simSched(300);else{clearTimeout(sim.timer);renderPanel()}}break;
  case 'simSkip':if(sim){clearTimeout(sim.timer);sim.waiting=false;simStep()}break;case 'simNext':if(sim){simStep()}break;case 'simGo':if(sim){sim.waiting=false;simStep()}break;
  case 'role':setPart(d.c,d.r);break;
@@ -2162,7 +2176,7 @@ $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]'
  case 'delSaved':{let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(x){}L.splice(+d.i,1);try{localStorage.setItem(SAVED,JSON.stringify(L));cloudDirty('saved')}catch(x){}renderPanel();break}
  case 'arm':armed=+d.v;renderPanel();break;
  case 'give':giveTo(d.c);break;case 'next':nextJury();break;case 'prev':prevJury();break;case 'undo':undo();break;
- case 'rand':randomJury();break;case 'clearJ':clearJury();break;case 'reveal':revealNext();break;
+ case 'rand':randomJury();break;case 'clearJ':clearJury();break;case 'clearAllJ':if(await ask('Clear the points of all juries?','The points of every jury will be removed from the table and the scoreboard. You can undo it with Undo.','Clear all')){commit(()=>{S.jury={};S.shown={};fx({type:'next'})});armed=null}break;case 'reveal':revealNext();break;
  case 'showAll':{const v=curVoter();if(v){commit(()=>showAll(v));sfx('p12')}break}
  case 'jump':goJury(+d.i);break;
  case 'goTele':tab='tele';renderPanel();break;
@@ -2238,6 +2252,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.1','8 Dec 2026',['New button Clear all juries (Jury vote tab and Jury votes editor) removes the points of every jury at once; it asks first and can be undone with Undo','New scoreboard design Starlight Square (Settings → Visual): like Starlight, but with square flags and the points in a white square instead of a circle; comes with the orange colour theme Sunrise Orange']],
 ['1.3.0','8 Dec 2026',['New scoreboard design Velvet (Settings → Visual): slim dark rows with capital names; a row lights up crimson when it gets points and the points show where the flag was, 12 points turn the row white; voting country is dimmed. Comes with the colour theme Velvet Crimson']],
 ['1.2.9','8 Dec 2026',['Profile: sign in with your Google account (Profile in the main menu or the person button at the top) and your progress saves automatically – the contest you are working on, for example jury votes you set only halfway, your saved contests and your settings','Sign in with the same account on another computer or phone and carry on where you left off','In the Windows app the sign-in opens in your web browser']],
 ['1.2.8','3 Dec 2026',['The spokesperson is shown simply as “Spokesperson: name” on the voting card','Televote: 16 different ways to read out the points (“The world gave you…”, “The fans have given you…” and more) plus “got X points” – picked at random, never the same twice in a row']],
