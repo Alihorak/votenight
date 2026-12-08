@@ -11,7 +11,7 @@ for d in ('dist-web/flags', 'app/flags'):
         shutil.copy(os.path.join(R, 'web/flags', f), os.path.join(R, d, f))
 d = re.sub(r'<link rel="preconnect"[^>]*>\n', '', src)
 d = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>', '<link rel="stylesheet" href="fonts.css">', d)
-d = d.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'self\' data: blob:; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\' data:; img-src \'self\' data: blob:; media-src \'self\' blob:">', 1)
+d = d.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'self\' data: blob:; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\' data:; img-src \'self\' data: blob:; media-src \'self\' blob:; connect-src \'self\' data: blob: https://*.googleapis.com">', 1)
 assert 'fonts.googleapis' not in d
 app = os.path.join(R, 'app'); os.makedirs(os.path.join(app, 'fonts'), exist_ok=True)
 ph_dir = os.path.join(R, 'web', 'photos'); ph_cred = os.path.join(ph_dir, 'credits.json')
