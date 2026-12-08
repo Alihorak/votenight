@@ -79,22 +79,37 @@ function setupUpdater() {
   setInterval(() => checkUpdates(false), 3 * 3600 * 1000);
 }
 
+/* ---------- video export: a hidden Full HD scoreboard window that is recorded while the show runs ---------- */
+let exp = null;
+ipcMain.handle('exp:open', () => new Promise(res => {
+  if (exp && !exp.isDestroyed()) { res(true); return; }
+  // rendered off screen at 960×540 with a scale factor of 2 = exactly 1920×1080 pixels, so it also works on small or scaled screens
+  exp = new BrowserWindow({ show: false, frame: false, width: 960, height: 540, useContentSize: true, backgroundColor: '#06072a', webPreferences: Object.assign({}, web, { backgroundThrottling: false, offscreen: { deviceScaleFactor: 2 } }) });
+  exp.webContents.setFrameRate(60);
+  guard(exp);
+  exp.on('closed', () => { exp = null; });
+  exp.webContents.once('did-finish-load', () => setTimeout(() => res(true), 1200));
+  exp.loadFile(PAGE, { hash: 'board' });
+}));
+ipcMain.handle('exp:close', () => { if (exp && !exp.isDestroyed()) exp.close(); exp = null; return true; });
+
 /* ---------- recording the scoreboard window (only offered with two screens) ---------- */
-let rec = null; // { tmp, fd }
+let rec = null; // { tmp, fd, ext }
 ipcMain.handle('app:displays', () => screen.getAllDisplays().length);
-ipcMain.handle('rec:start', () => {
+ipcMain.handle('rec:start', (_e, ext) => {
   if (rec) return true;
-  const tmp = path.join(os.tmpdir(), 'douzepunkte-rec-' + Date.now() + '.webm');
-  rec = { tmp, fd: fs.openSync(tmp, 'w') };
+  ext = ext === 'mp4' ? 'mp4' : 'webm';
+  const tmp = path.join(os.tmpdir(), 'douzepunkte-rec-' + Date.now() + '.' + ext);
+  rec = { tmp, fd: fs.openSync(tmp, 'w'), ext };
   return true;
 });
 ipcMain.handle('rec:chunk', (_e, buf) => { if (rec && buf) fs.writeSync(rec.fd, Buffer.from(buf)); return true; });
 ipcMain.handle('rec:end', async (_e, name) => {
   if (!rec) return null;
-  const { tmp, fd } = rec; rec = null; fs.closeSync(fd);
+  const { tmp, fd, ext } = rec; rec = null; fs.closeSync(fd);
   const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ').replace(':', '-');
   const safe = String(name || 'Scoreboard').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'Scoreboard';
-  const r = await dialog.showSaveDialog(ctl, { title: 'Save the scoreboard recording', defaultPath: path.join(app.getPath('videos'), `Douze Punkte - ${safe} - ${stamp}.webm`), filters: [{ name: 'WebM video', extensions: ['webm'] }] });
+  const r = await dialog.showSaveDialog(ctl, { title: 'Save the scoreboard recording', defaultPath: path.join(app.getPath('videos'), `Douze Punkte - ${safe} - ${stamp}.${ext}`), filters: [ext === 'mp4' ? { name: 'MP4 video', extensions: ['mp4'] } : { name: 'WebM video', extensions: ['webm'] }] });
   if (r.canceled || !r.filePath) { fs.rmSync(tmp, { force: true }); return null; }
   try { fs.renameSync(tmp, r.filePath); } catch (e) { fs.copyFileSync(tmp, r.filePath); fs.rmSync(tmp, { force: true }); }
   return r.filePath;
@@ -173,8 +188,9 @@ app.whenReady().then(() => {
   // the control window asks to record: hand it the scoreboard window as the picture and the app's own sound
   const { session } = require('electron');
   session.defaultSession.setDisplayMediaRequestHandler((req, cb) => {
-    if (!ctl || !board || board.isDestroyed() || req.frame !== ctl.webContents.mainFrame) { cb(null); return; }
-    try { cb({ video: board.webContents.mainFrame, audio: ctl.webContents.mainFrame, enableLocalEcho: true }); } catch (e) { cb(null); }
+    const src = exp && !exp.isDestroyed() ? exp : board;
+    if (!ctl || !src || src.isDestroyed() || req.frame !== ctl.webContents.mainFrame) { cb(null); return; }
+    try { cb({ video: src.webContents.mainFrame, audio: ctl.webContents.mainFrame, enableLocalEcho: true }); } catch (e) { cb(null); }
   });
   createControl();
   setupUpdater();
