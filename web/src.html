@@ -433,7 +433,7 @@ body.idle,body.idle *{cursor:none!important}
 body.dropping::after{content:'Drop a font file (.otf .ttf .woff .woff2) or a background image / video';position:fixed;inset:14px;border:3px dashed rgb(var(--a2));border-radius:22px;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(0,0,0,.6);color:#fff;font-weight:800;font-size:22px;z-index:200;pointer-events:none}
 body{font-weight:500}
 #panel{background:linear-gradient(180deg,rgba(var(--bg1),.94),rgba(var(--bg0),.98) 40%);border-left:1px solid rgba(255,255,255,.07);box-shadow:-24px 0 60px rgba(0,0,0,.35)}
-.ptop{padding:14px 14px 10px;gap:6px}
+.ptop{padding:14px 12px 10px;gap:5px}.ptop .ib{width:35px;height:35px}
 .brand{font-weight:800;font-size:16px}
 .brand i{width:30px;height:30px;border-radius:10px;box-shadow:0 6px 16px rgba(var(--a1),.45)}
 .ib{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);transition:background .15s,border-color .15s}
@@ -1140,6 +1140,14 @@ select.inp{padding-right:30px}
 .rows.slow{--mvd:1.3s}
 .rows.focus{--mvd:1.6s}
 .rows .row{will-change:transform;backface-visibility:hidden}
+.ib.prof{position:relative}.ib.prof i{position:absolute;right:3px;bottom:3px;width:8px;height:8px;border-radius:50%;background:transparent}
+.ib.prof.ok i{background:#3ddc84}.ib.prof.pend i,.ib.prof.sync i{background:#ffb400}.ib.prof.sync i{animation:recb 1s steps(2) infinite}.ib.prof.err i{background:#ff5a6e}
+.md.prof .pint{font-size:15px;line-height:1.5;margin:0 0 14px}
+.md.prof .gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f1f1f;border-color:#fff;font-weight:700}.md.prof .gbtn svg{width:20px;height:20px}
+.md.prof .pacc{display:flex;align-items:center;gap:12px;margin-bottom:10px}.md.prof .pacc b{display:block;font-size:16px}.md.prof .pacc small{display:block;color:rgb(var(--muted))}
+.md.prof .pav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:rgba(var(--a1),.3);flex:none}
+.md.prof .pst{margin:6px 0 10px;font-weight:600}.md.prof .pst::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:#888}
+.md.prof .pst.ok::before{background:#3ddc84}.md.prof .pst.pend::before,.md.prof .pst.sync::before{background:#ffb400}.md.prof .pst.err::before{background:#ff5a6e}
 </style>
 </head>
 <body data-pal="purple">
@@ -1154,6 +1162,7 @@ select.inp{padding-right:30px}
       <button class="ib rec" data-a="rec" id="recbtn" hidden title="Record the scoreboard (second screen)" aria-label="Record the scoreboard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle class="dot" cx="12" cy="12" r="4"/></svg><span class="rt"></span></button>
       <button class="ib" data-a="bonly" title="Scoreboard only (B)" aria-label="Scoreboard only"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
       <button class="ib" data-a="fs" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ib prof off" data-a="profile" id="profbtn" title="Profile – sign in to save your progress" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i></i></button>
       <button class="ib" data-a="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <nav class="tabs" id="tabs">
@@ -1628,13 +1637,106 @@ else{
 S=loadLocal()||defState();S.pseed=Math.random()*1e9|0;
 const hist=[];let tab=S.parts.length?(S.phase==='jury'?'jury':'tele'):'setup',armed=null,filter='',openSec={},sTab='main';
 const B=makeBoard($('#boardHost'));
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage({t:'state',s:S})}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage({t:'state',s:S})}catch(e){}cloudDirty('state')}
 let renderQ=0;
 function renderAll(){B.render(S);applyTheme(document.body,S.cfg);cancelAnimationFrame(renderQ);renderQ=requestAnimationFrame(renderPanel)}
 function commit(fn,undo=true){if(undo){hist.push(JSON.stringify(S));if(hist.length>150)hist.shift()}fn();save();renderAll()}
 function fx(o){S.fx=Object.assign({id:uid()},o);if(o.type==='pts'||o.type==='tele')S.intro=false}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3400)}
 function undo(){if(!hist.length){toast('Nothing to undo.');return}S=tidy(JSON.parse(hist.pop()));fx({type:'undo'});save();renderAll()}
+/* ============ profile: Google sign-in + automatic saving to the cloud (Firebase, REST) ============ */
+const FB={key:'AIzaSyCzp7PYXLvh1rKjmewHHWRJKHdGx1E5pgY',proj:'douze-punkte',web:'512127773800-7o2857vlgiob80eiapj94dp7cdu2qnd7.apps.googleusercontent.com'};
+const AKEY='votenight.auth',MKEY='votenight.sync',CLK={state:KEY,saved:SAVED},CHUNK=250000;
+const CL={ready:false,auth:null,meta:{},dirty:{},busy:false,pulling:false,quiet:false,st:'off',last:0,err:'',tmr:0,first:0,lastPull:0};
+try{CL.auth=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}
+try{CL.meta=JSON.parse(localStorage.getItem(MKEY)||'{}')||{}}catch(e){}
+if(CL.auth&&CL.meta.uid===CL.auth.uid&&CL.meta.pend)for(const n in CL.meta.pend){CL.dirty[n]=CL.dirty[n+'@']=CL.meta.pend[n]}
+const DEVID=(()=>{let d='';try{d=localStorage.getItem('votenight.dev')||''}catch(e){}if(!d){d=uid()+uid();try{localStorage.setItem('votenight.dev',d)}catch(e){}}return d})();
+const clSaveA=()=>{try{CL.auth?localStorage.setItem(AKEY,JSON.stringify(CL.auth)):localStorage.removeItem(AKEY)}catch(e){}};
+const clSaveM=()=>{try{localStorage.setItem(MKEY,JSON.stringify(CL.meta))}catch(e){}};
+const FSD=()=>`projects/${FB.proj}/databases/(default)/documents`;
+const FSU=n=>`${FSD()}/users/${CL.auth.uid}/data/${n}`;
+async function clJson(url,opt){let r;try{r=await fetch(url,opt)}catch(e){const x=new Error('offline');x.off=true;throw x}let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const x=new Error((j&&j.error&&(j.error.message||j.error))||('HTTP '+r.status));x.status=r.status;throw x}return j}
+async function clToken(){const a=CL.auth;if(!a)throw new Error('signed out');if(a.exp-90000>Date.now())return a.it;
+ try{const j=await clJson('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});
+  a.it=j.id_token;a.rt=j.refresh_token||a.rt;a.exp=Date.now()+(+j.expires_in||3600)*1000;clSaveA();return a.it}
+ catch(e){if(e.status===400||e.status===401||e.status===403){clSignOut(true);toast('You were signed out of your profile. Please sign in again.')}throw e}}
+const clHdr=async()=>({Authorization:'Bearer '+await clToken(),'Content-Type':'application/json'});
+async function clDoc(n){try{return await clJson('https://firestore.googleapis.com/v1/'+FSU(n),{headers:await clHdr()})}catch(e){if(e.status===404)return null;throw e}}
+const fv=(d,k)=>{const f=d&&d.fields&&d.fields[k];return f?(f.stringValue!=null?f.stringValue:f.integerValue!=null?+f.integerValue:null):null};
+async function clBody(n,head){let s=fv(head,'c')||'';const cnt=fv(head,'n')||1,t=fv(head,'t');
+ for(let i=1;i<cnt;i++){const d=await clDoc(n+'_'+i);if(!d||fv(d,'t')!==t)throw new Error('incomplete');s+=fv(d,'c')||''}return s}
+function clLocal(n){try{return localStorage.getItem(CLK[n])||''}catch(e){return ''}}
+function cloudDirty(n,force){if(!CL.auth||CL.quiet||IS_BOARD||(!CL.ready&&!force))return;const now=Date.now();if(!CL.dirty[n])CL.dirty[n]=now;CL.dirty[n+'@']=now;if(CL.meta.uid===CL.auth.uid){CL.meta.pend=Object.assign(CL.meta.pend||{},{[n]:now});clSaveM()}if(!CL.first)CL.first=Date.now();clSched()}
+function clSched(ms){clearTimeout(CL.tmr);if(!CL.auth)return;const left=Math.max(1000,(CL.first||Date.now())+20000-Date.now());CL.tmr=setTimeout(clPush,ms!=null?ms:Math.min(5000,left));clUI()}
+const clNames=()=>Object.keys(CL.dirty).filter(k=>!k.endsWith('@'));
+async function clPush(){if(!CL.auth)return;if(CL.busy||CL.pulling){clSched(2000);return}const names=clNames();if(!names.length){clUI();return}
+ CL.busy=true;clUI();const snap={};names.forEach(n=>snap[n]=CL.dirty[n+'@']);
+ try{const h=await clHdr();const writes=[],mark={};
+  for(const n of names){const s=clLocal(n),t=Date.now();mark[n]=t;const parts=[];for(let i=0;i===0||i<s.length;i+=CHUNK)parts.push(s.slice(i,i+CHUNK));
+   parts.forEach((c,i)=>writes.push({update:{name:FSU(i?n+'_'+i:n),fields:i?{c:{stringValue:c},t:{integerValue:String(t)}}:{c:{stringValue:c},t:{integerValue:String(t)},n:{integerValue:String(parts.length)},dev:{stringValue:DEVID}}}}))}
+  await clJson(`https://firestore.googleapis.com/v1/${FSD()}:commit`,{method:'POST',headers:h,body:JSON.stringify({writes})});
+  names.forEach(n=>{CL.meta[n]=mark[n];if(CL.dirty[n+'@']===snap[n]){delete CL.dirty[n];delete CL.dirty[n+'@'];if(CL.meta.pend)delete CL.meta.pend[n]}});
+  CL.meta.uid=CL.auth.uid;clSaveM();CL.last=Date.now();CL.err='';if(!clNames().length)CL.first=0}
+ catch(e){CL.err=e.off?'offline':String(e.message||e);CL.busy=false;if(CL.auth)clSched(e.off?20000:30000);return}
+ CL.busy=false;clNames().length?clSched():clUI()}
+function clApply(n,s){CL.quiet=true;try{if(n==='state'){autoStop();simStop();hist.length=0;S=tidy(JSON.parse(s));fx({type:'load'});save();renderAll();if(menuOpen())showMenu()}else{localStorage.setItem(SAVED,s);renderPanel()}}finally{CL.quiet=false}}
+const mergeSaved=(a,b)=>{let A=[],Bb=[];try{A=JSON.parse(a||'[]')}catch(e){}try{Bb=JSON.parse(b||'[]')}catch(e){}const seen=new Set(),out=[];for(const x of [...A,...Bb]){const k=x.name+'|'+x.date;if(!seen.has(k)){seen.add(k);out.push(x)}}return JSON.stringify(out.slice(0,30))};
+async function clPull(force){if(!CL.auth||CL.pulling||CL.busy)return;if(sim&&!force)return;if(!force&&Date.now()-CL.lastPull<15000)return;
+ CL.pulling=true;CL.lastPull=Date.now();clUI();let got=0;const fresh=CL.meta.uid!==CL.auth.uid;
+ try{for(const n of ['saved','state']){const h=await clDoc(n);
+   if(!h){if(fresh||CL.meta[n]==null)cloudDirty(n,1);continue}
+   const t=fv(h,'t')||0,known=fresh?0:(CL.meta[n]||0);if(t<=known)continue;
+   if(!fresh&&CL.dirty[n+'@']&&CL.dirty[n+'@']>t)continue;
+   const s=await clBody(n,h),loc=clLocal(n);
+   if(n==='saved'){if(fresh){const m=mergeSaved(s,loc);CL.quiet=true;try{localStorage.setItem(SAVED,m)}catch(e){}CL.quiet=false;CL.meta[n]=t;if(m!==s)cloudDirty(n,1);else{delete CL.dirty[n];delete CL.dirty[n+'@']}renderPanel();continue}}
+   else if(fresh&&loc&&loc!==s&&S.parts.length){CL.pulling=false;const keepLocal=!await ask('Load your progress from your profile?',`Your profile already has a saved contest (last saved ${new Date(t).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}). Load it? It replaces the contest open on this device – if you want to keep this one too, add it to Saved contests first. Choose Cancel to keep this one and save it to your profile instead.`,'Load from profile');CL.pulling=true;
+    if(keepLocal){CL.meta[n]=t;cloudDirty(n,1);continue}}
+   if(s!==loc){clApply(n,s);got++}CL.meta[n]=t;delete CL.dirty[n];delete CL.dirty[n+'@'];if(CL.meta.pend)delete CL.meta.pend[n]}
+  CL.meta.uid=CL.auth.uid;clSaveM();CL.err='';if(got)toast('Your progress was loaded from your profile.')}
+ catch(e){if(CL.auth)CL.err=e.off?'offline':String(e.message||e)}
+ finally{CL.pulling=false;CL.ready=true;clNames().length?clSched(1500):clUI()}}
+async function clFinish(idt){const j=await clJson('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({postBody:'id_token='+encodeURIComponent(idt)+'&providerId=google.com',requestUri:/^https?:/.test(location.protocol)?location.origin:'http://localhost',returnSecureToken:true,returnIdpCredential:true})});
+ CL.ready=false;CL.auth={uid:j.localId,email:j.email||'',name:j.displayName||j.fullName||j.firstName||'',it:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000};clSaveA();CL.err='';
+ toast('Signed in'+(CL.auth.email?' as '+CL.auth.email:'')+'. Your progress now saves automatically.');if(menuOpen())showMenu();if(profOpen())profile();await clPull(true);if(profOpen())profile()}
+let webAuth=null;
+function webGoogle(){const st=uid()+uid(),nonce=uid()+uid();const q=new URLSearchParams({client_id:FB.web,redirect_uri:new URL('auth.html',location.href).href,response_type:'id_token',scope:'openid email profile',nonce,state:st,prompt:'select_account'});
+ const url='https://accounts.google.com/o/oauth2/v2/auth?'+q;try{localStorage.removeItem('votenight.authret');localStorage.setItem('votenight.authst',st);localStorage.setItem('votenight.authmode','popup')}catch(e){}
+ const w=window.open(url,'dpauth','width=500,height=680');
+ if(!w){try{localStorage.setItem('votenight.authmode','redirect')}catch(e){}location.href=url;return new Promise(()=>{})}
+ return new Promise((res,rej)=>{webAuth={res,rej};setTimeout(()=>{if(webAuth&&webAuth.res===res){webAuth=null;rej(new Error('cancelled'))}},5*60*1000)})}
+function webAuthRet(raw){const p=new URLSearchParams(raw||'');let st='';try{st=localStorage.getItem('votenight.authst')||'';localStorage.removeItem('votenight.authret');localStorage.removeItem('votenight.authmode')}catch(e){}
+ if(!st||p.get('state')!==st)return null;return p.get('id_token')?{idt:p.get('id_token')}:{err:p.get('error')||'cancelled'}}
+addEventListener('storage',e=>{if(e.key!=='votenight.authret'||!e.newValue||!webAuth)return;const r=webAuthRet(e.newValue),w=webAuth;if(!r)return;webAuth=null;r.idt?w.res(r.idt):w.rej(new Error(r.err))});
+async function clSignIn(){if(CL.st==='in')return;CL.st='in';if(profOpen())profile();
+ try{let idt;if(DESK&&DESK.googleSignIn){const r=await DESK.googleSignIn();if(!r||!r.idToken)throw new Error(r&&r.error||'cancelled');idt=r.idToken}else idt=await webGoogle();
+  CL.st='';await clFinish(idt)}
+ catch(e){CL.st='';const m=String(e.message||e);if(!/cancel|access_denied|timeout/.test(m))toast(e.off?'Can’t reach Google – check your internet connection.':'Sign-in didn’t work: '+m);clUI();if(profOpen())profile()}}
+function clCancel(){CL.st='';if(webAuth){const w=webAuth;webAuth=null;w.rej(new Error('cancelled'))}if(DESK&&DESK.cancelSignIn)DESK.cancelSignIn();profile()}
+function clSignOut(silent){clearTimeout(CL.tmr);CL.ready=true;CL.auth=null;CL.dirty={};CL.first=0;CL.err='';CL.meta={};clSaveA();clSaveM();clUI();if(!silent)toast('Signed out. Your contest stays on this device.');if(menuOpen())showMenu();if(profOpen())profile()}
+const profOpen=()=>!!document.querySelector('#modal .md.prof');
+const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<10?'just now':s<60?s+' s ago':s<3600?Math.round(s/60)+' min ago':new Date(t).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})};
+function clStatus(){if(!CL.auth)return['off','Not signed in'];if(CL.busy||CL.pulling)return['sync','Saving to your profile…'];if(CL.err)return['err',CL.err==='offline'?'Offline – will save when you are back online':'Couldn’t save – trying again soon'];if(clNames().length)return['pend','Changes waiting to be saved…'];return['ok',CL.last?'Saved to your profile · '+ago(CL.last):'Saved to your profile']}
+function clUI(){const b=$('#profbtn');if(b){const [k,t]=clStatus();b.className='ib prof '+k;b.title=CL.auth?(CL.auth.email||'Profile')+' – '+t:'Profile – sign in to save your progress'}if(profOpen()){const s=document.querySelector('#modal .pst');if(s){const [k,t]=clStatus();s.className='pst '+k;s.textContent=t}}}
+function profile(){const a=CL.auth;let h;
+ if(!a)h=`<div class="mh"><h2>Your profile</h2></div><div class="mb"><p class="pint">Sign in with your Google account and everything you do is <b>saved automatically</b> to your profile – the contest you are working on (for example jury votes you have set only halfway), your saved contests and your settings. Next time, or on another computer or phone, sign in and carry on where you left off.</p>
+  ${CL.st==='in'?`<p class="note">${DESK?'Your web browser opened – choose your Google account there, then come back here.':'Choose your Google account in the window that opened.'}</p><div class="row2"><button class="btn gh" data-pa="cancel">Cancel</button></div>`:`<div class="row2"><button class="btn pri gbtn" data-pa="in"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>Sign in with Google</button></div>`}
+  <p class="note">Your own files – background, font, logo and sounds – stay on the device where you added them.</p></div><div class="mf2"><button class="btn gh" data-pa="close">Close</button></div>`;
+ else{const [k,t]=clStatus();h=`<div class="mh"><h2>Your profile</h2></div><div class="mb"><div class="pacc"><span class="pav">${esc(((a.name||a.email||'?').trim()[0]||'?').toUpperCase())}</span><span><b>${esc(a.name||a.email)}</b>${a.name&&a.email?`<small>${esc(a.email)}</small>`:''}</span></div>
+  <p class="pst ${k}">${esc(t)}</p><p class="note">Everything saves automatically: the contest you are working on, your saved contests and your settings. Sign in with the same Google account on another device to carry on there. Your own files (background, font, logo, sounds) stay on the device where you added them.</p>
+  <div class="row2"><button class="btn" data-pa="sync">Save &amp; check now</button><button class="btn gh" data-pa="out">Sign out</button></div></div><div class="mf2"><button class="btn pri" data-pa="close">Close</button></div>`}
+ const ov=modal(h,'sm prof');ov.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b)return;const x=b.dataset.pa;
+  if(x==='close')closeModal();else if(x==='in')clSignIn();else if(x==='cancel')clCancel();else if(x==='out')clSignOut();else if(x==='sync'){CL.lastPull=0;(async()=>{await clPush();await clPull(true);clUI()})()}})}
+setInterval(()=>{if(CL.auth)clUI()},15000);
+addEventListener('focus',()=>clPull());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')clPull();else if(clNames().length)clPush()});
+addEventListener('online',()=>{if(CL.auth){CL.err='';clNames().length?clSched(500):clPull(true)}});
+(function(){let raw='',mode='';try{raw=localStorage.getItem('votenight.authret')||'';mode=localStorage.getItem('votenight.authmode')||''}catch(e){}
+ if(raw&&mode==='redirect'){const r=webAuthRet(raw);if(r&&r.idt){setTimeout(()=>clFinish(r.idt).catch(e=>toast('Sign-in didn’t work: '+(e.message||e))),300)}}
+ if(CL.auth){clUI();setTimeout(()=>clPull(true),800)}else CL.ready=true})();
+addEventListener('pagehide',()=>{const a=CL.auth;if(!a||!clNames().length||a.exp-60000<Date.now())return;const writes=[];
+ for(const n of clNames()){const s=clLocal(n);if(s.length>CHUNK)return;writes.push({update:{name:FSU(n),fields:{c:{stringValue:s},t:{integerValue:String(Date.now())},n:{integerValue:'1'},dev:{stringValue:DEVID}}}})}
+ const body=JSON.stringify({writes});if(body.length>60000)return;try{fetch(`https://firestore.googleapis.com/v1/${FSD()}:commit`,{method:'POST',keepalive:true,headers:{Authorization:'Bearer '+a.it,'Content-Type':'application/json'},body})}catch(e){}});
 
 /* ---- modal ---- */
 function modal(html,cls){const pm=$('#modal .md'),key=m=>m?(m.querySelector('h2')||{}).textContent+'|'+((m.querySelector('.stabs .on')||{}).textContent||''):'',pk=key(pm),pmb=pm&&pm.querySelector('.mb'),pst=pmb?pmb.scrollTop:0,pmst=pm?pm.scrollTop:0;$('#modal').innerHTML=`<div class="ov"><div class="md ${cls||''}">${html}</div></div>`;const ov=$('#modal .ov');const nm=$('#modal .md');if(pk&&key(nm)===pk){const mb=nm.querySelector('.mb');if(mb)mb.scrollTop=pst;nm.scrollTop=pmst}ov.addEventListener('mousedown',e=>{if(e.target===ov)closeModal()});return ov}
@@ -1976,7 +2078,7 @@ function exportC(){const data=JSON.stringify(Object.assign({app:'Douze Punkte Si
 function importC(){const ov=modal(`<div class="mh"><h2>Import a contest</h2><button class="ib" data-a="mclose" aria-label="Close">${ICON.x}</button></div><div class="mb"><p class="note" style="margin-top:0">Paste the exported text, or choose a .json file. It replaces the current contest.</p><textarea class="inp" id="imp" placeholder='{"app":"Douze Punkte Simulator", …}'></textarea><input type="file" accept=".json,application/json,text/plain" id="impf" style="margin-top:10px"></div><div class="mf2"><button class="btn gh" data-a="mclose">Cancel</button><button class="btn pri" data-a="doimp">Import</button></div>`);
  ov.querySelector('#impf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){toast('The file is too large to be a contest.');return}f.text().then(t=>$('#imp').value=t)});
  ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='mclose')closeModal();if(a.dataset.a==='doimp'){let o;try{o=JSON.parse($('#imp').value)}catch(x){toast('This is not a valid contest export.');return}if(!o||!Array.isArray(o.parts)){toast('The list of countries is missing.');return}autoStop();simStop();commit(()=>{S=tidy(o);fx({type:'load'})});closeModal();toast('Contest loaded.')}})}
-function saveNow(){let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(e){}L.unshift({name:S.name+' ('+S.parts.length+')',date:new Date().toLocaleString('en-GB'),data:S});L=L.slice(0,30);try{localStorage.setItem(SAVED,JSON.stringify(L));toast('Added to saved contests.')}catch(e){toast('The contest could not be saved.')}renderPanel()}
+function saveNow(){let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(e){}L.unshift({name:S.name+' ('+S.parts.length+')',date:new Date().toLocaleString('en-GB'),data:S});L=L.slice(0,30);try{localStorage.setItem(SAVED,JSON.stringify(L));cloudDirty('saved');toast('Added to saved contests.')}catch(e){toast('The contest could not be saved.')}renderPanel()}
 
 /* ---- events ---- */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;renderPanel();$('#pbody').scrollTop=0}});
@@ -1988,7 +2090,7 @@ $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]'
  case 'logoPick':$('#logofile').click();break;
  case 'logoDel':commit(()=>{S.cfg.logo=null},false);IDB.del('logo').catch(()=>{});break;
  case 'screen':introIfFresh();if(DESK){DESK.toggleBoard();break}openSec.mon=true;tab='setup';renderPanel();setTimeout(()=>{const s=document.querySelector('[data-sec=mon]');s&&s.scrollIntoView({behavior:'smooth'})},50);break;
- case 'bonly':introIfFresh();toggleBonly();break;case 'home':showMenu();break;case 'fs':fullscreen();break;case 'settings':settings();break;
+ case 'bonly':introIfFresh();toggleBonly();break;case 'home':showMenu();break;case 'fs':fullscreen();break;case 'settings':settings();break;case 'profile':profile();break;
  case 'sample':if(!S.parts.length||await ask('Load the sample contest?','Your current contest (countries, points and voting order) will be replaced by the Eurovision 2025 Grand Final. Your settings stay.','Load sample')){autoStop();simStop();loadSample();tab='jury';renderPanel()}break;
  case 'empty':if(await ask('Start an empty contest?','All countries, points and the voting order will be removed. Your settings stay.','Start over')){autoStop();simStop();commit(()=>{const cfg=S.cfg;S=defState();S.cfg=cfg;fx({type:'load'})});tab='setup';renderPanel();toast('Empty contest ready – add your countries.')}break;
  case 'clear':if(await ask('Clear all points?','Every jury point and all televote points will be deleted. Your countries, voting order and settings stay.','Clear')){autoStop();simStop();commit(()=>{resetPoints(S);fx({type:'load'})});armed=null;toast('All points cleared.')}break;
@@ -2005,7 +2107,7 @@ $('#app').addEventListener('click',async e=>{const t=e.target.closest('[data-a]'
  case 'mv':{const arr=d.k==='run'?'parts':'order';const i=+d.i,j=i+ +d.d;if(j<0||j>=S[arr].length)return;commit(()=>{const x=S[arr];[x[i],x[j]]=[x[j],x[i]];fx({type:'load'})});break}
  case 'export':exportC();break;case 'import':importC();break;case 'saveNow':saveNow();break;
  case 'openSaved':{let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(x){}const it=L[+d.i];if(it&&await ask('Open this saved contest?',`“${it.name}” will replace the current contest.`,'Open')){autoStop();simStop();commit(()=>{S=tidy(it.data);fx({type:'load'})})}break}
- case 'delSaved':{let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(x){}L.splice(+d.i,1);try{localStorage.setItem(SAVED,JSON.stringify(L))}catch(x){}renderPanel();break}
+ case 'delSaved':{let L=[];try{L=JSON.parse(localStorage.getItem(SAVED)||'[]')}catch(x){}L.splice(+d.i,1);try{localStorage.setItem(SAVED,JSON.stringify(L));cloudDirty('saved')}catch(x){}renderPanel();break}
  case 'arm':armed=+d.v;renderPanel();break;
  case 'give':giveTo(d.c);break;case 'next':nextJury();break;case 'prev':prevJury();break;case 'undo':undo();break;
  case 'rand':randomJury();break;case 'clearJ':clearJury();break;case 'reveal':revealNext();break;
@@ -2084,6 +2186,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.2.9','8 Dec 2026',['Profile: sign in with your Google account (Profile in the main menu or the person button at the top) and your progress saves automatically – the contest you are working on, for example jury votes you set only halfway, your saved contests and your settings','Sign in with the same account on another computer or phone and carry on where you left off','In the Windows app the sign-in opens in your web browser']],
 ['1.2.8','3 Dec 2026',['The spokesperson is shown simply as “Spokesperson: name” on the voting card','Televote: 16 different ways to read out the points (“The world gave you…”, “The fans have given you…” and more) plus “got X points” – picked at random, never the same twice in a row']],
 ['1.2.7','3 Dec 2026',['The spokesperson’s name is on the voting card','Televote: many more ways to read out the score – “You have received…”, “The public gives you…”, “Europe gives you…” and more','Countries move across the scoreboard smoothly, all at the same speed','Clearer country names and numbers in the excited voice lines (some names like Iceland were garbled)']],
 ['1.2.6','2 Dec 2026',['The last televote country gets a big finale: “And finally… Sweden… you are getting…”, the points count up, then the score is read out and the winner is announced']],
@@ -2115,11 +2218,11 @@ const CHANGELOG=[
 ['1.0.6','30 Nov 2026',['Main menu','All countries and regions of the world with rectangle, square and circle flags','New designs: Pill, Block, Bubble, Banner','Saved custom colour palettes']],
 ['1.0.5','30 Nov 2026',['Custom colours','Your own (animated) background','Scoreboard size','Contest name card instead of the old header']],
 ['1.0.4','30 Nov 2026',['First public versions: jury and televote voting, second screen scoreboard, computer show, automatic updates']]];
-const MI={play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',box:'<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>',imp:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',exit:'<svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h11"/></svg>'};
+const MI={user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',box:'<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>',imp:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>',gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',exit:'<svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h11"/></svg>'};
 function menuOpen(){return !$('#menu').hidden}
 function showMenu(){const m=$('#menu');const has=S.parts.length>=2;const given=Object.values(S.jury).filter(g=>g&&Object.keys(g).length).length;
  const prog=S.phase==='final'?'finished':S.phase==='tele'?'televote running':S.phase==='juryres'?'jury vote complete':given?'jury '+Math.min(S.cur+1,S.order.length)+' of '+S.order.length:'not started';
- const items=[has&&{a:'mContinue',i:MI.play,t:'Continue',d:`${S.name} · ${S.parts.length} countries · ${prog}`,pri:1},{a:'mNew',i:MI.plus,t:'New contest',d:'Start from an empty scoreboard',pri:!has},{a:'mSample',i:MI.star,t:'Sample contest',d:'Eurovision 2025 Grand Final – 26 finalists, 37 juries'},{a:'mSaved',i:MI.box,t:'Saved contests',d:'Open a contest you saved before'},{a:'mImport',i:MI.imp,t:'Import a contest',d:'From an exported file or text'},{a:'mSettings',i:MI.gear,t:'Settings',d:'Designs, colours, backgrounds, voting rules'},{a:'mLog',i:MI.star,t:'What’s new',d:'Version history – what was added in each version'},DESK&&{a:'mExit',i:MI.exit,t:'Exit',d:'Close the app'}].filter(Boolean);
+ const items=[has&&{a:'mContinue',i:MI.play,t:'Continue',d:`${S.name} · ${S.parts.length} countries · ${prog}`,pri:1},{a:'mNew',i:MI.plus,t:'New contest',d:'Start from an empty scoreboard',pri:!has},{a:'mSample',i:MI.star,t:'Sample contest',d:'Eurovision 2025 Grand Final – 26 finalists, 37 juries'},{a:'mSaved',i:MI.box,t:'Saved contests',d:'Open a contest you saved before'},{a:'mImport',i:MI.imp,t:'Import a contest',d:'From an exported file or text'},{a:'mProfile',i:MI.user,t:'Profile',d:CL.auth?'Signed in as '+(CL.auth.email||CL.auth.name)+' · progress saves automatically':'Sign in with Google – your progress saves automatically and opens on any device'},{a:'mSettings',i:MI.gear,t:'Settings',d:'Designs, colours, backgrounds, voting rules'},{a:'mLog',i:MI.star,t:'What’s new',d:'Version history – what was added in each version'},DESK&&{a:'mExit',i:MI.exit,t:'Exit',d:'Close the app'}].filter(Boolean);
  m.innerHTML=`<div class="menu"><div class="big12">12</div><div class="mwrap"><div class="mlogo"><div class="ic">12</div><h1>Douze Punkte<span>SIMULATOR</span></h1><p>Run your own song-contest voting show: juries, televote and a scoreboard for the big screen.</p>${deskVer?`<span class="ver">Version ${esc(deskVer)}</span>`:''}</div><nav class="mnav">${items.map((x,k)=>`<button class="mb2 ${x.pri?'pri':''}" data-m="${x.a}">${x.i}<span><b>${x.t}</b><small>${esc(x.d)}</small></span></button>`).join('')}</nav></div><div class="mfoot">Sample contest data: Wikipedia contributors, CC BY-SA 4.0 · ↑ ↓ and Enter to choose</div></div>`;
  m.hidden=false;const f=m.querySelector('.mb2');f&&f.focus()}
 function hideMenu(){$('#menu').hidden=true;renderPanel()}
@@ -2130,6 +2233,7 @@ $('#menu').addEventListener('click',async e=>{const b=e.target.closest('[data-m]
  else if(a==='mSaved'){tab='setup';openSec.io=true;hideMenu();setTimeout(()=>{const x=document.querySelector('[data-sec=io]');x&&x.scrollIntoView({behavior:'smooth'})},60)}
  else if(a==='mImport'){hideMenu();importC()}
  else if(a==='mSemi'){autoStop();simStop();commit(()=>{semiDefault(false);S.semi.on=true;S.intro=false;fx({type:'semi',k:S.semi.k})});tab='semi';hideMenu();renderPanel()}
+ else if(a==='mProfile'){profile()}
  else if(a==='mSettings'){settings()}
  else if(a==='mLog'){modal(`<div class="mh"><h2>What’s new</h2></div><div class="mb clog">${CHANGELOG.map(([v,d,it],k)=>`<div class="cv ${k?'':'cur'}"><div class="ch"><b>Version ${v}</b><span>${d}${k?'':' · latest'}</span></div><ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div><div class="mf2"><button class="btn pri" data-r="1" onclick="document.getElementById('modal').innerHTML=''">Close</button></div>`,'wide')}
  else if(a==='mExit'){DESK&&DESK.quit&&DESK.quit()}});
