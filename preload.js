@@ -15,5 +15,7 @@ contextBridge.exposeInMainWorld('votenight', {
   recStart: () => ipcRenderer.invoke('rec:start'),
   recChunk: buf => ipcRenderer.invoke('rec:chunk', buf),
   recEnd: name => ipcRenderer.invoke('rec:end', name),
-  recShow: file => ipcRenderer.send('rec:show', file)
+  recShow: file => ipcRenderer.send('rec:show', file),
+  googleSignIn: () => ipcRenderer.invoke('auth:google'),
+  cancelSignIn: () => ipcRenderer.send('auth:cancel')
 });
