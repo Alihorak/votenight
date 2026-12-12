@@ -1851,7 +1851,7 @@ function teleNext(){
  if(S.phase!=='tele')return;const left=revealOrder().filter(p=>!S.revealed.includes(p));if(!left.length)return;
  const N=+S.cfg.splitN||0;
  if(N&&S.parts.length>=2){const tot=totalsNow();
-  if(!S.sp1&&left.length===Math.min(N,S.parts.length)&&left.length>1){const codes=left.slice().sort((a,b)=>tot[a]-tot[b]);commit(()=>{S.sp1=true;S.split={codes,done:false};fx({type:'split'})});sfx('low',3);return 'open'}
+  const kN=N>=3?N-1:N;if(!S.sp1&&left.length===Math.min(kN,S.parts.length)&&left.length>1){/* last 3: the current leader (already has televote points) + the countries still waiting */const ld=N>=3?S.parts.filter(p=>!left.includes(p)).sort((a,b)=>tot[b]-tot[a])[0]:null;const codes=left.concat(ld?[ld]:[]).sort((a,b)=>tot[a]-tot[b]);commit(()=>{S.sp1=true;S.split={codes,done:false};fx({type:'split'})});sfx('low',3);return 'open'}
   if(!S.sp2&&left.length===1){const last=left[0];const lead=S.parts.filter(p=>p!==last).sort((a,b)=>tot[b]-tot[a])[0];commit(()=>{S.sp2=true;S.sp1=true;S.split={codes:tot[last]<=tot[lead]?[last,lead]:[lead,last],done:false,fin:true,last,lead};fx({type:'split'})});sfx('low',3);return 'open'}}
  if(tvPend)return 'pend';const nx=left[0];const pts=+S.tele[nx]||0;
  teleSay(nx,pts,()=>{if(S.revealed.includes(nx)||S.phase!=='tele'||S.split)return;commit(()=>{S.revealed.push(nx);fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
@@ -2267,6 +2267,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.3','12 Dec 2026',['Split screen “Last 3”: it now shows the current leader together with the last two countries still waiting for their televote points']],
 ['1.3.2','8 Dec 2026',['New: Export as video (Simulation section, desktop app) – runs the whole show on a hidden Full HD 1920×1080 scoreboard and saves it as an MP4 video; no second screen needed','Recording the second screen now saves an MP4 video in Full HD quality instead of WebM']],
 ['1.3.1','8 Dec 2026',['New button Clear all juries (Jury vote tab and Jury votes editor) removes the points of every jury at once; it asks first and can be undone with Undo','New scoreboard design Starlight Square (Settings → Visual): like Starlight, but with square flags and the points in a white square instead of a circle; comes with the orange colour theme Sunrise Orange']],
 ['1.3.0','8 Dec 2026',['New scoreboard design Velvet (Settings → Visual): slim dark rows with capital names; a row lights up crimson when it gets points and the points show where the flag was, 12 points turn the row white; voting country is dimmed. Comes with the colour theme Velvet Crimson']],
