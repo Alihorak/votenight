@@ -24,6 +24,15 @@ shutil.rmtree(os.path.join(app, 'voice'), ignore_errors=True)
 if os.path.exists(vo_man):
     d = d.replace('const VOICE=/*VOICE*/null;', 'const VOICE=' + json.dumps(json.load(open(vo_man, encoding='utf8')), ensure_ascii=False, separators=(',', ':')) + ';', 1)
     shutil.copytree(vo_dir, os.path.join(app, 'voice'), ignore=shutil.ignore_patterns('*.json'))
+# world map for the "Map" country-name screen (made from Natural Earth data by tools/mkmap.mjs)
+import subprocess
+mp = os.path.join(R, 'web', 'map.json')
+try:
+    subprocess.run(['node', os.path.join(R, 'tools', 'mkmap.mjs')], check=True)
+except Exception as e:
+    print('map not rebuilt:', e)
+if os.path.exists(mp):
+    d = d.replace('const MAPD=/*MAPD*/null;', 'const MAPD=' + open(mp, encoding='utf8').read() + ';', 1)
 open(os.path.join(app, 'index.html'), 'w', encoding='utf8').write(d)
 out = []
 for pkg, ws in {'montserrat': [500, 600, 700, 800], 'outfit': [400, 500, 600, 700, 800], 'syne': [700, 800], 'exo-2': [600, 700]}.items():
