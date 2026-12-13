@@ -1522,22 +1522,22 @@ function makeBoard(host){
   if(fin){const last=s.split.last,lead=s.split.lead,x=grid.querySelector(`.sx[data-c="${last}"]`);
    if(x&&x._v!==full[last]&&!splEl._duel){const from=x._v,to=full[last];x._v=to;duelRun(s,from,to,last,lead,T)}
    else if(!splEl._duel)duelTags(s,full,T);return}
-  const all={};s.parts.forEach(p=>all[p]=fullOf(p));const top=s.parts.slice().sort((a,b)=>all[b]-all[a])[0];
+  const all={};s.parts.forEach(p=>all[p]=fullOf(p));const jS=juryTotalsOf(s);const top=s.parts.slice().sort((a,b)=>all[b]-all[a]||(jS[b]||0)-(jS[a]||0))[0];
   grid.querySelectorAll('.sx').forEach(x=>{const tg=x.querySelector('.stag');const isTop=x.dataset.c===top;if(tg.textContent!==(isTop?T('ldTag'):'')){tg.textContent=isTop?T('ldTag'):''}x.classList.toggle('lead',isTop)});
   grid.querySelectorAll('.sx').forEach(x=>{const p=x.dataset.c,to=full[p];if(x._v===to)return;const from=x._v;x._v=to;const bd=x.querySelector('.badge');bd.textContent='+'+(to-from);x.classList.remove('hit');void x.offsetWidth;x.classList.add('hit');
    setTimeout(()=>countUp(x.querySelector('.v'),from,to,Math.min(1600,500+(to-from)*6),''),900)})}
  /* the last televote country: two columns race between the photos */
  function duelDraw(v,s){const cols=splEl.querySelectorAll('.duel .col');const mx=Math.max(1,...Object.values(v))*1.12;cols.forEach(col=>{const p=col.dataset.c,h=Math.max(4,v[p]/mx*100);col.querySelector('.fill').style.height=h+'%';col.querySelector('.mk').style.bottom=h+'%';col.querySelector('.ms').textContent=v[p]})}
  function duelTags(s,full,T){const last=s.split.last,lead=s.split.lead;splEl.querySelectorAll('.sx').forEach(x=>{const p=x.dataset.c,tg=x.querySelector('.stag');let t='';
-   if(!s.split.done){if(p===lead)t=T('curLead');else{const need=full[lead]-full[last]+1;t=need>0?(L2(T,'needs'))(need):T('inLead')}}
-   else{const won=full[last]>full[lead]?last:lead;if(p===last)t=(L2(T,'recv'))(+s.tele[last]||0);else if(p===won)t=T('winner')}
+   if(!s.split.done){if(p===lead)t=T('curLead');else{const jD=juryTotalsOf(s),need=full[lead]-full[last]+((jD[last]||0)>(jD[lead]||0)?0:1);t=need>0?(L2(T,'needs'))(need):T('inLead')}}
+   else{const jD=juryTotalsOf(s),won=full[last]>full[lead]||(full[last]===full[lead]&&(jD[last]||0)>(jD[lead]||0))?last:lead;if(p===last)t=(L2(T,'recv'))(+s.tele[last]||0);else if(p===won)t=T('winner')}
    if(tg.textContent!==t)tg.textContent=t;x.classList.toggle('lead',!s.split.done&&p===lead)})}
  const L2=(T,k)=>{const f=T(k);return typeof f==='function'?f:(n=>String(n))};
  function duelRun(s,from,to,last,lead,T){const t0=performance.now(),dur=4200,lv=+(splEl.querySelector(`.sx[data-c="${lead}"]`)||{})._v||0;splEl._duel=1;
   const x=splEl.querySelector(`.sx[data-c="${last}"]`),vEl=x&&x.querySelector('.v');splEl.querySelectorAll('.stag').forEach(t=>t.textContent='');splEl.querySelectorAll('.sx').forEach(e=>e.classList.remove('lead'));
   const st=n=>{const p=Math.min(1,(n-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,v=Math.round(from+(to-from)*e);if(vEl)vEl.textContent=v;duelDraw({[last]:v,[lead]:lv},s);
    if(v>lv)splEl.querySelector('.grid,.sg').classList.add('over');
-   if(p<1&&splEl.classList.contains('on'))requestAnimationFrame(st);else{splEl._duel=2;const won=to>lv?last:lead;const w=splEl.querySelector(`.sx[data-c="${won}"]`);if(w){w.classList.add('won');confetti(w)}duelTags(ST||s,{[last]:to,[lead]:lv},T)}};
+   if(p<1&&splEl.classList.contains('on'))requestAnimationFrame(st);else{splEl._duel=2;const jD=juryTotalsOf(s),won=to>lv||(to===lv&&(jD[last]||0)>(jD[lead]||0))?last:lead;const w=splEl.querySelector(`.sx[data-c="${won}"]`);if(w){w.classList.add('won');confetti(w)}duelTags(ST||s,{[last]:to,[lead]:lv},T)}};
   requestAnimationFrame(st)}
  function confetti(el){const box=document.createElement('div');box.className='cft';const cols=['#ffd36b','#ffffff','#ff8fb1','#8fd3ff','#b69bff'];for(let i=0;i<60;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.background=cols[i%cols.length];d.style.animationDelay=(Math.random()*.9).toFixed(2)+'s';d.style.animationDuration=(2.2+Math.random()*1.6).toFixed(2)+'s';d.style.setProperty('--r',(Math.random()*720-360|0)+'deg');d.style.setProperty('--dx',(Math.random()*60-30|0)+'px');box.appendChild(d)}el.querySelector('.ph').appendChild(box)}
  /* spokesperson: "Good evening from …" before a jury gives its points */
@@ -1721,7 +1721,8 @@ function makeBoard(host){
   const sc={};s.parts.forEach(p=>sc[p]=0);
   for(const v of s.order){const gv=s.jury[v]||{};for(const x of (s.shown[v]||[])){if(hold&&hold.voter===v&&hold.vals.has(x))continue;const r=gv[x];if(r in sc&&r!==v)sc[r]+=x}}
   if(s.phase==='tele'||s.phase==='final')for(const p of s.revealed){if(tele&&tele.code===p&&tele.stage!=='count')continue;sc[p]+=(+s.tele[p]||0)}
-  const sorted=s.parts.slice().sort((a,b)=>sc[b]-sc[a]||s.parts.indexOf(a)-s.parts.indexOf(b));
+  const JTB=(s.phase==='tele'||s.phase==='final')?juryTotalsOf(s):null;/* tie-break: with the televote in, a tie goes to the country with more jury points */
+  const sorted=s.parts.slice().sort((a,b)=>sc[b]-sc[a]||(JTB?(JTB[b]||0)-(JTB[a]||0):0)||s.parts.indexOf(a)-s.parts.indexOf(b));
   const topV=cv?(s.scale.slice().sort((a,b)=>b-a).slice(0,s.parts.filter(p=>p!==cv).length)[0]):null;
   const midOn=!!s.mid&&s.phase==='jury'&&!s.intro;if(midOn&&!stage.classList.contains('mid6')){hold=null;setTimeout(()=>{freezeUntil=0;ST&&render(ST)},900)}stage.classList.toggle('mid6',midOn);const recv={};if(cv&&!midOn){const gv=s.jury[cv]||{};for(const x of (s.shown[cv]||[]))if(gv[x])recv[gv[x]]=x}
   const juryDone=s.phase==='juryres'||(s.phase==='jury'&&s.order.length>0&&s.cur>=s.order.length);const showPl=c.place==='always'||(c.place!=='never'&&(juryDone||(s.mid&&s.phase==='jury')||(s.phase==='final'&&!tele)));
@@ -1959,8 +1960,8 @@ function teleNext(){
  if(S.phase!=='tele')return;const left=revealOrder().filter(p=>!S.revealed.includes(p));if(!left.length)return;
  const N=+S.cfg.splitN||0;
  if(N&&S.parts.length>=2){const tot=totalsNow();
-  const kN=N>=3?N-1:N;if(!S.sp1&&left.length===Math.min(kN,S.parts.length)&&left.length>1){/* last 3: the current leader (already has televote points) + the countries still waiting */const ld=N>=3?S.parts.filter(p=>!left.includes(p)).sort((a,b)=>tot[b]-tot[a])[0]:null;const codes=left.concat(ld?[ld]:[]).sort((a,b)=>tot[a]-tot[b]);commit(()=>{S.sp1=true;S.split={codes,done:false};fx({type:'split'})});sfx('low',3);return 'open'}
-  if(!S.sp2&&left.length===1){const last=left[0];const lead=S.parts.filter(p=>p!==last).sort((a,b)=>tot[b]-tot[a])[0];commit(()=>{S.sp2=true;S.sp1=true;S.split={codes:tot[last]<=tot[lead]?[last,lead]:[lead,last],done:false,fin:true,last,lead};fx({type:'split'})});sfx('low',3);return 'open'}}
+  const kN=N>=3?N-1:N;if(!S.sp1&&left.length===Math.min(kN,S.parts.length)&&left.length>1){/* last 3: the current leader (already has televote points) + the countries still waiting */const jN=juryTotals(false);const ld=N>=3?S.parts.filter(p=>!left.includes(p)).sort((a,b)=>tot[b]-tot[a]||(jN[b]||0)-(jN[a]||0))[0]:null;const codes=left.concat(ld?[ld]:[]).sort((a,b)=>tot[a]-tot[b]);commit(()=>{S.sp1=true;S.split={codes,done:false};fx({type:'split'})});sfx('low',3);return 'open'}
+  if(!S.sp2&&left.length===1){const last=left[0];const jN2=juryTotals(false);const lead=S.parts.filter(p=>p!==last).sort((a,b)=>tot[b]-tot[a]||(jN2[b]||0)-(jN2[a]||0))[0];commit(()=>{S.sp2=true;S.sp1=true;S.split={codes:tot[last]<=tot[lead]?[last,lead]:[lead,last],done:false,fin:true,last,lead};fx({type:'split'})});sfx('low',3);return 'open'}}
  if(tvPend)return 'pend';const nx=left[0];const pts=+S.tele[nx]||0;
  teleSay(nx,pts,()=>{if(S.revealed.includes(nx)||S.phase!=='tele'||S.split)return;commit(()=>{S.revealed.push(nx);fx({type:'tele',code:nx,pts});if(S.revealed.length===S.parts.length)S.phase='final'});
  sfx(pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0))?'teleTop':'tele');if(S.phase==='final'){autoStop();setTimeout(()=>sfx('win'),3000)}});return 'reveal'}
@@ -1999,7 +2000,7 @@ function teleSay(code,pts,reveal){let done=false;const go=()=>{if(done)return;do
  const top=pts>0&&pts>=Math.max(...S.parts.map(p=>+S.tele[p]||0));tvPend=true;setTimeout(go,11000);
  const big=pts>0&&pts>=Math.max(60,.7*Math.max(...S.parts.map(p=>+S.tele[p]||0)));
  const last=S.revealed.length===S.parts.length-1;
- if(last&&T&&v&&T.f&&/^[A-Z]{2}$/.test(code)){const jt=juryTotalsOf(S),tot=p=>(jt[p]||0)+(+S.tele[p]||0);const win=S.parts.slice().sort((a,b)=>tot(b)-tot(a))[0];const cnt=S.split&&S.split.fin?4500:3000;
+ if(last&&T&&v&&T.f&&/^[A-Z]{2}$/.test(code)){const jt=juryTotalsOf(S),tot=p=>(jt[p]||0)+(+S.tele[p]||0);const win=S.parts.slice().sort((a,b)=>tot(b)-tot(a)||(jt[b]||0)-(jt[a]||0))[0];const cnt=S.split&&S.split.fin?4500:3000;
   vPlay([`tf_${v}_${R(T.f)}`,{wait:500},`c_${v}_${code}`,{wait:400},`tg_${v}_${R(T.g)}`,{wait:350},go,{wait:cnt},pts<=T.max?`tp_${v}_${pts}`:()=>ttsSay(`${pts} points!`,'f'),{wait:450},
    ...(win===code?[`tw_${v}_${R(T.w)}`]:[`tl_${v}_${R(T.l)}`,{wait:500},`twn_${v}_${R(T.wn)}`,{wait:300},/^[A-Z]{2}$/.test(win)?`c_${v}_${win}`:null,{wait:300},`tc_${v}_${R(T.c)}`])]);return}
  if(T&&v&&/^[A-Z]{2}$/.test(code)){let lead=-1;if(pts>0&&pts<=T.max&&T.q){const opts=[...Array(T.q+1).keys()].filter(k=>k!==tvLastLead);lead=opts[R(opts.length)];tvLastLead=lead;if(lead===T.q)lead=-1}/* one of the lead-ins or “got X points”, never the same twice in a row */const num=pts===0&&T.z?{f:`tz_${v}_${R(T.z)}`,mid:go}:pts<=T.max?(lead>=0?[`tq2_${v}_${lead}`,{wait:200},{f:`tp_${v}_${pts}`,mid:go}]:{f:`tn_${v}_${pts}`,mid:go}):()=>{go();ttsSay(`got ${pts} points!`,'f')};
@@ -2377,6 +2378,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.6','14 Dec 2026',['Tie-break rule: when two countries have the same total after the televote, the one with more jury points ranks higher – on the scoreboard, in the split screen, the final duel, “needs X points” and the winner']],
 ['1.3.5','14 Dec 2026',['The country name screen now also plays for the first jury, right after the opening screen (“Start the voting”)','New style for the country name screen: Flag zoom – the board zooms away, a big flag and the country name appear (Settings → Voting → Country name screen style)','New style Map flight – like the Eurovision postcards: the camera flies over a tilted world map along a glowing line from the previous country to the voting country, which lights up with its name','Every style of the country name screen has its own sound effects (whoosh, shimmer, arrival) – they follow the Sound effects setting','The opening screen now really disappears from the scoreboard when you press “Start the voting”, not only when the first points arrive']],
 ['1.3.4','13 Dec 2026',['Before each jury the scoreboard slides away and the country name appears in big letters, then the board slides back (Settings → Voting: “Country name screen before each jury”)','About 100 more spokespersons – artists from the Global Vision Song Contest; one is picked for each country in every show','Spokesperson photos: add your own photos in Settings → Voting (choose many at once, each named after the spokesperson, e.g. “Tate McRae.jpg”); they appear on the voting card and can be switched off']],
 ['1.3.3','12 Dec 2026',['Split screen “Last 3”: it now shows the current leader together with the last two countries still waiting for their televote points']],
