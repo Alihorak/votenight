@@ -207,12 +207,12 @@ textarea.inp{min-height:160px;font:12.5px/1.4 ui-monospace,Consolas,monospace;re
 /* ---------- scoreboard ---------- */
 .stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(130% 95% at 50% -5%,rgb(var(--bg2)) 0%,rgb(var(--bg1)) 48%,rgb(var(--bg0)) 100%);color:rgb(var(--text));font-family:var(--ff);user-select:none}
 .bgfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.bgfx.aurora::before,.bgfx.aurora::after{content:'';position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.45;background:radial-gradient(circle,rgba(var(--a1),.9),transparent 65%);left:-20%;top:-30%;animation:drift 26s ease-in-out infinite alternate}
-.bgfx.aurora::after{background:radial-gradient(circle,rgba(var(--a2),.8),transparent 65%);left:45%;top:30%;animation-duration:32s;animation-direction:alternate-reverse}
+.bgfx.aurora::before,.bgfx.aurora::after{content:'';position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.45;background:radial-gradient(circle,rgba(var(--a1),.85) 0,rgba(var(--a1),.45) 32%,rgba(var(--a1),.12) 55%,transparent 72%);will-change:transform;left:-20%;top:-30%;animation:drift 26s ease-in-out infinite alternate}
+.bgfx.aurora::after{background:radial-gradient(circle,rgba(var(--a2),.75) 0,rgba(var(--a2),.4) 32%,rgba(var(--a2),.1) 55%,transparent 72%);left:45%;top:30%;animation-duration:32s;animation-direction:alternate-reverse}
 @keyframes drift{to{transform:translate(18vw,14vh) scale(1.2)}}
-.bgfx.silk{background:repeating-linear-gradient(115deg,rgba(var(--a2),.0) 0 38px,rgba(var(--a2),.09) 40px,rgba(var(--a2),0) 46px);background-size:200% 200%;animation:silk 40s linear infinite}
-@keyframes silk{to{background-position:400px 0}}
-.bgfx.stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 90px 120px,rgba(255,255,255,.6),transparent),radial-gradient(1.2px 1.2px at 160px 60px,rgba(var(--a2),.9),transparent),radial-gradient(1px 1px at 210px 170px,rgba(255,255,255,.5),transparent);background-size:240px 200px;animation:tw 5s ease-in-out infinite alternate}
+.bgfx.silk::before{content:'';position:absolute;top:0;bottom:0;left:-460px;right:-460px;background:repeating-linear-gradient(115deg,rgba(var(--a2),.0) 0 38px,rgba(var(--a2),.09) 40px,rgba(var(--a2),0) 46px);will-change:transform;animation:silk 40s linear infinite}
+@keyframes silk{from{transform:translateX(0)}to{transform:translateX(456.8px)}}
+.bgfx.stars{background-image:radial-gradient(1.5px 1.5px at 20px 30px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 90px 120px,rgba(255,255,255,.6),transparent),radial-gradient(1.2px 1.2px at 160px 60px,rgba(var(--a2),.9),transparent),radial-gradient(1px 1px at 210px 170px,rgba(255,255,255,.5),transparent);background-size:240px 200px;animation:tw 5s ease-in-out infinite alternate;will-change:opacity}
 @keyframes tw{to{opacity:.35}}
 .bgfx.grid{background:linear-gradient(transparent 0 calc(100% - 1px),rgba(var(--a1),.16) 0) 0 0/100% 44px,linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(var(--a1),.16) 0) 0 0/44px 100%;mask:radial-gradient(ellipse at 50% 110%,#000,transparent 70%);-webkit-mask:radial-gradient(ellipse at 50% 110%,#000,transparent 70%)}
 .dim{position:absolute;inset:0;background:#000;pointer-events:none}
@@ -901,8 +901,10 @@ select.inp{padding-right:30px}
 img.spkph{object-position:50% 22%!important}
 .jmap{position:absolute;inset:0;z-index:39;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;background:radial-gradient(ellipse at 50% 45%,rgba(var(--a1),.28),transparent 70%),rgb(var(--bg0))}
 .jmap.on{opacity:1;visibility:visible;transition:opacity .45s ease .15s}
+.jmap:not(.on){transition:opacity .4s ease-in,visibility 0s .4s}
 .jmt{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
-.jmw{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.jmw{position:absolute;inset:0}
+.jmw canvas{position:absolute;left:0;top:0;display:block}
 .jmw svg{display:block;overflow:visible}
 .jmw .lands path{fill:rgba(var(--a1),.32);stroke:rgba(var(--text),.16);stroke-width:.6px;vector-effect:non-scaling-stroke;transition:fill .6s ease}
 .jmw .lands path.on{fill:rgba(var(--a2),.85);stroke:#fff;stroke-width:1.2px;filter:drop-shadow(0 0 6px rgba(var(--a2),.9))}
@@ -1430,7 +1432,7 @@ function sfx(k,x){if(IS_BOARD||!S.cfg.sfx||!ac()||!BUS)return;try{if(!/^jt/.test
  else if(k==='teleTop'){whoosh(0,1.05,.05,250,1700);thump(1.05,.36);pad([262,330,392,523],1.05,2.2,.5);[784,1047,1319].forEach((f,i)=>pluck(f,1.08+i*.08,1.2,.11))}
  else if(k==='jtSlide'){whoosh(0,.45,.07,350,1700);noise(.62,.5,.03,'highpass',5000,9000,.05,1);pad([392,494,587],.64,1.3,.24);pluck(1175,.66,1,.1);whoosh(2.3,.55,.065,1600,350)}
  else if(k==='jtZoom'){whoosh(0,.5,.05,1700,300);thump(.62,.32);pad([262,392,523,659],.62,1.6,.22);noise(.66,.9,.022,'highpass',6000,11000,.05,1);[1047,1319].forEach((f,i)=>pluck(f,.72+i*.09,1.1,.07));whoosh(2.0,.5,.045,300,1800)}
- else if(k==='jtMap'){whoosh(0,.5,.045,1500,300);noise(.3,2.4,.03,'bandpass',300,1100,.6,1);whoosh(.4,2.1,.03,250,900);thump(2.55,.3);pad([294,370,440,587],2.55,1.6,.24);[880,1175,1480].forEach((f,i)=>pluck(f,2.6+i*.08,1.1,.08));whoosh(3.5,.55,.045,300,1700)}
+ else if(k==='jtMap'){whoosh(0,.5,.045,1500,300);noise(.3,2.4,.03,'bandpass',300,1100,.6,1);whoosh(.4,2.1,.03,250,900);thump(2.55,.3);pad([294,370,440,587],2.55,1.6,.24);[880,1175,1480].forEach((f,i)=>pluck(f,2.6+i*.08,1.1,.08));whoosh(3.7,.55,.045,300,1700)}
  else if(k==='win'){[262,330,392,523,659,784,1047].forEach((f,i)=>pluck(f,i*.1,1.4,.15));thump(.7,.36);pad([131,165,196,262,330],.7,3.4,.55);noise(.7,3,.025,'bandpass',900,700,1.3,1)}
 }catch(e){}}
 const ptsSound=(v,x)=>{const vals=voterVals(v);const i=vals.indexOf(x);if(window.__onPts)window.__onPts(v,i,vals);sfx(i===0?'p12':i===1?'p10':i===2?'p8':'low',x)};
@@ -1475,7 +1477,17 @@ function makeBoard(host){
  }
  function tween(el,to,dur){if(el._v===to&&!el._a)return;cancelAnimationFrame(el._a);if(!dur){el._v=to;el._sc.textContent=to;el._a=0;return}const from=el._v||0,t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);const v=Math.round(from+(to-from)*e);el._sc.textContent=v;if(p<1)el._a=requestAnimationFrame(st);else{el._v=to;el._a=0}};el._a=requestAnimationFrame(st);el._v=to}
  function syncMedia(c){const want=c.bg==='custom'&&c.bgMedia?c.bgMedia.id:null;if(want===mediaId)return;mediaId=want;bgEl.querySelectorAll('img,video').forEach(x=>x.remove());if(mediaUrl){URL.revokeObjectURL(mediaUrl);mediaUrl=null}if(!want)return;
-  IDB.get('bg').then(r=>{if(!r||r.id!==mediaId||!r.blob)return;mediaUrl=URL.createObjectURL(r.blob);const v=r.type==='video';const el=document.createElement(v?'video':'img');if(v){el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true}el.src=mediaUrl;bgEl.appendChild(el);if(v)el.play&&el.play().catch(()=>{})}).catch(()=>{})}
+  IDB.get('bg').then(r=>{if(!r||r.id!==mediaId||!r.blob)return;mediaUrl=URL.createObjectURL(r.blob);const v=r.type==='video';if(!v){const el=document.createElement('img');el.src=mediaUrl;bgEl.appendChild(el);return}
+   /* background video: two copies take turns and cross-fade at the end, so the loop has no jump */
+   const id=mediaId,mk=()=>{const e=document.createElement('video');e.muted=true;e.playsInline=true;e.preload='auto';e.src=mediaUrl;e.style.transition='opacity .9s linear';bgEl.appendChild(e);return e};
+   let a=mk(),b=mk(),busy=false;b.style.opacity=0;a.play().catch(()=>{});
+   const tick=()=>{if(mediaId!==id||!a.isConnected)return;const d=a.duration;
+    if(d&&isFinite(d)&&d<=2.5){a.loop=true}
+    else if(d&&isFinite(d)&&!busy&&a.currentTime>=d-1){busy=true;b.style.transition='none';b.style.opacity=0;b.currentTime=0;bgEl.appendChild(b);b.play().catch(()=>{});
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='opacity .9s linear';b.style.opacity=1}));
+     setTimeout(()=>{a.pause();const t=a;a=b;b=t;busy=false},1000)}
+    else if(a.ended&&!busy){a.currentTime=0;a.play().catch(()=>{})}
+    requestAnimationFrame(tick)};requestAnimationFrame(tick)}).catch(()=>{})}
  function fly(f){const rec=(ST.jury[f.voter]||{})[f.v];const el=els[rec];if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rh=parseFloat(stage.style.getPropertyValue('--rh'))||40;
   const top=f.v===voterVals(f.voter)[0]&&f.v>=10;
   const bx=parseFloat(bw.style.left)||0,by=parseFloat(bw.style.top)||0,pp=el._pp;const tx=bx+el._tx+pp.offsetLeft+pp.offsetWidth/2,ty=by+el._ty+rh/2;
@@ -1514,7 +1526,7 @@ function makeBoard(host){
   splWas=true;const codes=s.split.codes.filter(p=>s.parts.includes(p));const fin=!!s.split.fin&&codes.length===2;
   const fullOf=p=>sc[p]+((tele&&tele.code===p&&tele.stage!=='count')?(+s.tele[p]||0):0);const full={};codes.forEach(p=>full[p]=fullOf(p));
   const k=codes.join(',')+'|'+lang+'|'+c.photos+'|'+fin;const grid=splEl.querySelector('.sg');
-  const panel=p=>{const ph=c.photos!==false?cityFor(p,s.pseed):null;return [ph,`<div class="sx" data-c="${p}"><div class="ph">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:`<div class="pf">${flag(p,true)}</div>`}</div><div class="badge"></div><div class="bar">${flag(p,true)}<span class="sn">${esc(nameOf(p,lang))}</span><b class="v">${full[p]}</b></div><div class="stag"></div></div>`]};
+  const panel=p=>{const ph=c.photos!==false?cityFor(p,s.pseed):null;return [ph,`<div class="sx" data-c="${p}"><div class="ph">${ph?`<img src="photos/${esc(ph.f)}" alt="" decoding="async">`:`<div class="pf">${flag(p,true)}</div>`}</div><div class="badge"></div><div class="bar">${flag(p,true)}<span class="sn">${esc(nameOf(p,lang))}</span><b class="v">${full[p]}</b></div><div class="stag"></div></div>`]};
   if(k!==splKey){splKey=k;grid.style.setProperty('--n',codes.length);grid.classList.toggle('fin',fin);const cred=[];const ps=codes.map(p=>{const r=panel(p);if(r[0])cred.push(`${r[0].t} · ${r[0].a} · ${r[0].l}`);return r[1]});
    grid.innerHTML=fin?ps[0]+`<div class="duel">${codes.map(p=>`<div class="col" data-c="${p}"><div class="fill"></div><div class="mk">${flag(p,true)}<span class="ms">${full[p]}</span></div></div>`).join('')}</div>`+ps[1]:ps.join('');
    grid.querySelectorAll('.sx').forEach(x=>x._v=full[x.dataset.c]);splEl._cred=cred.length?'Photos: '+cred.join('   ·   '):'';splEl._duel=null;
@@ -1546,32 +1558,39 @@ function makeBoard(host){
  function renderGreet(s,c,lang,quiet){const cv=s.phase==='jury'&&!s.mid&&!s.intro&&!(s.semi&&s.semi.on)&&s.cur<s.order.length?s.order[s.cur]:null;
   if(cv===greetV)return;const first=greetV===undefined;greetV=cv;hideGreet();if(!cv||quiet||first||c.greet===false||!c.greetCard||(s.shown[cv]||[]).length)return;
   const L=BL[lang]||BL.en,T=k=>L[k]||BL.en[k],sp=s.spk&&s.spk[cv]||{},city=sp.c||CITY[cv]||nameOf(cv,lang),sph=c.spkPhotos!==false?SPH.url(spkName(s,cv)):null,ph=sph?null:(c.photos!==false?cityFor(cv,s.pseed):null),i=s.cur+1,n=s.order.length;
-  greetEl.querySelector('.gc').innerHTML=`<div class="gph">${sph?`<img class="spkph" src="${sph}" alt="">`:ph?`<img src="photos/${esc(ph.f)}" alt=""><small>${esc(ph.t)} · ${esc(ph.a)} · ${esc(ph.l)}</small>`:`<div class="gpf">${flag(cv,true)}</div>`}</div><div class="gt"><div class="gk">${esc(L.juryN(i,n))}</div><div class="gh">${esc(T('greet')(city))}</div><div class="gcn">${flag(cv,true)}<span>${esc(nameOf(cv,lang))}</span></div>${spkName(s,cv)?`<div class="gs"><span>${esc(T('spkL'))}</span>${esc(spkName(s,cv))}</div>`:''}<div class="gp">${esc(T('herePts')(lang==='en'||!lang?(DEM[cv]?`the ${DEM[cv]} jury`:`the jury of ${nameOf(cv,'en')}`):nameOf(cv,lang)))}</div></div>`;
+  greetEl.querySelector('.gc').innerHTML=`<div class="gph">${sph?`<img class="spkph" src="${sph}" alt="" decoding="async">`:ph?`<img src="photos/${esc(ph.f)}" alt="" decoding="async"><small>${esc(ph.t)} · ${esc(ph.a)} · ${esc(ph.l)}</small>`:`<div class="gpf">${flag(cv,true)}</div>`}</div><div class="gt"><div class="gk">${esc(L.juryN(i,n))}</div><div class="gh">${esc(T('greet')(city))}</div><div class="gcn">${flag(cv,true)}<span>${esc(nameOf(cv,lang))}</span></div>${spkName(s,cv)?`<div class="gs"><span>${esc(T('spkL'))}</span>${esc(spkName(s,cv))}</div>`:''}<div class="gp">${esc(T('herePts')(lang==='en'||!lang?(DEM[cv]?`the ${DEM[cv]} jury`:`the jury of ${nameOf(cv,'en')}`):nameOf(cv,lang)))}</div></div>`;
   const go=()=>{greetEl.classList.remove('on','p2');void greetEl.offsetWidth;greetEl.classList.add('on');greetT=setTimeout(()=>{greetEl.classList.add('p2');greetT=setTimeout(hideGreet,2400)},(c.greetSec||4)*1000)};const dl=jtUntil-performance.now();if(dl>0)greetT=setTimeout(go,dl);else go()}
  /* map flight: the board zooms away, the camera flies over a world map along a glowing line to the voting country */
- function mapBuild(){const w=jmEl.querySelector('.jmw');if(w._ok)return;w._ok=1;const M=MAPD;w.style.width=M.w+'px';w.style.height=M.h+'px';
-  w.innerHTML=`<svg width="${M.w}" height="${M.h}" viewBox="0 0 ${M.w} ${M.h}"><defs><radialGradient id="jmg"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="rgb(var(--a2))" stop-opacity=".45"/><stop offset="1" stop-color="rgb(var(--a1))" stop-opacity="0"/></radialGradient><linearGradient id="jml" x1="0" x2="1"><stop offset="0" stop-color="rgb(var(--a1))" stop-opacity="0"/><stop offset=".6" stop-color="rgb(var(--a2))"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><g class="lands">${Object.entries(M.s).map(([k,d])=>`<path d="${d}" data-c="${k}"/>`).join('')}</g><circle class="glow" r="60" fill="url(#jmg)"/><path class="line"/><circle class="dot" r="5"/></svg>`}
- function playMap(s,c,lang,cv,prevV){mapBuild();const M=MAPD,w=jmEl.querySelector('.jmw'),svg=w.querySelector('svg'),lab=jmEl.querySelector('.jml'),tilt=jmEl.querySelector('.jmt');
+ function mapBuild(){if(jmEl._P)return;const P={};for(const k in MAPD.s)P[k]=new Path2D(MAPD.s[k]);jmEl._P=P;const w=jmEl.querySelector('.jmw');w.innerHTML='<canvas></canvas>'}
+ function playMap(s,c,lang,cv,prevV){mapBuild();const M=MAPD,P=jmEl._P,cvs=jmEl.querySelector('.jmw canvas'),ctx=cvs.getContext('2d'),lab=jmEl.querySelector('.jml'),tilt=jmEl.querySelector('.jmt');
   const B=M.p[cv];let A=(prevV&&prevV!==cv&&M.p[prevV])||(s.host&&s.host!==cv&&M.p[s.host])||null;if(!A)A=[B[0]-260,B[1]+120];
-  svg.querySelectorAll('.lands path.on').forEach(p=>p.classList.remove('on'));const hp=svg.querySelector(`.lands path[data-c="${cv}"]`);
   const dx=B[0]-A[0],dy=B[1]-A[1],dist=Math.hypot(dx,dy),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2-dist*.14;
-  const line=svg.querySelector('.line'),dot=svg.querySelector('.dot'),glow=svg.querySelector('.glow');line.setAttribute('d','');glow.setAttribute('cx',B[0]);glow.setAttribute('cy',B[1]);
-  const SW=stage.clientWidth,SH=stage.clientHeight;const k1=Math.max(SW/2600,Math.min(SW/120,SW/(dist*1.5+380))),k2=Math.min(SW/60,k1*1.9);
+  const SW=stage.clientWidth,SH=stage.clientHeight,R=Math.min(2.5,(window.devicePixelRatio||1)*1.35);cvs.width=Math.round(SW*R);cvs.height=Math.round(SH*R);cvs.style.width=SW+'px';cvs.style.height=SH+'px';
+  const k1=Math.max(SW/2600,Math.min(SW/120,SW/(dist*1.5+380))),k2=Math.min(SW/60,k1*1.9);
   const qp=t=>{const u=1-t;return [u*u*A[0]+2*u*t*mx+t*t*B[0],u*u*A[1]+2*u*t*my+t*t*B[1]]};const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  lab.textContent=nameOf(cv,lang);lab.style.fontSize=`min(7.5cqh,${(52/(Math.max(6,lab.textContent.length)*.82)).toFixed(2)}cqw)`;lab.classList.remove('on');dot.style.opacity=0;glow.style.opacity=0;
+  const cs=getComputedStyle(stage),cv3=n=>(cs.getPropertyValue(n)||'255,255,255').trim(),a1=cv3('--a1'),a2=cv3('--a2'),tx=cv3('--text');
+  lab.textContent=nameOf(cv,lang);lab.style.fontSize=`min(7.5cqh,${(52/(Math.max(6,lab.textContent.length)*.82)).toFixed(2)}cqw)`;lab.classList.remove('on');
   stage.classList.add('jtz','jtm');jtEl.classList.remove('z');
   const rs=[...rowsEl.children].map(r=>[r,r.offsetLeft,r.offsetTop]);const ys=rs.map(x=>x[2]),ym=(Math.min(...ys)+Math.max(...ys))/2,yr=Math.max(1,(Math.max(...ys)-Math.min(...ys))/2);rs.forEach(([r,l,t])=>r.style.setProperty('--jz',Math.round(Math.abs(t-ym)/yr*160)+'ms'));
-  jtUntil=performance.now()+4300;void stage.offsetWidth;stage.classList.add('jto');
-  const T0=performance.now()+250,D=2900;
+  jtUntil=performance.now()+4500;void stage.offsetWidth;stage.classList.add('jto');
+  const T0=performance.now()+250,D=2900;let arrived=0;
+  const draw=(cx,cy,k,lp,n)=>{const z=k*R;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cvs.width,cvs.height);ctx.setTransform(z,0,0,z,cvs.width/2-cx*z,cvs.height/2-cy*z);
+   const hw=SW/2/k*1.6,hh=SH/2/k*1.9,x0=cx-hw,x1=cx+hw,y0=cy-hh,y1=cy+hh;
+   ctx.fillStyle=`rgba(${a1},.32)`;ctx.strokeStyle=`rgba(${tx},.16)`;ctx.lineWidth=.7/k;ctx.lineJoin='round';
+   for(const key in P){if(key===cv)continue;const b=M.b&&M.b[key];if(b&&(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1))continue;ctx.fill(P[key]);ctx.stroke(P[key])}
+   if(arrived){const t=Math.min(1,(n-arrived)/600);
+    const g=ctx.createRadialGradient(B[0],B[1],0,B[0],B[1],Math.max(40,180/k));g.addColorStop(0,`rgba(255,255,255,${.5*t})`);g.addColorStop(.3,`rgba(${a2},${.45*t})`);g.addColorStop(1,`rgba(${a1},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(B[0],B[1],Math.max(40,180/k),0,7);ctx.fill()}
+   if(P[cv]){ctx.fillStyle=arrived?`rgba(${a2},${.32+.53*Math.min(1,(n-arrived)/600)})`:`rgba(${a1},.32)`;ctx.save();if(arrived){ctx.shadowColor=`rgba(${a2},.9)`;ctx.shadowBlur=14*R}ctx.fill(P[cv]);ctx.restore();ctx.strokeStyle=arrived?'#fff':`rgba(${tx},.16)`;ctx.lineWidth=(arrived?1.4:.7)/k;ctx.stroke(P[cv])}
+   if(lp>0){ctx.save();ctx.strokeStyle=`rgb(${a2})`;ctx.lineWidth=4/k;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=`rgba(${a2},.9)`;ctx.shadowBlur=8*R;ctx.beginPath();ctx.moveTo(A[0],A[1]);const nn=Math.max(2,Math.ceil(lp*64));for(let j=1;j<=nn;j++){const q=qp(lp*j/nn);ctx.lineTo(q[0],q[1])}ctx.stroke();
+    if(lp<1){const q=qp(lp);ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=12*R;ctx.beginPath();ctx.arc(q[0],q[1],6/k,0,7);ctx.fill()}ctx.restore()}};
   const frame=n=>{const p=Math.max(0,Math.min(1,(n-T0)/D)),e=ease(Math.min(1,p/.8));const cx=A[0]+(B[0]-A[0])*e,cy=A[1]+(B[1]-A[1])*e,k=k1*Math.pow(k2/k1,ease(p));
-   w.style.transform=`translate(${SW/2-cx*k}px,${SH/2-cy*k}px) scale(${k})`;tilt.style.transform=`perspective(${SH*1.6}px) rotateX(${30-8*ease(p)}deg) rotateZ(${-7+5*ease(p)}deg) scale(1.32)`;
-   const lp=Math.max(0,Math.min(1,(p-.08)/.62));const q=qp(lp);{let d=`M${A[0]},${A[1]}`;const nn=Math.max(2,Math.ceil(lp*48));for(let j=1;j<=nn;j++){const r=qp(lp*j/nn);d+=`L${r[0].toFixed(1)},${r[1].toFixed(1)}`}line.setAttribute('d',lp>0?d:'')}dot.setAttribute('cx',q[0]);dot.setAttribute('cy',q[1]);dot.style.opacity=lp>0&&lp<1?1:0;dot.setAttribute('r',6/k);
-   if(lp>=1){glow.style.opacity=1;glow.setAttribute('r',Math.max(40,90/k*2));if(hp&&!hp.classList.contains('on'))hp.classList.add('on');if(!lab.classList.contains('on'))lab.classList.add('on')}
+   const lp=Math.max(0,Math.min(1,(p-.08)/.62));if(lp>=1&&!arrived){arrived=n;lab.classList.add('on')}
+   draw(cx,cy,k,lp,n);tilt.style.transform=`perspective(${SH*1.6}px) rotateX(${30-8*ease(p)}deg) rotateZ(${-7+5*ease(p)}deg) scale(1.32)`;
    lab.style.transform=`translate(${SW/2+(B[0]-cx)*k}px,${SH/2+(B[1]-cy)*k}px)`;
-   if(n<T0+D+200)jmRaf=requestAnimationFrame(frame)};
+   if(n<T0+D+400)jmRaf=requestAnimationFrame(frame)};
   jmEl.classList.add('on');jmRaf=requestAnimationFrame(frame);
-  jtT.push(setTimeout(()=>{jmEl.classList.remove('on');stage.classList.remove('jto');void stage.offsetWidth;stage.classList.add('jti')},3500),
-   setTimeout(()=>{stage.classList.remove('jti','jtm');cancelAnimationFrame(jmRaf)},4700))}
+  jtT.push(setTimeout(()=>jmEl.classList.remove('on'),3250),setTimeout(()=>{stage.classList.remove('jto');void stage.offsetWidth;stage.classList.add('jti')},3720),
+   setTimeout(()=>{stage.classList.remove('jti','jtm');cancelAnimationFrame(jmRaf)},4900))}
  /* country name screen before each jury: the rows slide away, the name wipes in and out, the rows slide back */
  function renderJT(s,c,lang,quiet){const cv=s.phase==='jury'&&!s.mid&&!s.intro&&!(s.semi&&s.semi.on)&&s.cur<s.order.length?s.order[s.cur]:null;
   if(cv===jtV)return;const first=jtV===undefined;jtV=cv;jtT.forEach(clearTimeout);jtT=[];cancelAnimationFrame(jmRaf);stage.classList.remove('jto','jti','jtm');jtEl.classList.remove('on','off');jmEl.classList.remove('on');jtUntil=0;const prevV=jmPrev;if(cv)jmPrev=cv;
@@ -1636,7 +1655,7 @@ function makeBoard(host){
   if(key!==semiKey||k<semiK){semiTm.forEach(clearTimeout);semiTm=[];semiPend=null;semiKey=key;semiK=0;box.className='smc sys-env';const cols=n>12?Math.ceil(n/3):n>5?Math.ceil(n/2):n;
    box.innerHTML=`<div class="smh"><div class="lab">${esc(T('semiL'))}</div><div class="rtitle">${esc(s.name||'Semi-final')}</div><div class="cap"><b class="smk">0</b> / ${n} ${esc(T('qualL'))}</div></div><div class="smg" style="--cols:${cols}">${ord.map((p,i)=>`<div class="slot" data-i="${i}"><div class="env"><i></i><span>${i+1}</span></div></div>`).join('')}</div><div class="smw">${inc.map(p=>`<span class="wf" data-c="${p}">${flag(p,true)}</span>`).join('')}</div><div class="stage-env"></div>`}
   const fill=(i,anim)=>{const p=ord[i],sl=box.querySelector(`.slot[data-i="${i}"]`);if(!sl||sl.classList.contains('q'))return;const ph=c.photos!==false?cityFor(p,s.pseed):null;
-   sl.innerHTML=`<div class="qc">${ph?`<img src="photos/${esc(ph.f)}" alt="">`:''}<div class="qf">${flag(p,true)}</div><div class="qn">${esc(nameOf(p,lang))}</div></div>`;sl.classList.add('q');if(anim)sl.classList.add('pop');const w=box.querySelector(`.wf[data-c="${p}"]`);w&&w.classList.add('on')};
+   sl.innerHTML=`<div class="qc">${ph?`<img src="photos/${esc(ph.f)}" alt="" decoding="async">`:''}<div class="qf">${flag(p,true)}</div><div class="qn">${esc(nameOf(p,lang))}</div></div>`;sl.classList.add('q');if(anim)sl.classList.add('pop');const w=box.querySelector(`.wf[data-c="${p}"]`);w&&w.classList.add('on')};
   const stE=box.querySelector('.stage-env');const flush=()=>{semiTm.forEach(clearTimeout);semiTm=[];if(semiPend!=null){const x=semiPend;semiPend=null;fill(x,false)}if(stE){stE.classList.remove('go','open','fly');stE.innerHTML=''}};
   if(k>semiK){flush();const latest=k-1;for(let i=semiK;i<latest;i++)fill(i,false);
    if(quiet||k-semiK>1||matchMedia('(prefers-reduced-motion: reduce)').matches)fill(latest,false);
@@ -1678,7 +1697,7 @@ function makeBoard(host){
   const id=mode+code+(mode==='j'&&c.spkPhotos!==false&&SPH.url(spkName(s,code))?'|sp':'');
   if(spCode!==id){spCode=id;spTop=null;spPrev=new Set();const e=s.entries[code];
    const sph=mode==='j'&&c.spkPhotos!==false?SPH.url(spkName(s,code)):null;const ph=sph?null:(c.photos!==false?photoFor(code,s.pseed):null);spEl.classList.toggle('hasph',!!(ph||sph));pcredEl.textContent=ph?`Photo: ${ph.t} · ${ph.a} · ${ph.l}`:'';
-   spEl.innerHTML=`<div class="bgf">${sph?`<img class="spkph" src="${sph}" alt="">`:ph?`<img src="photos/${esc(ph.f)}" alt="">`:flag(code,true)}</div><div class="in sw"><div class="lab"></div>${ph?`<div class="cap">${esc(ph.t)}</div>`:''}<div class="big">${flag(code,true)}</div><div class="snm"><span class="fit">${(()=>{const t=nameOf(code,lang),k=Math.max(1,Math.ceil(t.length*.35));return `<i>${esc(t.slice(0,k))}</i>${esc(t.slice(k))}`})()}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}${mode==='j'&&spkName(s,code)?`<div class="sspk"><span>Spokesperson:</span> <b>${esc(spkName(s,code))}</b></div>`:''}<div class="sbody"></div></div><div class="ft"><i></i><span></span></div>`;
+   spEl.innerHTML=`<div class="bgf">${sph?`<img class="spkph" src="${sph}" alt="" decoding="async">`:ph?`<img src="photos/${esc(ph.f)}" alt="" decoding="async">`:flag(code,true)}</div><div class="in sw"><div class="lab"></div>${ph?`<div class="cap">${esc(ph.t)}</div>`:''}<div class="big">${flag(code,true)}</div><div class="snm"><span class="fit">${(()=>{const t=nameOf(code,lang),k=Math.max(1,Math.ceil(t.length*.35));return `<i>${esc(t.slice(0,k))}</i>${esc(t.slice(k))}`})()}</span></div>${e?`<div class="se"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`:''}${mode==='j'&&spkName(s,code)?`<div class="sspk"><span>Spokesperson:</span> <b>${esc(spkName(s,code))}</b></div>`:''}<div class="sbody"></div></div><div class="ft"><i></i><span></span></div>`;
    spEl._lab=spEl.querySelector('.lab');spEl._body=spEl.querySelector('.sbody');spEl._ft=spEl.querySelector('.ft span');spEl._pg=spEl.querySelector('.ft i')}
   spEl._lab.textContent=lab;spEl._ft.textContent=foot;spEl._pg.style.width=(Math.min(1,prog)*100).toFixed(1)+'%';
   let h='';
@@ -1945,7 +1964,7 @@ async function spkPhImport(files){if(!files.length)return;const names={};Object.
  await SPH.load();commit(()=>{S.cfg.spkPhV=Date.now()},false);if(document.querySelector('#spkphfile'))settings();
  toast(ok+' photo'+(ok===1?'':'s')+' added'+(miss.length?' · not matched: '+miss.slice(0,4).join(', ')+(miss.length>4?' …':''):''))}
 /* the country name screen plays on the scoreboard first, then the spokesperson speaks */
-const jtMs=v=>jtMap(S.cfg,v)?4300:2500;const jtOn=()=>S.cfg.juryTitle!==false;
+const jtMs=v=>jtMap(S.cfg,v)?4500:2500;const jtOn=()=>S.cfg.juryTitle!==false;
 function greetLater(v,then){if(!jtOn()){speakGreet(v,then);return}if(!S.intro)sfx(jtMap(S.cfg,v)?'jtMap':S.cfg.jtStyle==='zoom'?'jtZoom':'jtSlide');setTimeout(()=>{if(curVoter()===v&&!S.mid)speakGreet(v,then);else then&&then()},jtMs(v))}
 function nextJury(){if(S.phase!=='jury')return;if(!S.order.length){toast('Add countries in Setup first.');return}goJury(S.cur+1)}
 function prevJury(){if(S.phase==='juryres')goJury(S.order.length-1);else if(S.phase==='jury'&&S.cur>0)goJury(S.cur-1)}
@@ -2383,6 +2402,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.8','14 Dec 2026',['Smoother animated backgrounds: Aurora, Silk Lines and Stars now move on the graphics card instead of being redrawn every frame, so the scoreboard, recordings and video exports no longer stutter','Recording and video export write the video in the background, which removes the small hitch every second','Photos on the voting card load without holding up the animation','Your own background video now loops with a smooth cross-fade instead of jumping back to the start','Map flight: the map is completely gone before the scoreboard comes back, so it no longer shows through the voting card','Map flight: sharper, more detailed map – coastlines and borders stay crisp even when the camera zooms in close']],
 ['1.3.7','14 Dec 2026',['Country name screen: while the board leaves, it still shows the previous jury – the next voting country is no longer given away before the map or the name appears','Map flight: the country name now sits centred above the country and long names get smaller, so every name fits on the screen']],
 ['1.3.6','14 Dec 2026',['Tie-break rule: when two countries have the same total after the televote, the one with more jury points ranks higher – on the scoreboard, in the split screen, the final duel, “needs X points” and the winner']],
 ['1.3.5','14 Dec 2026',['The country name screen now also plays for the first jury, right after the opening screen (“Start the voting”)','New style for the country name screen: Flag zoom – the board zooms away, a big flag and the country name appear (Settings → Voting → Country name screen style)','New style Map flight – like the Eurovision postcards: the camera flies over a tilted world map along a glowing line from the previous country to the voting country, which lights up with its name','Every style of the country name screen has its own sound effects (whoosh, shimmer, arrival) – they follow the Sound effects setting','The opening screen now really disappears from the scoreboard when you press “Start the voting”, not only when the first points arrive']],
