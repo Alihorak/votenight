@@ -1612,7 +1612,7 @@ function makeBoard(host){
  function renderStats(s,c,lang){const on=!!s.stats&&s.phase==='final'&&!s.split&&!(s.semi&&s.semi.on);statsEl.classList.toggle('on',on);if(!on){statsKey='';return}
   const k=[lang,s.parts.join(),JSON.stringify(s.jury).length,JSON.stringify(s.tele),!!s.teleB].join('|');if(k===statsKey)return;statsKey=k;
   const L=BL[lang]||BL.en,T=x=>L[x]||BL.en[x],nm=p=>esc(nameOf(p,lang)),top=Math.max(...s.scale);
-  const j12=s.order.map(v=>[v,(s.jury[v]||{})[top]]).filter(x=>x[1]),t12=s.teleB?Object.entries(s.teleB).map(([v,b])=>[v,b[top]]).filter(x=>x[1]&&s.parts.includes(x[1])):[];
+  const j12=s.order.map(v=>[v,(s.jury[v]||{})[top]]).filter(x=>x[1]),t12=[];/* who the public of each country gave 12 to is not known – only the televote totals are */
   const cj={},ct={};j12.forEach(([,r])=>cj[r]=(cj[r]||0)+1);t12.forEach(([,r])=>ct[r]=(ct[r]||0)+1);
   const most=s.parts.filter(p=>cj[p]||ct[p]).sort((a,b)=>((cj[b]||0)+(ct[b]||0))-((cj[a]||0)+(ct[a]||0))||(cj[b]||0)-(cj[a]||0)).slice(0,6);
   const jt=juryTotalsOf(s),tv=p=>+s.tele[p]||0,jr={},tr={};s.parts.slice().sort((a,b)=>(jt[b]||0)-(jt[a]||0)).forEach((p,i)=>jr[p]=i+1);s.parts.slice().sort((a,b)=>tv(b)-tv(a)).forEach((p,i)=>tr[p]=i+1);
@@ -2406,6 +2406,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.11','14 Dec 2026',['Statistics: removed “12 points from the public” – only the televote totals are known, not which country the public of each country gave its 12 to; “Most 12 points” now counts the jury 12s']],
 ['1.3.10','14 Dec 2026',['Starlight: the jury progress line sits on top of the “Jury X of Y” bar inside the card, instead of glowing out under the card']],
 ['1.3.9','14 Dec 2026',['Starlight and Starlight Square: the white points disc now fully covers the flag, so no flag colour shows round its edge']],
 ['1.3.8','14 Dec 2026',['Smoother animated backgrounds: Aurora, Silk Lines and Stars now move on the graphics card instead of being redrawn every frame, so the scoreboard, recordings and video exports no longer stutter','Recording and video export write the video in the background, which removes the small hitch every second','Photos on the voting card load without holding up the animation','Your own background video now loops with a smooth cross-fade instead of jumping back to the start','Map flight: the map is completely gone before the scoreboard comes back, so it no longer shows through the voting card','Map flight: sharper, more detailed map – coastlines and borders stay crisp even when the camera zooms in close']],
