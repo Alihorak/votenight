@@ -909,10 +909,11 @@ img.spkph{object-position:50% 22%!important}
 .jmw .line{fill:none;stroke:rgb(var(--a2));stroke-width:4px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(var(--a2),.9))}
 .jmw .dot{fill:#fff;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px rgb(var(--a2)))}
 .jmw .glow{opacity:0;transition:opacity .5s ease;mix-blend-mode:screen}
-.jml{position:absolute;left:0;top:0;font-family:var(--ff);font-weight:800;font-size:7.5cqh;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#fff;text-shadow:0 0 2cqh rgba(var(--a2),.7),0 .4cqh 1.6cqh rgba(0,0,0,.5);opacity:0;margin:-4.5cqh 0 0 0;translate:-108% 0}
+.jml{position:absolute;left:0;top:0;font-family:var(--ff);font-weight:800;font-size:7.5cqh;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#fff;text-shadow:0 0 2cqh rgba(var(--a2),.7),0 .4cqh 1.6cqh rgba(0,0,0,.5);opacity:0;margin:0;translate:-50% calc(-100% - 4cqh);text-align:center}
 .jml.on{animation:jml .7s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes jml{0%{opacity:0;scale:.8;filter:blur(6px)}100%{opacity:1;scale:1;filter:blur(0)}}
 
+.stage.jth .bw>.sp{visibility:hidden!important}
 .jtitle{grid-template-rows:auto auto;align-content:center;justify-items:center}
 .jtf{display:none}
 .jtitle.z .jtf{display:block;width:30cqh;aspect-ratio:3/2;margin-bottom:3.4cqh;border-radius:1.2cqh;overflow:hidden;box-shadow:0 2cqh 6cqh rgba(0,0,0,.45),0 0 5cqh rgba(var(--a1),.45);opacity:0;position:relative}
@@ -1461,7 +1462,7 @@ const SPH={map:{},ver:null,n:0,
 /* ============ scoreboard renderer (used in both windows) ============ */
 function makeBoard(host){
  host.innerHTML='<div class="stage"><div class="bgfx"></div><div class="dim"></div><div class="bw"><div class="head"><div class="hl"><div class="cn"></div><div class="st"></div><div class="hc"></div></div><div class="now off"></div></div><div class="rows"></div><div class="aw"></div><div class="sp"></div></div><div class="lower"></div><div class="win"><div class="wc"></div></div><div class="empty" hidden></div><div class="intro"><div class="beams"></div><div class="ic"></div></div><div class="midres"><div class="mc"></div></div><div class="split"><div class="sg"></div></div><div class="greet"><div class="gc"></div></div><div class="jmap"><div class="jmt"><div class="jmw"></div><div class="jml"></div></div></div><div class="jtitle"><div class="jtf"></div><div class="jtn"></div></div><div class="stats"><div class="stc"></div></div><div class="semi"><div class="smc"></div></div><div class="pcred"></div></div>';
- const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim'),hcEl=stage.querySelector('.hc'),spEl=stage.querySelector('.sp'),introEl=stage.querySelector('.intro'),introIc=introEl.querySelector('.ic'),midEl=stage.querySelector('.midres'),splEl=stage.querySelector('.split'),greetEl=stage.querySelector('.greet'),jtEl=stage.querySelector('.jtitle'),jmEl=stage.querySelector('.jmap'),statsEl=stage.querySelector('.stats'),semiEl=stage.querySelector('.semi'),pcredEl=stage.querySelector('.pcred');let logoId=null,logoUrl=null,introKey='',midKey='',splKey='',splWas=false,greetV,greetT=null,jtV,jtT=[],jtUntil=0,jmPrev=null,jmRaf=0,statsKey='',semiKey='',semiK=0,semiTm=[],semiPend=null;let spCode='',spTop=null,spPrev=new Set();let mediaId=null,mediaUrl=null,hcKey='';const flights=[];
+ const stage=host.querySelector('.stage'),bw=stage.querySelector('.bw'),rowsEl=stage.querySelector('.rows'),head=stage.querySelector('.head'),hl=stage.querySelector('.hl'),cnEl=stage.querySelector('.cn'),stEl=stage.querySelector('.st'),nowEl=stage.querySelector('.now'),awEl=stage.querySelector('.aw'),lowerEl=stage.querySelector('.lower'),winEl=stage.querySelector('.win'),wcEl=stage.querySelector('.wc'),emptyEl=stage.querySelector('.empty'),bgEl=stage.querySelector('.bgfx'),dimEl=stage.querySelector('.dim'),hcEl=stage.querySelector('.hc'),spEl=stage.querySelector('.sp'),introEl=stage.querySelector('.intro'),introIc=introEl.querySelector('.ic'),midEl=stage.querySelector('.midres'),splEl=stage.querySelector('.split'),greetEl=stage.querySelector('.greet'),jtEl=stage.querySelector('.jtitle'),jmEl=stage.querySelector('.jmap'),statsEl=stage.querySelector('.stats'),semiEl=stage.querySelector('.semi'),pcredEl=stage.querySelector('.pcred');let logoId=null,logoUrl=null,introKey='',midKey='',splKey='',splWas=false,greetV,greetT=null,jtV,jtT=[],jtUntil=0,jtHold=null,jtSeen,jmPrev=null,jmRaf=0,statsKey='',semiKey='',semiK=0,semiTm=[],semiPend=null;let spCode='',spTop=null,spPrev=new Set();let mediaId=null,mediaUrl=null,hcKey='';const flights=[];
  const els={};let lastFx=null,hold=null,freezeUntil=0,lastOrder=null,tele=null,teleT=[],lowT=null,ST=null,first=true,raf=0;
  function onFx(fx){
   if(fx.type==='pts')hideGreet();
@@ -1557,7 +1558,7 @@ function makeBoard(host){
   const line=svg.querySelector('.line'),dot=svg.querySelector('.dot'),glow=svg.querySelector('.glow');line.setAttribute('d','');glow.setAttribute('cx',B[0]);glow.setAttribute('cy',B[1]);
   const SW=stage.clientWidth,SH=stage.clientHeight;const k1=Math.max(SW/2600,Math.min(SW/120,SW/(dist*1.5+380))),k2=Math.min(SW/60,k1*1.9);
   const qp=t=>{const u=1-t;return [u*u*A[0]+2*u*t*mx+t*t*B[0],u*u*A[1]+2*u*t*my+t*t*B[1]]};const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  lab.textContent=nameOf(cv,lang);lab.classList.remove('on');dot.style.opacity=0;glow.style.opacity=0;
+  lab.textContent=nameOf(cv,lang);lab.style.fontSize=`min(7.5cqh,${(52/(Math.max(6,lab.textContent.length)*.82)).toFixed(2)}cqw)`;lab.classList.remove('on');dot.style.opacity=0;glow.style.opacity=0;
   stage.classList.add('jtz','jtm');jtEl.classList.remove('z');
   const rs=[...rowsEl.children].map(r=>[r,r.offsetLeft,r.offsetTop]);const ys=rs.map(x=>x[2]),ym=(Math.min(...ys)+Math.max(...ys))/2,yr=Math.max(1,(Math.max(...ys)-Math.min(...ys))/2);rs.forEach(([r,l,t])=>r.style.setProperty('--jz',Math.round(Math.abs(t-ym)/yr*160)+'ms'));
   jtUntil=performance.now()+4300;void stage.offsetWidth;stage.classList.add('jto');
@@ -1717,7 +1718,11 @@ function makeBoard(host){
   head.style.display=side?'none':'';spEl.classList.toggle('on',side);if(side)Object.assign(spEl.style,{left:(colU*cols+gapU*(cols-1)+spG)*rh+'px',width:spU*rh+'px',height:uH*rh+'px'});head.style.width=(BW-(awSide?1.45*rh:0))+'px';head.style.left=(awP==='left'?1.45*rh:0)+'px';head.style.height=hd*rh+'px';hl.style.width=(colW+gap)+'px';nowEl.style.width=colW+'px';
   /* scores */
   const now=performance.now();if(hold&&now>hold.until)hold=null;
-  const cv=s.phase==='jury'&&s.cur<s.order.length?s.order[s.cur]:null;
+  const realCv=s.phase==='jury'&&s.cur<s.order.length?s.order[s.cur]:null,effCv=s.intro||s.mid?null:realCv;let cv=realCv;
+  /* while the board is leaving for the country name screen it keeps showing the previous jury, so the next voter is not given away */
+  if(jtHold&&(now>jtHold.until||effCv!==jtHold.to)){jtHold=null;stage.classList.remove('jth')}
+  if(!jtHold&&jtSeen!==undefined&&effCv&&effCv!==jtSeen&&!quiet&&c.juryTitle!==false&&!(s.shown[effCv]||[]).length&&!(s.semi&&s.semi.on)){jtHold={from:jtSeen,to:effCv,until:now+900};stage.classList.toggle('jth',!jtSeen);setTimeout(()=>{if(ST)render(ST)},920)}
+  if(jtHold)cv=jtHold.from;jtSeen=effCv;
   const sc={};s.parts.forEach(p=>sc[p]=0);
   for(const v of s.order){const gv=s.jury[v]||{};for(const x of (s.shown[v]||[])){if(hold&&hold.voter===v&&hold.vals.has(x))continue;const r=gv[x];if(r in sc&&r!==v)sc[r]+=x}}
   if(s.phase==='tele'||s.phase==='final')for(const p of s.revealed){if(tele&&tele.code===p&&tele.stage!=='count')continue;sc[p]+=(+s.tele[p]||0)}
@@ -2378,6 +2383,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.7','14 Dec 2026',['Country name screen: while the board leaves, it still shows the previous jury – the next voting country is no longer given away before the map or the name appears','Map flight: the country name now sits centred above the country and long names get smaller, so every name fits on the screen']],
 ['1.3.6','14 Dec 2026',['Tie-break rule: when two countries have the same total after the televote, the one with more jury points ranks higher – on the scoreboard, in the split screen, the final duel, “needs X points” and the winner']],
 ['1.3.5','14 Dec 2026',['The country name screen now also plays for the first jury, right after the opening screen (“Start the voting”)','New style for the country name screen: Flag zoom – the board zooms away, a big flag and the country name appear (Settings → Voting → Country name screen style)','New style Map flight – like the Eurovision postcards: the camera flies over a tilted world map along a glowing line from the previous country to the voting country, which lights up with its name','Every style of the country name screen has its own sound effects (whoosh, shimmer, arrival) – they follow the Sound effects setting','The opening screen now really disappears from the scoreboard when you press “Start the voting”, not only when the first points arrive']],
 ['1.3.4','13 Dec 2026',['Before each jury the scoreboard slides away and the country name appears in big letters, then the board slides back (Settings → Voting: “Country name screen before each jury”)','About 100 more spokespersons – artists from the Global Vision Song Contest; one is picked for each country in every show','Spokesperson photos: add your own photos in Settings → Voting (choose many at once, each named after the spokesperson, e.g. “Tate McRae.jpg”); they appear on the voting card and can be switched off']],
