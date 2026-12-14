@@ -792,6 +792,9 @@ select.inp{padding-right:30px}
 .row .pp.tv{visibility:visible!important}
 .row .pp.tv.mg{opacity:0!important;transition:opacity .35s ease!important}
 [data-skin=starlight] .row .pp.tv{position:absolute;left:calc(var(--rh)*1.25 + var(--fml));top:50%;margin:calc(var(--fh)/-2) 0 0;width:auto;min-width:var(--fw);height:var(--fh);padding:0 calc(var(--rh)*.12);border-radius:calc(var(--fh)/2);background:#fff!important;color:rgb(var(--bg0))!important;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.3);font-variant-numeric:tabular-nums;opacity:1;transform:none;z-index:3}
+/* the white disc is a hair bigger than the flag under it, so no flag colour peeks out round its edge */
+[data-skin=starlight] .row .pp:not(.tv){width:calc(var(--fh) + 4px);height:calc(var(--fh) + 4px);margin:calc((var(--fh) + 4px)/-2) 0 0 -2px}
+[data-skin=starlight] .row .pp.tv{height:calc(var(--fh) + 4px);min-width:calc(var(--fw) + 4px);margin:calc((var(--fh) + 4px)/-2) 0 0 -2px}
 .row .pp.tv{font-variant-numeric:tabular-nums}
 /* Bubble and Pill: the bar takes the colour when points arrive */
 [data-skin=bubble] .row.got::after,[data-skin=pill] .row.got::after,
@@ -2402,6 +2405,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.9','14 Dec 2026',['Starlight and Starlight Square: the white points disc now fully covers the flag, so no flag colour shows round its edge']],
 ['1.3.8','14 Dec 2026',['Smoother animated backgrounds: Aurora, Silk Lines and Stars now move on the graphics card instead of being redrawn every frame, so the scoreboard, recordings and video exports no longer stutter','Recording and video export write the video in the background, which removes the small hitch every second','Photos on the voting card load without holding up the animation','Your own background video now loops with a smooth cross-fade instead of jumping back to the start','Map flight: the map is completely gone before the scoreboard comes back, so it no longer shows through the voting card','Map flight: sharper, more detailed map – coastlines and borders stay crisp even when the camera zooms in close']],
 ['1.3.7','14 Dec 2026',['Country name screen: while the board leaves, it still shows the previous jury – the next voting country is no longer given away before the map or the name appears','Map flight: the country name now sits centred above the country and long names get smaller, so every name fits on the screen']],
 ['1.3.6','14 Dec 2026',['Tie-break rule: when two countries have the same total after the televote, the one with more jury points ranks higher – on the scoreboard, in the split screen, the final duel, “needs X points” and the winner']],
