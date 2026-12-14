@@ -100,13 +100,13 @@ ipcMain.handle('rec:start', (_e, ext) => {
   if (rec) return true;
   ext = ext === 'mp4' ? 'mp4' : 'webm';
   const tmp = path.join(os.tmpdir(), 'douzepunkte-rec-' + Date.now() + '.' + ext);
-  rec = { tmp, fd: fs.openSync(tmp, 'w'), ext };
+  rec = { tmp, ws: fs.createWriteStream(tmp), ext }; // written in the background so the recording never stalls the app
   return true;
 });
-ipcMain.handle('rec:chunk', (_e, buf) => { if (rec && buf) fs.writeSync(rec.fd, Buffer.from(buf)); return true; });
+ipcMain.handle('rec:chunk', (_e, buf) => { if (rec && buf) rec.ws.write(Buffer.from(buf)); return true; });
 ipcMain.handle('rec:end', async (_e, name) => {
   if (!rec) return null;
-  const { tmp, fd, ext } = rec; rec = null; fs.closeSync(fd);
+  const { tmp, ws, ext } = rec; rec = null; await new Promise(r => ws.end(r));
   const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ').replace(':', '-');
   const safe = String(name || 'Scoreboard').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'Scoreboard';
   const r = await dialog.showSaveDialog(ctl, { title: 'Save the scoreboard recording', defaultPath: path.join(app.getPath('videos'), `Douze Punkte - ${safe} - ${stamp}.${ext}`), filters: [ext === 'mp4' ? { name: 'MP4 video', extensions: ['mp4'] } : { name: 'WebM video', extensions: ['webm'] }] });
