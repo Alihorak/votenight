@@ -20,5 +20,7 @@ fc.features.forEach((f,i)=>{const k=a2(f);const d=gp(f);if(!d)return;const key=k
 fcFull.features.forEach(f=>{const k=a2(f);if(k&&want.has(k)&&!pts[k]){const b=big(f);if(b){const p=pr(d3.geoCentroid(b));pts[k]=[+p[0].toFixed(1),+p[1].toFixed(1)]}}});
 for(const k in FIX){const p=pr(FIX[k]);pts[k]=[+p[0].toFixed(1),+p[1].toFixed(1)]}
 const miss=[...want].filter(k=>!pts[k]);if(miss.length)console.log('map: no point for',miss.join(','));
-fs.writeFileSync(path.join(R,'web','map.json'),JSON.stringify({w:W,h:H,s:shapes,b:box,p:pts}));
+// a light version of all land in one path, drawn while the camera is far out (much faster than every country with its border)
+const w2=presimplify(require('world-atlas/countries-110m.json'));const s2=simplify(w2,quantile(w2,0.3));const land=gp(feature(s2,s2.objects.land))||'';
+fs.writeFileSync(path.join(R,'web','map.json'),JSON.stringify({w:W,h:H,s:shapes,b:box,p:pts,l:land}));
 console.log('map: %d shapes, %d points, %d KB',Object.keys(shapes).length,Object.keys(pts).length,Math.round(fs.statSync(path.join(R,'web','map.json')).size/1024));
