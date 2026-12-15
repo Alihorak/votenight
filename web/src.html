@@ -1566,26 +1566,28 @@ function makeBoard(host){
   const go=()=>{greetEl.classList.remove('on','p2');void greetEl.offsetWidth;greetEl.classList.add('on');greetT=setTimeout(()=>{greetEl.classList.add('p2');greetT=setTimeout(hideGreet,2400)},(c.greetSec||4)*1000)};const dl=jtUntil-performance.now();if(dl>0)greetT=setTimeout(go,dl);else go()}
  /* map flight: the board zooms away, the camera flies over a world map along a glowing line to the voting country */
  if(MAPD)(window.requestIdleCallback||setTimeout)(()=>{try{mapBuild()}catch(e){}},{timeout:4000});
- function mapBuild(){if(jmEl._P)return;const P={};for(const k in MAPD.s)P[k]=new Path2D(MAPD.s[k]);jmEl._P=P;const w=jmEl.querySelector('.jmw');w.innerHTML='<canvas></canvas>'}
+ function mapBuild(){if(jmEl._P)return;const P={};for(const k in MAPD.s)P[k]=new Path2D(MAPD.s[k]);jmEl._P=P;jmEl._L=MAPD.l?new Path2D(MAPD.l):null;const w=jmEl.querySelector('.jmw');w.innerHTML='<canvas></canvas>'}
  function playMap(s,c,lang,cv,prevV){mapBuild();const M=MAPD,P=jmEl._P,cvs=jmEl.querySelector('.jmw canvas'),ctx=cvs.getContext('2d'),lab=jmEl.querySelector('.jml'),tilt=jmEl.querySelector('.jmt');
   const B=M.p[cv];let A=(prevV&&prevV!==cv&&M.p[prevV])||(s.host&&s.host!==cv&&M.p[s.host])||null;if(!A)A=[B[0]-260,B[1]+120];
   const dx=B[0]-A[0],dy=B[1]-A[1],dist=Math.hypot(dx,dy),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2-dist*.14;
-  const SW=stage.clientWidth,SH=stage.clientHeight,R=Math.min(2.5,(window.devicePixelRatio||1)*1.35);{const W2=Math.round(SW*R),H2=Math.round(SH*R);if(cvs.width!==W2||cvs.height!==H2){cvs.width=W2;cvs.height=H2;cvs.style.width=SW+'px';cvs.style.height=SH+'px'}}
+  const SW=stage.clientWidth,SH=stage.clientHeight,R=Math.min(2,(window.devicePixelRatio||1)*1.15);{const W2=Math.round(SW*R),H2=Math.round(SH*R);if(cvs.width!==W2||cvs.height!==H2){cvs.width=W2;cvs.height=H2;cvs.style.width=SW+'px';cvs.style.height=SH+'px'}}
   const k1=Math.max(SW/2600,Math.min(SW/120,SW/(dist*1.5+380))),k2=Math.min(SW/60,k1*1.9);
   const qp=t=>{const u=1-t;return [u*u*A[0]+2*u*t*mx+t*t*B[0],u*u*A[1]+2*u*t*my+t*t*B[1]]};const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const cs=getComputedStyle(stage),cv3=n=>(cs.getPropertyValue(n)||'255,255,255').trim(),a1=cv3('--a1'),a2=cv3('--a2'),tx=cv3('--text');
   lab.textContent=nameOf(cv,lang);lab.style.fontSize=`min(7.5cqh,${(52/(Math.max(6,lab.textContent.length)*.82)).toFixed(2)}cqw)`;lab.classList.remove('on');
   stage.classList.add('jtz','jtm');jtEl.classList.remove('z');
-  const rs=[...rowsEl.children].map(r=>[r,r.offsetLeft,r.offsetTop]);const ys=rs.map(x=>x[2]),ym=(Math.min(...ys)+Math.max(...ys))/2,yr=Math.max(1,(Math.max(...ys)-Math.min(...ys))/2);rs.forEach(([r,l,t])=>r.style.setProperty('--jz',Math.round(Math.abs(t-ym)/yr*160)+'ms'));
+  const rs=[...rowsEl.children].map(r=>[r,parseFloat((r.style.translate||'0 0').split(' ')[1])||0]);const ys=rs.map(x=>x[1]),ym=(Math.min(...ys)+Math.max(...ys))/2,yr=Math.max(1,(Math.max(...ys)-Math.min(...ys))/2);rs.forEach(([r,t])=>r.style.setProperty('--jz',Math.round(Math.abs(t-ym)/yr*160)+'ms'));
   jtUntil=performance.now()+4500;void stage.offsetWidth;stage.classList.add('jto');
   const T0=performance.now()+250,D=2900;let arrived=0;
   const draw=(cx,cy,k,lp,n)=>{const z=k*R;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cvs.width,cvs.height);ctx.setTransform(z,0,0,z,cvs.width/2-cx*z,cvs.height/2-cy*z);
-   const hw=SW/2/k*1.6,hh=SH/2/k*1.9,x0=cx-hw,x1=cx+hw,y0=cy-hh,y1=cy+hh;
-   ctx.fillStyle=`rgba(${a1},.32)`;ctx.strokeStyle=`rgba(${tx},.16)`;ctx.lineWidth=.7/k;ctx.lineJoin='round';
-   for(const key in P){if(key===cv)continue;const b=M.b&&M.b[key];if(b&&(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1))continue;ctx.fill(P[key]);ctx.stroke(P[key])}
+   const hw=SW/2/k*1.4,hh=SH/2/k*1.6,x0=cx-hw,x1=cx+hw,y0=cy-hh,y1=cy+hh;
+   ctx.fillStyle=`rgba(${a1},.32)`;ctx.lineJoin='round';const far=jmEl._L&&hw*2>1100;
+   if(far){ctx.fill(jmEl._L)}/* far out: one light outline of all land, no borders */
+   else{const ba=arrived?Math.min(1,(n-arrived)/500):0;/* borders only once the camera has arrived */ctx.strokeStyle=`rgba(${tx},${(.16*ba).toFixed(3)})`;ctx.lineWidth=.7/k;
+    for(const key in P){if(key===cv)continue;const b=M.b&&M.b[key];if(b&&(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1))continue;ctx.fill(P[key]);if(ba>0)ctx.stroke(P[key])}}
    if(arrived){const t=Math.min(1,(n-arrived)/600);
     const g=ctx.createRadialGradient(B[0],B[1],0,B[0],B[1],Math.max(40,180/k));g.addColorStop(0,`rgba(255,255,255,${.5*t})`);g.addColorStop(.3,`rgba(${a2},${.45*t})`);g.addColorStop(1,`rgba(${a1},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(B[0],B[1],Math.max(40,180/k),0,7);ctx.fill()}
-   if(P[cv]){const t=arrived?Math.min(1,(n-arrived)/600):0;if(arrived){ctx.strokeStyle=`rgba(${a2},${.35*t})`;ctx.lineWidth=10/k;ctx.stroke(P[cv])}ctx.fillStyle=arrived?`rgba(${a2},${.32+.53*t})`:`rgba(${a1},.32)`;ctx.fill(P[cv]);ctx.strokeStyle=arrived?'#fff':`rgba(${tx},.16)`;ctx.lineWidth=(arrived?1.4:.7)/k;ctx.stroke(P[cv])}
+   if(P[cv]&&!(far&&!arrived)){const t=arrived?Math.min(1,(n-arrived)/600):0;if(arrived){ctx.strokeStyle=`rgba(${a2},${.35*t})`;ctx.lineWidth=10/k;ctx.stroke(P[cv])}ctx.fillStyle=arrived?`rgba(${a2},${.32+.53*t})`:`rgba(${a1},.32)`;ctx.fill(P[cv]);ctx.strokeStyle=arrived?'#fff':`rgba(${tx},.16)`;ctx.lineWidth=(arrived?1.4:.7)/k;ctx.stroke(P[cv])}
    if(lp>0){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(A[0],A[1]);const nn=Math.max(2,Math.ceil(lp*64));for(let j=1;j<=nn;j++){const q=qp(lp*j/nn);ctx.lineTo(q[0],q[1])}
     ctx.strokeStyle=`rgba(${a2},.28)`;ctx.lineWidth=14/k;ctx.stroke();ctx.strokeStyle=`rgb(${a2})`;ctx.lineWidth=4/k;ctx.stroke();
     if(lp<1){const q=qp(lp),g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],22/k);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.9)');g.addColorStop(.5,`rgba(${a2},.5)`);g.addColorStop(1,`rgba(${a2},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(q[0],q[1],22/k,0,7);ctx.fill()}ctx.restore()}};
@@ -1746,7 +1748,7 @@ function makeBoard(host){
   const realCv=s.phase==='jury'&&s.cur<s.order.length?s.order[s.cur]:null,effCv=s.intro||s.mid?null:realCv;let cv=realCv;
   /* while the board is leaving for the country name screen it keeps showing the previous jury, so the next voter is not given away */
   if(jtHold&&(now>jtHold.until||effCv!==jtHold.to)){jtHold=null;stage.classList.remove('jth')}
-  if(!jtHold&&jtSeen!==undefined&&effCv&&effCv!==jtSeen&&!quiet&&c.juryTitle!==false&&!(s.shown[effCv]||[]).length&&!(s.semi&&s.semi.on)){jtHold={from:jtSeen,to:effCv,until:now+900};stage.classList.toggle('jth',!jtSeen);setTimeout(()=>{if(ST)render(ST)},920)}
+  if(!jtHold&&jtSeen!==undefined&&effCv&&effCv!==jtSeen&&!quiet&&c.juryTitle!==false&&!(s.shown[effCv]||[]).length&&!(s.semi&&s.semi.on)){const hm=jtMap(c,effCv)?3150:900;jtHold={from:jtSeen,to:effCv,until:now+hm};stage.classList.toggle('jth',!jtSeen);setTimeout(()=>{if(ST)render(ST)},hm+20)}
   if(jtHold)cv=jtHold.from;jtSeen=effCv;
   const sc={};s.parts.forEach(p=>sc[p]=0);
   for(const v of s.order){const gv=s.jury[v]||{};for(const x of (s.shown[v]||[])){if(hold&&hold.voter===v&&hold.vals.has(x))continue;const r=gv[x];if(r in sc&&r!==v)sc[r]+=x}}
@@ -2408,6 +2410,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.13','15 Dec 2026',['Map flight start is much lighter: while the camera is far out it draws one simple outline of all land instead of every country, the borders only fade in once it has arrived, the map canvas is smaller, and the board is rebuilt only once the camera has stopped instead of in the middle of the flight']],
 ['1.3.12','15 Dec 2026',['Map flight runs smoothly: the map is prepared in advance when the app starts, the glow of the line and the country is drawn far more cheaply, and the board no longer blurs while it zooms away and back – so there is no stop when the flight starts or the background hiccup when the board returns']],
 ['1.3.11','14 Dec 2026',['Statistics: removed “12 points from the public” – only the televote totals are known, not which country the public of each country gave its 12 to; “Most 12 points” now counts the jury 12s']],
 ['1.3.10','14 Dec 2026',['Starlight: the jury progress line sits on top of the “Jury X of Y” bar inside the card, instead of glowing out under the card']],
