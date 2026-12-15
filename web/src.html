@@ -938,8 +938,8 @@ img.spkph{object-position:50% 22%!important}
 .stage.jtz.jto .rows>*,.stage.jtz.jto .bw>.sp,.stage.jtz.jto .bw>.head,.stage.jtz.jto .bw>.aw{animation:jzOut .5s cubic-bezier(.5,0,.8,.4) var(--jz,0ms) both!important}
 .stage.jtz.jti .rows>*,.stage.jtz.jti .bw>.sp,.stage.jtz.jti .bw>.head,.stage.jtz.jti .bw>.aw{animation:jzIn .6s cubic-bezier(.15,.8,.25,1) var(--jz,0ms) both!important}
 .stage.jtz.jto .bw>.sp,.stage.jtz.jti .bw>.sp{--jz:120ms}
-@keyframes jzOut{0%{transform:none;opacity:1;filter:blur(0)}100%{transform:scale(.82);opacity:0;filter:blur(6px)}}
-@keyframes jzIn{0%{transform:scale(1.14);opacity:0;filter:blur(6px)}100%{transform:none;opacity:1;filter:blur(0)}}
+@keyframes jzOut{0%{transform:none;opacity:1}100%{transform:scale(.82);opacity:0}}
+@keyframes jzIn{0%{transform:scale(1.14);opacity:0}100%{transform:none;opacity:1}}
 
 /* ===== spokesperson greeting ===== */
 .greet{position:absolute;inset:0;z-index:41;display:grid;place-items:end center;padding-bottom:7cqh;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;background:linear-gradient(0deg,rgba(var(--bg0),.82),rgba(var(--bg0),.35) 55%,transparent)}
@@ -1565,11 +1565,12 @@ function makeBoard(host){
   greetEl.querySelector('.gc').innerHTML=`<div class="gph">${sph?`<img class="spkph" src="${sph}" alt="" decoding="async">`:ph?`<img src="photos/${esc(ph.f)}" alt="" decoding="async"><small>${esc(ph.t)} · ${esc(ph.a)} · ${esc(ph.l)}</small>`:`<div class="gpf">${flag(cv,true)}</div>`}</div><div class="gt"><div class="gk">${esc(L.juryN(i,n))}</div><div class="gh">${esc(T('greet')(city))}</div><div class="gcn">${flag(cv,true)}<span>${esc(nameOf(cv,lang))}</span></div>${spkName(s,cv)?`<div class="gs"><span>${esc(T('spkL'))}</span>${esc(spkName(s,cv))}</div>`:''}<div class="gp">${esc(T('herePts')(lang==='en'||!lang?(DEM[cv]?`the ${DEM[cv]} jury`:`the jury of ${nameOf(cv,'en')}`):nameOf(cv,lang)))}</div></div>`;
   const go=()=>{greetEl.classList.remove('on','p2');void greetEl.offsetWidth;greetEl.classList.add('on');greetT=setTimeout(()=>{greetEl.classList.add('p2');greetT=setTimeout(hideGreet,2400)},(c.greetSec||4)*1000)};const dl=jtUntil-performance.now();if(dl>0)greetT=setTimeout(go,dl);else go()}
  /* map flight: the board zooms away, the camera flies over a world map along a glowing line to the voting country */
+ if(MAPD)(window.requestIdleCallback||setTimeout)(()=>{try{mapBuild()}catch(e){}},{timeout:4000});
  function mapBuild(){if(jmEl._P)return;const P={};for(const k in MAPD.s)P[k]=new Path2D(MAPD.s[k]);jmEl._P=P;const w=jmEl.querySelector('.jmw');w.innerHTML='<canvas></canvas>'}
  function playMap(s,c,lang,cv,prevV){mapBuild();const M=MAPD,P=jmEl._P,cvs=jmEl.querySelector('.jmw canvas'),ctx=cvs.getContext('2d'),lab=jmEl.querySelector('.jml'),tilt=jmEl.querySelector('.jmt');
   const B=M.p[cv];let A=(prevV&&prevV!==cv&&M.p[prevV])||(s.host&&s.host!==cv&&M.p[s.host])||null;if(!A)A=[B[0]-260,B[1]+120];
   const dx=B[0]-A[0],dy=B[1]-A[1],dist=Math.hypot(dx,dy),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2-dist*.14;
-  const SW=stage.clientWidth,SH=stage.clientHeight,R=Math.min(2.5,(window.devicePixelRatio||1)*1.35);cvs.width=Math.round(SW*R);cvs.height=Math.round(SH*R);cvs.style.width=SW+'px';cvs.style.height=SH+'px';
+  const SW=stage.clientWidth,SH=stage.clientHeight,R=Math.min(2.5,(window.devicePixelRatio||1)*1.35);{const W2=Math.round(SW*R),H2=Math.round(SH*R);if(cvs.width!==W2||cvs.height!==H2){cvs.width=W2;cvs.height=H2;cvs.style.width=SW+'px';cvs.style.height=SH+'px'}}
   const k1=Math.max(SW/2600,Math.min(SW/120,SW/(dist*1.5+380))),k2=Math.min(SW/60,k1*1.9);
   const qp=t=>{const u=1-t;return [u*u*A[0]+2*u*t*mx+t*t*B[0],u*u*A[1]+2*u*t*my+t*t*B[1]]};const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const cs=getComputedStyle(stage),cv3=n=>(cs.getPropertyValue(n)||'255,255,255').trim(),a1=cv3('--a1'),a2=cv3('--a2'),tx=cv3('--text');
@@ -1584,9 +1585,10 @@ function makeBoard(host){
    for(const key in P){if(key===cv)continue;const b=M.b&&M.b[key];if(b&&(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1))continue;ctx.fill(P[key]);ctx.stroke(P[key])}
    if(arrived){const t=Math.min(1,(n-arrived)/600);
     const g=ctx.createRadialGradient(B[0],B[1],0,B[0],B[1],Math.max(40,180/k));g.addColorStop(0,`rgba(255,255,255,${.5*t})`);g.addColorStop(.3,`rgba(${a2},${.45*t})`);g.addColorStop(1,`rgba(${a1},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(B[0],B[1],Math.max(40,180/k),0,7);ctx.fill()}
-   if(P[cv]){ctx.fillStyle=arrived?`rgba(${a2},${.32+.53*Math.min(1,(n-arrived)/600)})`:`rgba(${a1},.32)`;ctx.save();if(arrived){ctx.shadowColor=`rgba(${a2},.9)`;ctx.shadowBlur=14*R}ctx.fill(P[cv]);ctx.restore();ctx.strokeStyle=arrived?'#fff':`rgba(${tx},.16)`;ctx.lineWidth=(arrived?1.4:.7)/k;ctx.stroke(P[cv])}
-   if(lp>0){ctx.save();ctx.strokeStyle=`rgb(${a2})`;ctx.lineWidth=4/k;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=`rgba(${a2},.9)`;ctx.shadowBlur=8*R;ctx.beginPath();ctx.moveTo(A[0],A[1]);const nn=Math.max(2,Math.ceil(lp*64));for(let j=1;j<=nn;j++){const q=qp(lp*j/nn);ctx.lineTo(q[0],q[1])}ctx.stroke();
-    if(lp<1){const q=qp(lp);ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=12*R;ctx.beginPath();ctx.arc(q[0],q[1],6/k,0,7);ctx.fill()}ctx.restore()}};
+   if(P[cv]){const t=arrived?Math.min(1,(n-arrived)/600):0;if(arrived){ctx.strokeStyle=`rgba(${a2},${.35*t})`;ctx.lineWidth=10/k;ctx.stroke(P[cv])}ctx.fillStyle=arrived?`rgba(${a2},${.32+.53*t})`:`rgba(${a1},.32)`;ctx.fill(P[cv]);ctx.strokeStyle=arrived?'#fff':`rgba(${tx},.16)`;ctx.lineWidth=(arrived?1.4:.7)/k;ctx.stroke(P[cv])}
+   if(lp>0){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(A[0],A[1]);const nn=Math.max(2,Math.ceil(lp*64));for(let j=1;j<=nn;j++){const q=qp(lp*j/nn);ctx.lineTo(q[0],q[1])}
+    ctx.strokeStyle=`rgba(${a2},.28)`;ctx.lineWidth=14/k;ctx.stroke();ctx.strokeStyle=`rgb(${a2})`;ctx.lineWidth=4/k;ctx.stroke();
+    if(lp<1){const q=qp(lp),g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],22/k);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.9)');g.addColorStop(.5,`rgba(${a2},.5)`);g.addColorStop(1,`rgba(${a2},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(q[0],q[1],22/k,0,7);ctx.fill()}ctx.restore()}};
   const frame=n=>{const p=Math.max(0,Math.min(1,(n-T0)/D)),e=ease(Math.min(1,p/.8));const cx=A[0]+(B[0]-A[0])*e,cy=A[1]+(B[1]-A[1])*e,k=k1*Math.pow(k2/k1,ease(p));
    const lp=Math.max(0,Math.min(1,(p-.08)/.62));if(lp>=1&&!arrived){arrived=n;lab.classList.add('on')}
    draw(cx,cy,k,lp,n);tilt.style.transform=`perspective(${SH*1.6}px) rotateX(${30-8*ease(p)}deg) rotateZ(${-7+5*ease(p)}deg) scale(1.32)`;
@@ -2406,6 +2408,7 @@ function updBar(){const b=$('#updbar');const u=updState;if(u&&u.state==='ready'&
 $('#updbar').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='updNow'){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}DESK.installUpdate()}else{updLater=true;updBar()}});
 /* ---- main menu ---- */
 const CHANGELOG=[
+['1.3.12','15 Dec 2026',['Map flight runs smoothly: the map is prepared in advance when the app starts, the glow of the line and the country is drawn far more cheaply, and the board no longer blurs while it zooms away and back – so there is no stop when the flight starts or the background hiccup when the board returns']],
 ['1.3.11','14 Dec 2026',['Statistics: removed “12 points from the public” – only the televote totals are known, not which country the public of each country gave its 12 to; “Most 12 points” now counts the jury 12s']],
 ['1.3.10','14 Dec 2026',['Starlight: the jury progress line sits on top of the “Jury X of Y” bar inside the card, instead of glowing out under the card']],
 ['1.3.9','14 Dec 2026',['Starlight and Starlight Square: the white points disc now fully covers the flag, so no flag colour shows round its edge']],
